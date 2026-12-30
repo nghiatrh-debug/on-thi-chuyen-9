@@ -1,0 +1,3297 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dạng 5: Toán Hóa học, Nồng độ dung dịch &amp; Hợp kim — Toán 9</title>
+  <style>
+/* ============================================================
+   TÀI LIỆU ÔN THI CHUYÊN LÝ 9 - SHARED DESIGN SYSTEM (v2)
+   - 100% Font hệ thống tiếng Việt chuẩn (Segoe UI / Arial)
+   - 100% Công thức toán HTML+CSS thuần (không cần mạng/CDN)
+   - Bố cục chuẩn: ĐỀ BÀI -> BÀI GIẢI (Sơ đồ | Lời giải | Đáp số)
+   ============================================================ */
+
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #dce3ec;
+  --border-strong: #b8c4d4;
+  --text: #111827;
+  --text-muted: #374151;
+  --text-light: #6b7280;
+
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+
+  --teal: #0f766e;
+  --teal-soft: #f0fdfa;
+  --teal-border: #99f6e4;
+
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --rose-border: #fecdd3;
+
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #6ee7b7;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --sidebar-w: 276px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   PURE HTML/CSS MATH TYPESETTING (ZERO CDN, 100% VIETNAMESE SAFE)
+   ============================================================ */
+.m {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.m i,
+.eq i,
+.math-var {
+  font-style: italic;
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  font-size: 1.07em;
+  padding-right: 1px;
+}
+
+sub, sup {
+  font-size: 0.74em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  font-style: normal;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+sup { top: -0.45em; }
+sub { bottom: -0.25em; }
+
+/* Display equation block */
+.eq {
+  display: block;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  margin: 10px 0;
+  font-size: 15.5px;
+  line-height: 2.1;
+  overflow-x: auto;
+}
+
+.eq-plain {
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+}
+
+/* Crisp Fraction */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  text-align: center;
+  font-size: 0.94em;
+}
+
+.frac > .num {
+  padding: 0 5px 2px;
+  border-bottom: 1.5px solid #1e293b;
+  width: 100%;
+}
+
+.frac > .den {
+  padding: 2px 5px 0;
+  width: 100%;
+}
+
+/* Crisp Square Root */
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 2px;
+  line-height: 1.2;
+}
+
+.sqrt > .rad {
+  font-size: 1.18em;
+  line-height: 1;
+  margin-right: -1px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.sqrt > .radicand {
+  border-top: 1.5px solid #1e293b;
+  padding: 3px 4px 0 3px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Vector arrow over variable */
+.vec {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  padding-top: 2px;
+}
+
+.vec::before {
+  content: '→';
+  position: absolute;
+  top: -0.68em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72em;
+  font-style: normal;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1;
+}
+
+/* System of equations / cases */
+.sys {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 2px 4px;
+}
+
+.sys-brace {
+  width: 10px;
+  border-left: 2.2px solid #1e293b;
+  border-top: 2px solid #1e293b;
+  border-bottom: 2px solid #1e293b;
+  border-radius: 6px 0 0 6px;
+  margin-right: 8px;
+}
+
+.sys-or {
+  width: 8px;
+  border-left: 2.2px solid #1e293b;
+  border-top: 2px solid #1e293b;
+  border-bottom: 2px solid #1e293b;
+  margin-right: 8px;
+}
+
+.sys-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  justify-content: center;
+}
+
+.paren-lg {
+  font-size: 1.65em;
+  font-weight: 300;
+  line-height: 1;
+  vertical-align: middle;
+  color: #334155;
+}
+
+/* ============================================================
+   LAYOUT & SIDEBAR
+   ============================================================ */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  overflow-y: auto;
+  padding: 20px 16px 24px;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+  padding: 4px 8px 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.sidebar-brand .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.sidebar-brand h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.progress-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-bar-track {
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--teal));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.nav-group {
+  margin-bottom: 14px;
+}
+
+.nav-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+  padding: 4px 10px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-link.active .nav-count {
+  background: var(--primary-border);
+  color: var(--primary-dark);
+}
+
+.sidebar-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ============================================================
+   MAIN CONTENT & HERO
+   ============================================================ */
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+  padding: 26px 34px 80px;
+  max-width: 1080px;
+}
+
+.mobile-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 26px 30px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hero p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 760px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-stat {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   TOOLBAR & CONTROLS
+   ============================================================ */
+.toolbar {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-wrap {
+  flex: 1 1 220px;
+  min-width: 200px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 12px 8px 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+/* ============================================================
+   SECTIONS & THEORY CARDS
+   ============================================================ */
+.section-block {
+  margin-bottom: 42px;
+  scroll-margin-top: 112px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 65%, #f0fdfa 100%);
+  border-left: 6px solid var(--primary-dark);
+  border-bottom: 2.5px solid var(--primary);
+  border-radius: 10px;
+}
+
+.section-badge {
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.theory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.theory-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.theory-card.teal { border-top-color: var(--teal); }
+.theory-card.purple { border-top-color: var(--purple); }
+.theory-card.amber { border-top-color: var(--amber); }
+
+.theory-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.theory-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.theory-card li {
+  margin-bottom: 7px;
+  font-size: 14.5px;
+}
+
+/* ============================================================
+   STRUCTURED PROBLEM CARD:
+   ĐỀ BÀI  -->  BÀI GIẢI (1. Sơ đồ & Tóm tắt | 2. Lời giải | 3. Đáp số)
+   ============================================================ */
+.problem-card {
+  background: var(--surface);
+  border: 2px solid #94a3b8;
+  border-top: 4px solid var(--primary-dark);
+  border-radius: var(--radius);
+  margin-bottom: 44px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+  overflow: hidden;
+  scroll-margin-top: 112px;
+}
+
+.problem-card.done {
+  border-left: 6px solid var(--emerald);
+}
+
+.problem-card.hidden {
+  display: none !important;
+}
+
+/* Header bar of each problem */
+.problem-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 22px;
+  background: #dbeafe;
+  border-bottom: 2px solid #93c5fd;
+}
+
+.problem-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+}
+
+.badge-id {
+  background: var(--primary-dark);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 5px 14px;
+  letter-spacing: 0.01em;
+}
+
+.badge-basic {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #34d399;
+}
+
+.badge-medium {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fbbf24;
+}
+
+.badge-hard {
+  background: #ffe4e6;
+  color: #9f1239;
+  border-color: #fb7185;
+}
+
+.badge-class {
+  background: #ffffff;
+  color: #1e3a8a;
+  border-color: #60a5fa;
+}
+
+.badge-source {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-color: #a78bfa;
+}
+
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.done-toggle input {
+  accent-color: var(--emerald);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Block 1: ĐỀ BÀI */
+.de-bai-box {
+  padding: 18px 22px;
+  background: #f5f9ff;
+  border-bottom: 2px dashed #94a3b8;
+}
+
+.part-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 10px;
+}
+
+.part-heading.de-bai-title {
+  color: #ffffff;
+  background: var(--primary-dark);
+  padding: 4px 14px;
+  border-radius: 6px;
+}
+
+.problem-statement,
+.problem-statement p,
+.problem-statement li,
+.problem-statement .m {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.75;
+}
+
+.problem-statement .m {
+  font-size: inherit;
+}
+
+.problem-statement em {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.problem-statement p {
+  margin: 0 0 8px;
+}
+
+.problem-statement p:last-child {
+  margin-bottom: 0;
+}
+
+.problem-statement ol,
+.problem-statement ul {
+  margin: 6px 0 0;
+  padding-left: 24px;
+}
+
+.problem-statement li {
+  margin-bottom: 4px;
+}
+
+/* Block 2: BÀI GIẢI (open by default, collapsible if student wants to self-test) */
+.solution-details {
+  background: #fcfdff;
+}
+
+.solution-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--teal-soft);
+  border-bottom: 1px solid var(--teal-border);
+  user-select: none;
+}
+
+.solution-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.solution-details summary:hover {
+  background: #ccfbf1;
+}
+
+.solution-details summary .toggle-hint {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #0f766e;
+}
+
+.solution-body {
+  padding: 18px 22px 20px;
+  font-size: 15px;
+}
+
+/* 3 Sub-sections inside BÀI GIẢI */
+.sol-sub {
+  margin-bottom: 16px;
+}
+
+.sol-sub:last-child {
+  margin-bottom: 0;
+}
+
+.sol-sub-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14.5px;
+  margin-bottom: 10px;
+}
+
+/* Diagrams */
+.diagram-box {
+  margin: 8px 0 12px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  overflow-x: auto;
+}
+
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.diagram-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* Callouts */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin: 10px 0 12px;
+  font-size: 14.5px;
+  border-left: 4px solid;
+}
+
+.callout-title {
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.callout-idea {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: #134e4a;
+}
+
+.callout-tip {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+  color: #4c1d95;
+}
+
+.callout-warn {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: #78350f;
+}
+
+.callout-fix {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  color: #881337;
+}
+
+/* Steps */
+.step-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.step-item {
+  padding-left: 14px;
+  border-left: 3px solid #cbd5e1;
+  margin-bottom: 14px;
+}
+
+.step-item:last-child {
+  margin-bottom: 0;
+}
+
+.step-label {
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+/* Sub-section 3: ĐÁP SỐ */
+.answer-box {
+  background: var(--emerald-soft);
+  border: 2px solid var(--emerald-border);
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  color: #064e3b;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.answer-label {
+  display: inline-block;
+  background: var(--emerald);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 5px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 12px;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border-strong);
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.data-table th {
+  background: #eef2ff;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .mobile-topbar { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 10px 36px rgba(0, 0, 0, 0.25); }
+  .main-content { margin-left: 0; padding: 16px 14px 60px; }
+  .hero { padding: 20px 18px; }
+  .hero h1 { font-size: 22px; }
+}
+
+/* Print / Save as PDF */
+@media print {
+  @page { size: A4; margin: 13mm 13mm 15mm 13mm; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  .sidebar, .mobile-topbar, .toolbar, .done-toggle, .toggle-hint { display: none !important; }
+  .main-content { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .hero { background: #eef2ff !important; color: #111827 !important; border: 2px solid #1e3a8a; box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hero p, .hero-tag, .hero-stat { color: #111827 !important; background: #fff !important; border-color: #cbd5e1 !important; }
+  .problem-card { box-shadow: none !important; border: 1.5px solid #64748b !important; border-top: 3px solid #1e3a8a !important; break-inside: avoid-page; page-break-inside: avoid; margin-bottom: 24px !important; }
+  .problem-card.hidden { display: block !important; }
+  .section-header, .section-badge, .de-bai-box, .problem-header, .solution-details summary, .answer-box, .callout, .summary-box, .badge, .part-heading { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .diagram-box, .answer-box, .callout { break-inside: avoid; page-break-inside: avoid; }
+}
+
+</style>
+  </head>
+<body data-topic-key="toan9_dang5_hoahoc">
+
+  <!-- Mobile top bar -->
+  <div class="mobile-topbar">
+    <button id="btn-menu" class="btn">☰ Mục lục</button>
+    <strong>Dạng 5: Toán Hóa học &amp; Hợp kim</strong>
+    <button onclick="window.print()" class="btn btn-primary">🖨 In PDF</button>
+  </div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="eyebrow">Toán 9 • Giải bài toán bằng cách lập PT &amp; HPT</div>
+        <h2>Dạng 5: Hóa học, Nồng độ &amp; Hợp kim</h2>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Tiến độ tự luyện</span>
+          <span id="progress-text">0/13 bài (0%)</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <div class="nav-group-title">Mục lục Dạng 5</div>
+        <a href="#ly-thuyet" class="nav-link active">
+          <span>0. Kiến thức &amp; Phương pháp</span>
+          <span class="nav-count">4 thẻ</span>
+        </a>
+        <a href="#nhom-1" class="nav-link">
+          <span>Nhóm 1. Cân bằng PTHH &amp; Phản ứng</span>
+          <span class="nav-count">2 bài</span>
+        </a>
+        <a href="#nhom-2" class="nav-link">
+          <span>Nhóm 2. Hợp kim, KLR &amp; Quặng – Thép</span>
+          <span class="nav-count">6 bài</span>
+        </a>
+        <a href="#nhom-3" class="nav-link">
+          <span>Nhóm 3. Pha trộn dung dịch &amp; C%</span>
+          <span class="nav-count">5 bài</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <a href="./index.html" class="btn" style="text-decoration:none;background:#f8fafc;">← Mục lục tổng (6 Dạng)</a>
+        <button id="btn-expand-all" class="btn">Mở tất cả bài giải</button>
+        <button id="btn-collapse-all" class="btn">Ẩn tất cả bài giải (tự làm)</button>
+        <button id="btn-print" class="btn btn-primary">In / Lưu thành PDF</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Hero -->
+      <header class="hero">
+        <span class="hero-tag">DẠNG 5 • BÀI 2.129 → BÀI 2.141 • BẢN BIÊN SOẠN HOÀN CHỈNH</span>
+        <h1>Dạng toán liên quan đến Hóa học, Nồng độ dung dịch &amp; Hợp kim</h1>
+        <p>
+          Hệ thống đầy đủ phương pháp giải, bảng phân tích ẩn số, sơ đồ minh họa trực quan SVG và lời giải chi tiết từng bước (không làm tắt) cho toàn bộ <strong>13 bài tập</strong> (<code>Bài 2.129</code> → <code>Bài 2.141</code>, tài liệu Star Education — Toán 9).
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">🧪 3 nhóm bài trọng tâm</div>
+          <div class="hero-stat">✏️ 13 bài giải chi tiết từng bước</div>
+          <div class="hero-stat">📐 13 sơ đồ SVG sắc nét</div>
+          <div class="hero-stat">🎯 Kiểm chứng 100% đáp số &amp; điều kiện</div>
+        </div>
+      </header>
+
+      <!-- Sticky Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="search-input" class="search-input" type="text" placeholder="Tìm nhanh theo số bài, từ khóa (vd: 2.135, H2SO4, hợp kim, quặng, muối, HCl, bậc 2)..." />
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">Tất cả (13)</button>
+          <button class="pill" data-filter="basic">Cơ bản (8)</button>
+          <button class="pill" data-filter="medium">Khá - Giỏi (3)</button>
+          <button class="pill" data-filter="hard">Nâng cao (2)</button>
+          <button class="pill" data-filter="todo">Chưa làm</button>
+        </div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- PHẦN 0: TÓM TẮT KIẾN THỨC & PHƯƠNG PHÁP GIẢI         -->
+      <!-- ==================================================== -->
+      <section id="ly-thuyet" class="section-block">
+        <div class="section-header">
+          <span class="section-badge">Phần 0</span>
+          <h2>Tóm tắt Kiến thức &amp; Phương pháp giải (Toán Hóa học – Nồng độ – Hợp kim)</h2>
+        </div>
+
+        <div class="theory-grid">
+          <!-- Card 1 -->
+          <div class="theory-card">
+            <h3>1. Phương pháp đại số cân bằng PTHH</h3>
+            <ul>
+              <li><strong>Nguyên tắc bảo toàn nguyên tố:</strong> Trong phản ứng hóa học, tổng số nguyên tử của mỗi nguyên tố ở vế trái (chất tham gia) luôn bằng tổng số nguyên tử của nguyên tố đó ở vế phải (sản phẩm).</li>
+              <li><strong>Quy trình 4 bước:</strong>
+                <ul>
+                  <li><em>Bước 1:</em> Đặt các hệ số chưa biết <span class="m">x, y, z, …</span> là các số nguyên dương nhỏ nhất (nguyên tố cùng nhau).</li>
+                  <li><em>Bước 2:</em> Lập phương trình cân bằng số nguyên tử cho từng nguyên tố.</li>
+                  <li><em>Bước 3:</em> Chọn một ẩn bằng giá trị nguyên dương nhỏ nhất sao cho các ẩn còn lại đều là số nguyên dương (không còn phân số).</li>
+                  <li><em>Bước 4:</em> Thay hệ số vào PTHH và kiểm tra lại số nguyên tử từng nguyên tố.</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="eq">Tổng nguyên tử nguyên tố E (vế trái) = Tổng nguyên tử nguyên tố E (vế phải)</div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="theory-card teal">
+            <h3>2. Khối lượng riêng &amp; Bài toán hợp kim</h3>
+            <ul>
+              <li><strong>Công thức liên hệ khối lượng – thể tích – khối lượng riêng:</strong></li>
+            </ul>
+            <div class="eq">m = D · V &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;|&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; V = <span class="frac"><span class="num">m</span><span class="den">D</span></span> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;|&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; D = <span class="frac"><span class="num">m</span><span class="den">V</span></span></div>
+            <ul>
+              <li><strong>Quy đổi đơn vị cực kỳ quan trọng (tránh sai 1000 lần!):</strong>
+                <ul>
+                  <li><span class="m">1 kg/m<sup>3</sup> = 0,001 g/cm<sup>3</sup> ⇔ 1000 kg/m<sup>3</sup> = 1 g/cm<sup>3</sup></span>.</li>
+                  <li>Ví dụ: <span class="m">7800 kg/m<sup>3</sup> = 7,8 g/cm<sup>3</sup></span>; <span class="m">7000 kg/m<sup>3</sup> = 7 g/cm<sup>3</sup></span>.</li>
+                  <li><span class="m">1 ml = 1 cm<sup>3</sup></span>; <span class="m">1 lít = 1 dm<sup>3</sup> = 1000 cm<sup>3</sup></span>.</li>
+                </ul>
+              </li>
+              <li><strong>Khi trộn 2 kim loại hoặc 2 chất lỏng (không hao hụt thể tích):</strong></li>
+            </ul>
+            <div class="eq">m<sub>hh</sub> = m<sub>1</sub> + m<sub>2</sub> &nbsp;&nbsp;&nbsp;&nbsp; và &nbsp;&nbsp;&nbsp;&nbsp; V<sub>hh</sub> = V<sub>1</sub> + V<sub>2</sub> = <span class="frac"><span class="num">m<sub>1</sub></span><span class="den">D<sub>1</sub></span></span> + <span class="frac"><span class="num">m<sub>2</sub></span><span class="den">D<sub>2</sub></span></span></div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="theory-card purple">
+            <h3>3. Nồng độ phần trăm &amp; Pha trộn dung dịch</h3>
+            <ul>
+              <li><strong>Định nghĩa nồng độ phần trăm (<span class="m">C%</span>):</strong> Cho biết số gam chất tan có trong <span class="m">100 g</span> dung dịch:</li>
+            </ul>
+            <div class="eq">C% = <span class="frac"><span class="num">m<sub>ct</sub></span><span class="den">m<sub>dd</sub></span></span> · 100% &nbsp;&nbsp; ⇒ &nbsp;&nbsp; m<sub>ct</sub> = m<sub>dd</sub> · C% &nbsp;&nbsp;&nbsp;&nbsp; (m<sub>dd</sub> = m<sub>ct</sub> + m<sub>nước</sub>)</div>
+            <ul>
+              <li><strong>Khi trộn 2 dung dịch cùng chất tan:</strong>
+                <ul>
+                  <li>Bảo toàn khối lượng dung dịch: <span class="m">m<sub>dd mới</sub> = m<sub>dd 1</sub> + m<sub>dd 2</sub></span>.</li>
+                  <li>Bảo toàn khối lượng chất tan: <span class="m">m<sub>ct mới</sub> = m<sub>ct 1</sub> + m<sub>ct 2</sub></span>.</li>
+                </ul>
+              </li>
+              <li><strong>Khi đổ thêm <span class="m">a (g)</span> nước nguyên chất:</strong> <span class="m">m<sub>ct</sub></span> <em>không đổi</em>, còn <span class="m">m<sub>dd sau</sub> = m<sub>dd đầu</sub> + a</span> nên <span class="m">C%</span> <em>giảm</em>.</li>
+              <li><strong>Lưu ý điều kiện:</strong> <span class="m">0 &lt; C% &lt; 100%</span> và <span class="m">m<sub>dd</sub> &gt; m<sub>ct</sub> &gt; 0</span>.</li>
+            </ul>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="theory-card amber">
+            <h3>4. Mol &amp; Phản ứng oxit kim loại với axit <span class="m">H<sub>2</sub>SO<sub>4</sub></span></h3>
+            <ul>
+              <li><strong>Công thức tính số mol (<span class="m">n</span>) theo khối lượng (<span class="m">m</span>) và khối lượng mol (<span class="m">M</span>):</strong></li>
+            </ul>
+            <div class="eq">n = <span class="frac"><span class="num">m</span><span class="den">M</span></span> &nbsp;&nbsp;&nbsp;&nbsp; ⇔ &nbsp;&nbsp;&nbsp;&nbsp; m = n · M</div>
+            <ul>
+              <li><strong>Khối lượng mol thường gặp:</strong> <span class="m">H = 1</span>, <span class="m">O = 16</span>, <span class="m">S = 32</span>, <span class="m">Fe = 56</span>, <span class="m">Cu = 64</span>.
+                <ul>
+                  <li><span class="m">M<sub>H<sub>2</sub>SO<sub>4</sub></sub> = 2 · 1 + 32 + 4 · 16 = 98 g/mol</span>.</li>
+                  <li><span class="m">M<sub>CuO</sub> = 64 + 16 = 80 g/mol</span>; <span class="m">M<sub>Fe<sub>2</sub>O<sub>3</sub></sub> = 2 · 56 + 3 · 16 = 160 g/mol</span>.</li>
+                </ul>
+              </li>
+              <li><strong>Hai PTHH oxit bazơ tác dụng với axit <span class="m">H<sub>2</sub>SO<sub>4</sub></span> loãng:</strong>
+                <ul>
+                  <li><span class="m">CuO + H<sub>2</sub>SO<sub>4</sub> → CuSO<sub>4</sub> + H<sub>2</sub>O</span> (tỉ lệ mol <span class="m">1 : 1</span>).</li>
+                  <li><span class="m">Fe<sub>2</sub>O<sub>3</sub> + 3H<sub>2</sub>SO<sub>4</sub> → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3H<sub>2</sub>O</span> (tỉ lệ mol <span class="m">1 : 3</span>).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- NHÓM 1: CÂN BẰNG PTHH BẰNG ĐẠI SỐ & PHẢN ỨNG HÓA HỌC -->
+      <!-- ==================================================== -->
+      <section id="nhom-1" class="section-block">
+        <div class="section-header">
+          <span class="section-badge">Nhóm 1</span>
+          <h2>Cân bằng PTHH bằng đại số &amp; Phản ứng hóa học (2 bài)</h2>
+        </div>
+
+        <!-- Bài 2.129 -->
+        <article id="bai-2-129" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.129</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Cân bằng các phương trình hóa học sau bằng phương pháp đại số:</strong></p>
+              <ol type="a">
+                <li><strong><span class="m">NO + O<sub>2</sub> → NO<sub>2</sub></span>.</strong></li>
+                <li><strong><span class="m">Ag + Cl<sub>2</sub> → AgCl</span>.</strong></li>
+                <li><strong><span class="m">CO<sub>2</sub> + C → CO</span>.</strong></li>
+                <li><strong><span class="m">Fe + Cl<sub>2</sub> → FeCl<sub>3</sub></span>.</strong></li>
+                <li><strong><span class="m">Al + O<sub>2</sub> → Al<sub>2</sub>O<sub>3</sub></span>.</strong></li>
+              </ol>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr129" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                    </defs>
+                    <rect x="10" y="10" width="620" height="145" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="320" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">NGUYÊN TẮC CÂN BẰNG ĐẠI SỐ: BẢO TOÀN SỐ NGUYÊN TỬ HAI VẾ</text>
+
+                    <!-- Top example: d) 2Fe + 3Cl2 -> 2FeCl3 -->
+                    <rect x="28" y="42" width="155" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+                    <text x="105" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">x Fe + y Cl₂</text>
+                    <text x="105" y="78" text-anchor="middle" font-size="11.5" fill="#475569">Fe: x | Cl: 2y</text>
+
+                    <line x1="188" y1="64" x2="232" y2="64" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr129)"/>
+
+                    <rect x="238" y="42" width="125" height="44" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="300" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">z FeCl₃</text>
+                    <text x="300" y="78" text-anchor="middle" font-size="11.5" fill="#475569">Fe: z | Cl: 3z</text>
+
+                    <rect x="380" y="42" width="234" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+                    <text x="497" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Hệ: x = z và 2y = 3z</text>
+                    <text x="497" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Chọn z = 2 ⇒ x = 2, y = 3</text>
+
+                    <!-- Bottom example: e) 4Al + 3O2 -> 2Al2O3 -->
+                    <rect x="28" y="98" width="155" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+                    <text x="105" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">x Al + y O₂</text>
+                    <text x="105" y="134" text-anchor="middle" font-size="11.5" fill="#475569">Al: x | O: 2y</text>
+
+                    <line x1="188" y1="120" x2="232" y2="120" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr129)"/>
+
+                    <rect x="238" y="98" width="125" height="44" rx="8" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.5"/>
+                    <text x="300" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">z Al₂O₃</text>
+                    <text x="300" y="134" text-anchor="middle" font-size="11.5" fill="#475569">Al: 2z | O: 3z</text>
+
+                    <rect x="380" y="98" width="234" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+                    <text x="497" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">Hệ: x = 2z và 2y = 3z</text>
+                    <text x="497" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Chọn z = 2 ⇒ x = 4, y = 3</text>
+                  </svg>
+                  <div class="diagram-caption">Minh họa thiết lập hệ phương trình bảo toàn số nguyên tử cho các ý d) và e)</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Ý</th>
+                      <th>Đặt hệ số (<span class="m">x, y, z</span> nguyên dương)</th>
+                      <th>Hệ bảo toàn nguyên tử</th>
+                      <th>Chọn hệ số nhỏ nhất</th>
+                      <th>Bộ <span class="m">(x; y; z)</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>a</strong></td>
+                      <td><span class="m">xNO + yO<sub>2</sub> → zNO<sub>2</sub></span></td>
+                      <td><span class="m">N: x = z</span>; <span class="m">O: x + 2y = 2z</span></td>
+                      <td><span class="m">y = 1</span></td>
+                      <td><span class="m">(2; 1; 2)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>b</strong></td>
+                      <td><span class="m">xAg + yCl<sub>2</sub> → zAgCl</span></td>
+                      <td><span class="m">Ag: x = z</span>; <span class="m">Cl: 2y = z</span></td>
+                      <td><span class="m">y = 1</span></td>
+                      <td><span class="m">(2; 1; 2)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>c</strong></td>
+                      <td><span class="m">xCO<sub>2</sub> + yC → zCO</span></td>
+                      <td><span class="m">C: x + y = z</span>; <span class="m">O: 2x = z</span></td>
+                      <td><span class="m">x = 1</span></td>
+                      <td><span class="m">(1; 1; 2)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>d</strong></td>
+                      <td><span class="m">xFe + yCl<sub>2</sub> → zFeCl<sub>3</sub></span></td>
+                      <td><span class="m">Fe: x = z</span>; <span class="m">Cl: 2y = 3z</span></td>
+                      <td><span class="m">z = 2</span></td>
+                      <td><span class="m">(2; 3; 2)</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>e</strong></td>
+                      <td><span class="m">xAl + yO<sub>2</sub> → zAl<sub>2</sub>O<sub>3</sub></span></td>
+                      <td><span class="m">Al: x = 2z</span>; <span class="m">O: 2y = 3z</span></td>
+                      <td><span class="m">z = 2</span></td>
+                      <td><span class="m">(4; 3; 2)</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Với mỗi phương trình hóa học có 3 công thức hóa học, ta đặt 3 ẩn nguyên dương <span class="m">x, y, z</span> và viết đủ 2 phương trình bảo toàn số nguyên tử của 2 nguyên tố. Ta luôn rút được hai ẩn theo ẩn thứ ba, rồi chọn giá trị nguyên dương nhỏ nhất (thường bằng mẫu số chung) để cả ba hệ số <span class="m">x, y, z</span> đều là số nguyên dương tối giản.
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Câu a) Cân bằng <span class="m">NO + O<sub>2</sub> → NO<sub>2</sub></span></div>
+                    Đặt các hệ số nguyên dương <span class="m">x, y, z</span> vào phương trình:
+                    <div class="eq">xNO + yO<sub>2</sub> → zNO<sub>2</sub></div>
+                    Vì số nguyên tử của từng nguyên tố <span class="m">N</span> và <span class="m">O</span> ở hai vế phải bằng nhau, ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x = z &nbsp;&nbsp; (cân bằng N)</div><div>x + 2y = 2z &nbsp;&nbsp; (cân bằng O)</div></span></span></div>
+                    Thay <span class="m">z = x</span> vào phương trình thứ hai: <span class="m">x + 2y = 2x ⇔ x = 2y</span>. Do đó <span class="m">z = x = 2y</span>.<br/>
+                    Chọn <span class="m">y = 1</span> (số nguyên dương nhỏ nhất), ta được <span class="m">x = 2</span> và <span class="m">z = 2</span>.<br/>
+                    Kiểm tra: Vế trái có <span class="m">2 N</span> và <span class="m">2 + 2 = 4 O</span>; vế phải có <span class="m">2 N</span> và <span class="m">2 · 2 = 4 O</span> (thỏa mãn).<br/>
+                    Phương trình hóa học đã cân bằng: <strong><span class="m">2NO + O<sub>2</sub> → 2NO<sub>2</sub></span></strong>.
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu b) Cân bằng <span class="m">Ag + Cl<sub>2</sub> → AgCl</span></div>
+                    Đặt các hệ số nguyên dương <span class="m">x, y, z</span> vào phương trình:
+                    <div class="eq">xAg + yCl<sub>2</sub> → zAgCl</div>
+                    Cân bằng số nguyên tử <span class="m">Ag</span> và <span class="m">Cl</span> ở hai vế, ta được hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x = z &nbsp;&nbsp; (cân bằng Ag)</div><div>2y = z &nbsp;&nbsp; (cân bằng Cl)</div></span></span></div>
+                    Suy ra <span class="m">x = z = 2y</span>. Chọn <span class="m">y = 1</span> (nhỏ nhất), ta thu được <span class="m">x = 2</span> và <span class="m">z = 2</span>.<br/>
+                    Kiểm tra: Hai vế đều có <span class="m">2 Ag</span> và <span class="m">2 Cl</span> (thỏa mãn).<br/>
+                    Phương trình hóa học đã cân bằng: <strong><span class="m">2Ag + Cl<sub>2</sub> → 2AgCl</span></strong>.
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu c) Cân bằng <span class="m">CO<sub>2</sub> + C → CO</span></div>
+                    Đặt các hệ số nguyên dương <span class="m">x, y, z</span> vào phương trình:
+                    <div class="eq">xCO<sub>2</sub> + yC → zCO</div>
+                    Cân bằng số nguyên tử <span class="m">C</span> và <span class="m">O</span> ở hai vế, ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + y = z &nbsp;&nbsp; (cân bằng C)</div><div>2x = z &nbsp;&nbsp; (cân bằng O)</div></span></span></div>
+                    Thay <span class="m">z = 2x</span> vào phương trình thứ nhất: <span class="m">x + y = 2x ⇔ y = x</span>.<br/>
+                    Chọn <span class="m">x = 1</span> (nhỏ nhất), ta được <span class="m">y = 1</span> và <span class="m">z = 2</span>.<br/>
+                    Kiểm tra: Vế trái có <span class="m">1 + 1 = 2 C</span> và <span class="m">2 O</span>; vế phải có <span class="m">2 C</span> và <span class="m">2 O</span> (thỏa mãn).<br/>
+                    Phương trình hóa học đã cân bằng: <strong><span class="m">CO<sub>2</sub> + C → 2CO</span></strong>.
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu d) Cân bằng <span class="m">Fe + Cl<sub>2</sub> → FeCl<sub>3</sub></span></div>
+                    Đặt các hệ số nguyên dương <span class="m">x, y, z</span> vào phương trình:
+                    <div class="eq">xFe + yCl<sub>2</sub> → zFeCl<sub>3</sub></div>
+                    Cân bằng số nguyên tử <span class="m">Fe</span> và <span class="m">Cl</span> ở hai vế, ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x = z &nbsp;&nbsp; (cân bằng Fe)</div><div>2y = 3z &nbsp;&nbsp; (cân bằng Cl)</div></span></span> ⇔ <span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x = z</div><div>y = <span class="frac"><span class="num">3</span><span class="den">2</span></span>z</div></span></span></div>
+                    Để <span class="m">y = <span class="frac"><span class="num">3</span><span class="den">2</span></span>z</span> là số nguyên dương nhỏ nhất, ta chọn <span class="m">z = 2</span>. Khi đó <span class="m">x = 2</span> và <span class="m">y = <span class="frac"><span class="num">3</span><span class="den">2</span></span> · 2 = 3</span>.<br/>
+                    Kiểm tra: Hai vế đều có <span class="m">2 Fe</span> và <span class="m">6 Cl</span> (thỏa mãn).<br/>
+                    Phương trình hóa học đã cân bằng: <strong><span class="m">2Fe + 3Cl<sub>2</sub> → 2FeCl<sub>3</sub></span></strong>.
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu e) Cân bằng <span class="m">Al + O<sub>2</sub> → Al<sub>2</sub>O<sub>3</sub></span></div>
+                    Đặt các hệ số nguyên dương <span class="m">x, y, z</span> vào phương trình:
+                    <div class="eq">xAl + yO<sub>2</sub> → zAl<sub>2</sub>O<sub>3</sub></div>
+                    Cân bằng số nguyên tử <span class="m">Al</span> và <span class="m">O</span> ở hai vế, ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x = 2z &nbsp;&nbsp; (cân bằng Al)</div><div>2y = 3z &nbsp;&nbsp; (cân bằng O)</div></span></span> ⇔ <span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x = 2z</div><div>y = <span class="frac"><span class="num">3</span><span class="den">2</span></span>z</div></span></span></div>
+                    Để <span class="m">y = <span class="frac"><span class="num">3</span><span class="den">2</span></span>z</span> là số nguyên dương nhỏ nhất, ta chọn <span class="m">z = 2</span>. Khi đó <span class="m">x = 2 · 2 = 4</span> và <span class="m">y = <span class="frac"><span class="num">3</span><span class="den">2</span></span> · 2 = 3</span>.<br/>
+                    Kiểm tra: Hai vế đều có <span class="m">4 Al</span> và <span class="m">6 O</span> (thỏa mãn).<br/>
+                    Phương trình hóa học đã cân bằng: <strong><span class="m">4Al + 3O<sub>2</sub> → 2Al<sub>2</sub>O<sub>3</sub></span></strong>.
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>a) <span class="m">2NO + O<sub>2</sub> → 2NO<sub>2</sub></span> &nbsp;|&nbsp; b) <span class="m">2Ag + Cl<sub>2</sub> → 2AgCl</span> &nbsp;|&nbsp; c) <span class="m">CO<sub>2</sub> + C → 2CO</span> &nbsp;|&nbsp; d) <span class="m">2Fe + 3Cl<sub>2</sub> → 2FeCl<sub>3</sub></span> &nbsp;|&nbsp; e) <span class="m">4Al + 3O<sub>2</sub> → 2Al<sub>2</sub>O<sub>3</sub></span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.135 -->
+        <article id="bai-2-135" class="problem-card" data-level="medium">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.135</strong></span>
+              <span class="badge badge-medium"><strong>Khá - Giỏi</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Hòa tan hoàn toàn <span class="m">16 g</span> hỗn hợp bột <span class="m">CuO</span> và <span class="m">Fe<sub>2</sub>O<sub>3</sub></span> cần <span class="m">245 gam</span> dung dịch <span class="m">H<sub>2</sub>SO<sub>4</sub></span> <span class="m">10%</span>. Tính khối lượng của <span class="m">CuO</span> và <span class="m">Fe<sub>2</sub>O<sub>3</sub></span> (biết <span class="m">Fe = 56</span>, <span class="m">O = 16</span>, <span class="m">Cu = 64</span>).</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 175" width="600" height="165" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr135" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="159" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Hỗn hợp bột -->
+                    <rect x="24" y="28" width="168" height="118" rx="9" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+                    <text x="108" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">HỖN HỢP BỘT (16 g)</text>
+                    <rect x="38" y="60" width="140" height="32" rx="6" fill="#fef3c7" stroke="#fbbf24"/>
+                    <text x="108" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">CuO: x mol (80x g)</text>
+                    <rect x="38" y="102" width="140" height="32" rx="6" fill="#fee2e2" stroke="#fca5a5"/>
+                    <text x="108" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">Fe₂O₃: y mol (160y g)</text>
+
+                    <!-- Plus sign -->
+                    <text x="212" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Beaker H2SO4 -->
+                    <path d="M236,36 L236,136 Q236,146 246,146 L380,146 Q390,146 390,136 L390,36" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <rect x="238" y="68" width="150" height="76" rx="4" fill="#dbeafe" opacity="0.85"/>
+                    <text x="313" y="54" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">dd H₂SO₄ 10%</text>
+                    <text x="313" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">m_dd = 245 g</text>
+                    <text x="313" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">m_ct = 24,5 g</text>
+                    <text x="313" y="130" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">n = 0,25 mol</text>
+
+                    <!-- Arrow -->
+                    <line x1="400" y1="88" x2="438" y2="88" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr135)"/>
+
+                    <!-- Hệ PT box -->
+                    <rect x="448" y="28" width="170" height="118" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+                    <text x="533" y="50" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">HỆ PHƯƠNG TRÌNH</text>
+                    <text x="533" y="76" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">80x + 160y = 16</text>
+                    <text x="533" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">x + 3y = 0,25</text>
+                    <line x1="468" y1="109" x2="598" y2="109" stroke="#6ee7b7" stroke-width="1.2"/>
+                    <text x="533" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">⇒ x = 0,1 ; y = 0,05</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ phản ứng hòa tan hỗn hợp <span class="m">CuO</span> và <span class="m">Fe<sub>2</sub>O<sub>3</sub></span> bằng dung dịch <span class="m">H<sub>2</sub>SO<sub>4</sub></span> <span class="m">10%</span></div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Chất phản ứng</th>
+                      <th>Khối lượng mol (<span class="m">M</span>)</th>
+                      <th>Số mol (<span class="m">n</span>)</th>
+                      <th>Khối lượng (<span class="m">m = n · M</span>)</th>
+                      <th>Số mol <span class="m">H<sub>2</sub>SO<sub>4</sub></span> cần dùng</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="m">CuO</span></td>
+                      <td><span class="m">64 + 16 = 80 g/mol</span></td>
+                      <td><span class="m">x</span> (<span class="m">mol</span>)</td>
+                      <td><span class="m">80x</span> (<span class="m">g</span>)</td>
+                      <td><span class="m">x</span> (<span class="m">mol</span>)</td>
+                    </tr>
+                    <tr>
+                      <td><span class="m">Fe<sub>2</sub>O<sub>3</sub></span></td>
+                      <td><span class="m">2 · 56 + 3 · 16 = 160 g/mol</span></td>
+                      <td><span class="m">y</span> (<span class="m">mol</span>)</td>
+                      <td><span class="m">160y</span> (<span class="m">g</span>)</td>
+                      <td><span class="m">3y</span> (<span class="m">mol</span>)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Tổng cộng</strong></td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td><strong><span class="m">80x + 160y = 16</span></strong></td>
+                      <td><strong><span class="m">x + 3y = 0,25</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Với bài toán có phản ứng hóa học, đặt ẩn là <strong>số mol</strong> của mỗi chất (<span class="m">x, y</span>) sẽ giúp lập phương trình tỉ lệ mol theo PTHH gọn và tránh sai phân số! Trước hết ta tính khối lượng chất tan và số mol <span class="m">H<sub>2</sub>SO<sub>4</sub></span> (nhớ <span class="m">H = 1</span>, <span class="m">S = 32</span>, <span class="m">O = 16 ⇒ M<sub>H<sub>2</sub>SO<sub>4</sub></sub> = 98</span>), viết đúng 2 PTHH đã cân bằng rồi lập hệ phương trình theo tổng khối lượng hỗn hợp và tổng số mol axit.
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Tính khối lượng và số mol <span class="m">H<sub>2</sub>SO<sub>4</sub></span> nguyên chất</div>
+                    Khối lượng chất tan <span class="m">H<sub>2</sub>SO<sub>4</sub></span> có trong <span class="m">245 g</span> dung dịch nồng độ <span class="m">10%</span> là:
+                    <div class="eq">m<sub>H<sub>2</sub>SO<sub>4</sub></sub> = m<sub>dd</sub> · C% = 245 · <span class="frac"><span class="num">10</span><span class="den">100</span></span> = 24,5 (g).</div>
+                    Khối lượng mol của axit sunfuric (với <span class="m">H = 1</span>, <span class="m">S = 32</span>, <span class="m">O = 16</span>) là:
+                    <div class="eq">M<sub>H<sub>2</sub>SO<sub>4</sub></sub> = 2 · 1 + 32 + 4 · 16 = 98 (g/mol).</div>
+                    Số mol <span class="m">H<sub>2</sub>SO<sub>4</sub></span> đã dùng là:
+                    <div class="eq">n<sub>H<sub>2</sub>SO<sub>4</sub></sub> = <span class="frac"><span class="num">m<sub>H<sub>2</sub>SO<sub>4</sub></sub></span><span class="den">M<sub>H<sub>2</sub>SO<sub>4</sub></sub></span></span> = <span class="frac"><span class="num">24,5</span><span class="den">98</span></span> = 0,25 (mol).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Đặt ẩn và viết phương trình hóa học</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">mol</span>) lần lượt là số mol của <span class="m">CuO</span> và <span class="m">Fe<sub>2</sub>O<sub>3</sub></span> có trong <span class="m">16 g</span> hỗn hợp. Điều kiện: <span class="m">x &gt; 0</span>, <span class="m">y &gt; 0</span>.<br/>
+                    Khối lượng mol của hai oxit:
+                    <div class="eq">M<sub>CuO</sub> = 64 + 16 = 80 (g/mol), &nbsp;&nbsp;&nbsp;&nbsp; M<sub>Fe<sub>2</sub>O<sub>3</sub></sub> = 2 · 56 + 3 · 16 = 160 (g/mol).</div>
+                    Theo đề bài, tổng khối lượng hai oxit là <span class="m">16 g</span>, nên ta có phương trình thứ nhất:
+                    <div class="eq">80x + 160y = 16 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; x + 2y = 0,2 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    Hai phương trình hóa học xảy ra khi hòa tan hỗn hợp trong dung dịch <span class="m">H<sub>2</sub>SO<sub>4</sub></span>:
+                    <div class="eq">CuO + H<sub>2</sub>SO<sub>4</sub> → CuSO<sub>4</sub> + H<sub>2</sub>O</div>
+                    <div class="eq">Fe<sub>2</sub>O<sub>3</sub> + 3H<sub>2</sub>SO<sub>4</sub> → Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3H<sub>2</sub>O</div>
+                    Theo tỉ lệ mol trong hai phương trình hóa học:
+                    <br/>• <span class="m">x mol</span> <span class="m">CuO</span> phản ứng với <span class="m">x mol</span> <span class="m">H<sub>2</sub>SO<sub>4</sub></span>.
+                    <br/>• <span class="m">y mol</span> <span class="m">Fe<sub>2</sub>O<sub>3</sub></span> phản ứng với <span class="m">3y mol</span> <span class="m">H<sub>2</sub>SO<sub>4</sub></span>.
+                    <br/>Vì tổng số mol <span class="m">H<sub>2</sub>SO<sub>4</sub></span> phản ứng là <span class="m">0,25 mol</span>, ta có phương trình thứ hai:
+                    <div class="eq">x + 3y = 0,25 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 3: Giải hệ phương trình và tính khối lượng mỗi oxit</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + 2y = 0,2</div><div>x + 3y = 0,25</div></span></span></div>
+                    Lấy phương trình dưới trừ phương trình trên vế theo vế:
+                    <div class="eq">(x + 3y) − (x + 2y) = 0,25 − 0,2 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; y = 0,05 (thỏa mãn y &gt; 0).</div>
+                    Thay <span class="m">y = 0,05</span> vào phương trình <span class="m">(1)</span>:
+                    <div class="eq">x + 2 · 0,05 = 0,2 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; x + 0,1 = 0,2 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; x = 0,1 (thỏa mãn x &gt; 0).</div>
+                    Từ đó suy ra khối lượng của từng chất trong hỗn hợp ban đầu:
+                    <div class="eq">m<sub>CuO</sub> = x · M<sub>CuO</sub> = 0,1 · 80 = 8 (g).</div>
+                    <div class="eq">m<sub>Fe<sub>2</sub>O<sub>3</sub></sub> = y · M<sub>Fe<sub>2</sub>O<sub>3</sub></sub> = 0,05 · 160 = 8 (g).</div>
+                    <em>Kiểm tra lại:</em> Tổng khối lượng <span class="m">= 8 + 8 = 16 g</span>; tổng số mol axit <span class="m">= 0,1 + 3 · 0,05 = 0,25 mol</span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Khối lượng <span class="m">CuO</span> là <span class="m">8 g</span> và khối lượng <span class="m">Fe<sub>2</sub>O<sub>3</sub></span> là <span class="m">8 g</span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- NHÓM 2: HỢP KIM, KHỐI LƯỢNG RIÊNG & QUẶNG – THÉP     -->
+      <!-- ==================================================== -->
+      <section id="nhom-2" class="section-block">
+        <div class="section-header">
+          <span class="section-badge">Nhóm 2</span>
+          <h2>Hợp kim, Khối lượng riêng &amp; Quặng – Thép (6 bài)</h2>
+        </div>
+
+        <!-- Bài 2.130 -->
+        <article id="bai-2-130" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.130</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Một vật có khối lượng <span class="m">279 gam</span> và có thể tích <span class="m">37 ml</span> là hợp kim của sắt và kẽm. Tính xem trong đó có bao nhiêu gam sắt và bao nhiêu gam kẽm? Biết khối lượng riêng của sắt là <span class="m">7800 kg/m<sup>3</sup></span> và khối lượng riêng của kẽm là <span class="m">7000 kg/m<sup>3</sup></span>.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 160" width="600" height="150" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr130" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="144" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Fe block -->
+                    <rect x="24" y="28" width="155" height="104" rx="8" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+                    <text x="101" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">SẮT (Fe)</text>
+                    <text x="101" y="73" text-anchor="middle" font-size="12" fill="#334155">m₁ = x (g)</text>
+                    <text x="101" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">D₁ = 7,8 g/cm³</text>
+                    <text x="101" y="116" text-anchor="middle" font-size="12" fill="#0f766e">V₁ = x / 7,8 (cm³)</text>
+
+                    <text x="198" y="87" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Zn block -->
+                    <rect x="216" y="28" width="155" height="104" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                    <text x="293" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">KẼM (Zn)</text>
+                    <text x="293" y="73" text-anchor="middle" font-size="12" fill="#334155">m₂ = y (g)</text>
+                    <text x="293" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">D₂ = 7 g/cm³</text>
+                    <text x="293" y="116" text-anchor="middle" font-size="12" fill="#0f766e">V₂ = y / 7 (cm³)</text>
+
+                    <line x1="382" y1="80" x2="418" y2="80" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr130)"/>
+
+                    <!-- Alloy block -->
+                    <rect x="428" y="24" width="188" height="112" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <text x="522" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">VẬT HỢP KIM Fe–Zn</text>
+                    <text x="522" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">m = x + y = 279 g</text>
+                    <text x="522" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">V = x/7,8 + y/7 = 37 cm³</text>
+                    <text x="522" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">(37 ml = 37 cm³)</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ bảo toàn khối lượng và thể tích của hợp kim Sắt – Kẽm sau khi đổi đơn vị về <span class="m">g</span> và <span class="m">cm<sup>3</sup></span></div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Thành phần</th>
+                      <th>Khối lượng <span class="m">m</span> (<span class="m">g</span>)</th>
+                      <th>Khối lượng riêng <span class="m">D</span> (<span class="m">g/cm<sup>3</sup></span>)</th>
+                      <th>Thể tích <span class="m">V = <span class="frac"><span class="num">m</span><span class="den">D</span></span></span> (<span class="m">cm<sup>3</sup></span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Sắt (<span class="m">Fe</span>)</td>
+                      <td><span class="m">x</span></td>
+                      <td><span class="m">7,8</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">x</span><span class="den">7,8</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td>Kẽm (<span class="m">Zn</span>)</td>
+                      <td><span class="m">y</span></td>
+                      <td><span class="m">7</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">y</span><span class="den">7</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Hợp kim</strong></td>
+                      <td><strong><span class="m">x + y = 279</span></strong></td>
+                      <td>—</td>
+                      <td><strong><span class="m"><span class="frac"><span class="num">x</span><span class="den">7,8</span></span> + <span class="frac"><span class="num">y</span><span class="den">7</span></span> = 37</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-warn">
+                  <div class="callout-title">⚠️ Lưu ý đổi đơn vị bắt buộc!</div>
+                  Đề bài cho khối lượng theo <span class="m">g</span>, thể tích theo <span class="m">ml</span>, nhưng khối lượng riêng lại theo <span class="m">kg/m<sup>3</sup></span>. Nếu quên đổi đơn vị sẽ sai lệch ngay lập tức! Ta quy đổi toàn bộ về hệ đơn vị thống nhất <strong><span class="m">g</span> – <span class="m">cm<sup>3</sup></span> – <span class="m">g/cm<sup>3</sup></span></strong> (vì <span class="m">1 ml = 1 cm<sup>3</sup></span> và <span class="m">1000 kg/m<sup>3</sup> = 1 g/cm<sup>3</sup></span>).
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đổi đơn vị đồng nhất</div>
+                    Ta quy đổi thể tích và khối lượng riêng về các đơn vị <span class="m">cm<sup>3</sup></span> và <span class="m">g/cm<sup>3</sup></span>:
+                    <div class="eq">V = 37 ml = 37 cm<sup>3</sup></div>
+                    <div class="eq">D<sub>sắt</sub> = 7800 kg/m<sup>3</sup> = <span class="frac"><span class="num">7800 · 1000 g</span><span class="den">10<sup>6</sup> cm<sup>3</sup></span></span> = 7,8 g/cm<sup>3</sup></div>
+                    <div class="eq">D<sub>kẽm</sub> = 7000 kg/m<sup>3</sup> = <span class="frac"><span class="num">7000 · 1000 g</span><span class="den">10<sup>6</sup> cm<sup>3</sup></span></span> = 7 g/cm<sup>3</sup>.</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Đặt ẩn, nêu điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">g</span>) lần lượt là khối lượng sắt và khối lượng kẽm có trong vật. Điều kiện: <span class="m">0 &lt; x, y &lt; 279</span>.<br/>
+                    • Tổng khối lượng của vật là <span class="m">279 g</span>, nên:
+                    <div class="eq">x + y = 279 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • Thể tích của phần sắt là <span class="m"><span class="frac"><span class="num">x</span><span class="den">7,8</span></span></span> (<span class="m">cm<sup>3</sup></span>), thể tích của phần kẽm là <span class="m"><span class="frac"><span class="num">y</span><span class="den">7</span></span></span> (<span class="m">cm<sup>3</sup></span>). Vì tổng thể tích của vật là <span class="m">37 cm<sup>3</sup></span>, ta có:
+                    <div class="eq"><span class="frac"><span class="num">x</span><span class="den">7,8</span></span> + <span class="frac"><span class="num">y</span><span class="den">7</span></span> = 37 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 3: Giải hệ phương trình</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + y = 279</div><div><span class="frac"><span class="num">x</span><span class="den">7,8</span></span> + <span class="frac"><span class="num">y</span><span class="den">7</span></span> = 37</div></span></span></div>
+                    Nhân hai vế phương trình <span class="m">(2)</span> với <span class="m">7,8 · 7 = 54,6</span> để khử mẫu:
+                    <div class="eq">7x + 7,8y = 37 · 54,6 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 7x + 7,8y = 2020,2 &nbsp;&nbsp;&nbsp;&nbsp; (2').</div>
+                    Nhân hai vế phương trình <span class="m">(1)</span> với <span class="m">7</span>:
+                    <div class="eq">7x + 7y = 279 · 7 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 7x + 7y = 1953 &nbsp;&nbsp;&nbsp;&nbsp; (1').</div>
+                    Lấy phương trình <span class="m">(2')</span> trừ phương trình <span class="m">(1')</span> vế theo vế:
+                    <div class="eq">(7x + 7,8y) − (7x + 7y) = 2020,2 − 1953 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 0,8y = 67,2 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; y = <span class="frac"><span class="num">67,2</span><span class="den">0,8</span></span> = 84.</div>
+                    Thay <span class="m">y = 84</span> vào phương trình <span class="m">(1)</span>:
+                    <div class="eq">x = 279 − 84 = 195.</div>
+                    Đối chiếu điều kiện: <span class="m">x = 195</span> và <span class="m">y = 84</span> đều thỏa mãn <span class="m">0 &lt; x, y &lt; 279</span>.<br/>
+                    <em>Kiểm tra lại:</em> Thể tích sắt <span class="m">= <span class="frac"><span class="num">195</span><span class="den">7,8</span></span> = 25 cm<sup>3</sup></span>; thể tích kẽm <span class="m">= <span class="frac"><span class="num">84</span><span class="den">7</span></span> = 12 cm<sup>3</sup></span>; tổng <span class="m">= 25 + 12 = 37 cm<sup>3</sup></span> (đúng!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Trong vật hợp kim có <span class="m">195 g</span> sắt và <span class="m">84 g</span> kẽm.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.131 -->
+        <article id="bai-2-131" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.131</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Một vật có khối lượng <span class="m">124 gam</span> và thể tích <span class="m">15 cm<sup>3</sup></span> là hợp kim của đồng và kẽm. Tính xem trong đó có bao nhiêu gam đồng và bao nhiêu gam kẽm, biết rằng cứ <span class="m">89 g</span> đồng thì có thể tích là <span class="m">10 cm<sup>3</sup></span> và <span class="m">7 g</span> kẽm có thể tích là <span class="m">1 cm<sup>3</sup></span>.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 160" width="600" height="150" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr131" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#b45309"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="144" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Cu block -->
+                    <rect x="24" y="24" width="165" height="112" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                    <text x="106" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">ĐỒNG (Cu)</text>
+                    <text x="106" y="68" text-anchor="middle" font-size="11.5" fill="#78350f">89 g ↔ 10 cm³</text>
+                    <text x="106" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">⇒ D_Cu = 8,9 g/cm³</text>
+                    <text x="106" y="112" text-anchor="middle" font-size="12" fill="#0f766e">m = x (g) ⇒ V = 10x/89</text>
+
+                    <text x="208" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Zn block -->
+                    <rect x="226" y="24" width="155" height="112" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                    <text x="303" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">KẼM (Zn)</text>
+                    <text x="303" y="68" text-anchor="middle" font-size="11.5" fill="#1e40af">7 g ↔ 1 cm³</text>
+                    <text x="303" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">⇒ D_Zn = 7 g/cm³</text>
+                    <text x="303" y="112" text-anchor="middle" font-size="12" fill="#0f766e">m = y (g) ⇒ V = y/7</text>
+
+                    <line x1="392" y1="80" x2="426" y2="80" stroke="#b45309" stroke-width="2.5" marker-end="url(#arr131)"/>
+
+                    <!-- Alloy block -->
+                    <rect x="436" y="24" width="182" height="112" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <text x="527" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#065f46">HỢP KIM Cu–Zn</text>
+                    <text x="527" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">x + y = 124 (g)</text>
+                    <text x="527" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">10x/89 + y/7 = 15 (cm³)</text>
+                    <text x="527" y="120" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">⇒ x = 89 g ; y = 35 g</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ quy đổi thể tích theo khối lượng của Đồng và Kẽm trong hợp kim</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kim loại</th>
+                      <th>Khối lượng <span class="m">m</span> (<span class="m">g</span>)</th>
+                      <th>Thể tích của <span class="m">1 g</span> (<span class="m">cm<sup>3</sup>/g</span>)</th>
+                      <th>Thể tích <span class="m">V</span> (<span class="m">cm<sup>3</sup></span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Đồng (<span class="m">Cu</span>)</td>
+                      <td><span class="m">x</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">10</span><span class="den">89</span></span></span> (từ <span class="m">D<sub>Cu</sub> = 8,9 g/cm<sup>3</sup></span>)</td>
+                      <td><span class="m"><span class="frac"><span class="num">10x</span><span class="den">89</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td>Kẽm (<span class="m">Zn</span>)</td>
+                      <td><span class="m">y</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">1</span><span class="den">7</span></span></span> (từ <span class="m">D<sub>Zn</sub> = 7 g/cm<sup>3</sup></span>)</td>
+                      <td><span class="m"><span class="frac"><span class="num">y</span><span class="den">7</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Hợp kim</strong></td>
+                      <td><strong><span class="m">x + y = 124</span></strong></td>
+                      <td>—</td>
+                      <td><strong><span class="m"><span class="frac"><span class="num">10x</span><span class="den">89</span></span> + <span class="frac"><span class="num">y</span><span class="den">7</span></span> = 15</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Đề bài không cho trực tiếp khối lượng riêng nhưng cho tỉ lệ khối lượng – thể tích: <span class="m">89 g</span> đồng chiếm <span class="m">10 cm<sup>3</sup></span> tức <span class="m">1 g</span> đồng chiếm <span class="m"><span class="frac"><span class="num">10</span><span class="den">89</span></span> cm<sup>3</sup></span> (tương đương <span class="m">D<sub>Cu</sub> = 8,9 g/cm<sup>3</sup></span>); <span class="m">7 g</span> kẽm chiếm <span class="m">1 cm<sup>3</sup></span> tức <span class="m">1 g</span> kẽm chiếm <span class="m"><span class="frac"><span class="num">1</span><span class="den">7</span></span> cm<sup>3</sup></span> (<span class="m">D<sub>Zn</sub> = 7 g/cm<sup>3</sup></span>). Giữ dạng phân số <span class="m"><span class="frac"><span class="num">10</span><span class="den">89</span></span></span> và <span class="m"><span class="frac"><span class="num">1</span><span class="den">7</span></span></span> khi quy đồng sẽ ra số nguyên cực đẹp!
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Tính khối lượng riêng (hoặc thể tích của <span class="m">1 g</span>) mỗi kim loại</div>
+                    • Cứ <span class="m">89 g</span> đồng có thể tích <span class="m">10 cm<sup>3</sup></span> nên <span class="m">1 g</span> đồng có thể tích là <span class="m"><span class="frac"><span class="num">10</span><span class="den">89</span></span> cm<sup>3</sup></span> (khối lượng riêng <span class="m">D<sub>Cu</sub> = <span class="frac"><span class="num">89</span><span class="den">10</span></span> = 8,9 g/cm<sup>3</sup></span>).<br/>
+                    • Cứ <span class="m">7 g</span> kẽm có thể tích <span class="m">1 cm<sup>3</sup></span> nên <span class="m">1 g</span> kẽm có thể tích là <span class="m"><span class="frac"><span class="num">1</span><span class="den">7</span></span> cm<sup>3</sup></span> (khối lượng riêng <span class="m">D<sub>Zn</sub> = <span class="frac"><span class="num">7</span><span class="den">1</span></span> = 7 g/cm<sup>3</sup></span>).
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Đặt ẩn, điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">g</span>) lần lượt là khối lượng đồng và khối lượng kẽm có trong vật. Điều kiện: <span class="m">0 &lt; x, y &lt; 124</span>.<br/>
+                    • Tổng khối lượng của vật là <span class="m">124 g</span>, nên:
+                    <div class="eq">x + y = 124 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • Thể tích của <span class="m">x (g)</span> đồng là <span class="m"><span class="frac"><span class="num">10</span><span class="den">89</span></span>x</span> (<span class="m">cm<sup>3</sup></span>), thể tích của <span class="m">y (g)</span> kẽm là <span class="m"><span class="frac"><span class="num">1</span><span class="den">7</span></span>y</span> (<span class="m">cm<sup>3</sup></span>). Vì tổng thể tích của vật là <span class="m">15 cm<sup>3</sup></span>, ta có:
+                    <div class="eq"><span class="frac"><span class="num">10x</span><span class="den">89</span></span> + <span class="frac"><span class="num">y</span><span class="den">7</span></span> = 15 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 3: Giải hệ phương trình</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + y = 124</div><div><span class="frac"><span class="num">10x</span><span class="den">89</span></span> + <span class="frac"><span class="num">y</span><span class="den">7</span></span> = 15</div></span></span></div>
+                    Nhân hai vế phương trình <span class="m">(2)</span> với mẫu chung <span class="m">89 · 7 = 623</span>:
+                    <div class="eq">70x + 89y = 15 · 623 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 70x + 89y = 9345 &nbsp;&nbsp;&nbsp;&nbsp; (2').</div>
+                    Nhân hai vế phương trình <span class="m">(1)</span> với <span class="m">70</span>:
+                    <div class="eq">70x + 70y = 124 · 70 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 70x + 70y = 8680 &nbsp;&nbsp;&nbsp;&nbsp; (1').</div>
+                    Lấy phương trình <span class="m">(2')</span> trừ phương trình <span class="m">(1')</span> vế theo vế:
+                    <div class="eq">(70x + 89y) − (70x + 70y) = 9345 − 8680 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 19y = 665 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; y = <span class="frac"><span class="num">665</span><span class="den">19</span></span> = 35.</div>
+                    Thay <span class="m">y = 35</span> vào phương trình <span class="m">(1)</span>:
+                    <div class="eq">x = 124 − 35 = 89.</div>
+                    Cả <span class="m">x = 89</span> và <span class="m">y = 35</span> đều thỏa mãn điều kiện <span class="m">0 &lt; x, y &lt; 124</span>.<br/>
+                    <em>Kiểm tra lại:</em> <span class="m">89 g</span> đồng chiếm <span class="m">10 cm<sup>3</sup></span>; <span class="m">35 g</span> kẽm chiếm <span class="m"><span class="frac"><span class="num">35</span><span class="den">7</span></span> = 5 cm<sup>3</sup></span>; tổng thể tích <span class="m">= 10 + 5 = 15 cm<sup>3</sup></span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Trong vật hợp kim có <span class="m">89 g</span> đồng và <span class="m">35 g</span> kẽm.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.132 -->
+        <article id="bai-2-132" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.132</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Một chiếc vòng nữ trang được làm từ vàng và bạc với thể tích là <span class="m">10 cm<sup>3</sup></span> và cân nặng <span class="m">171 g</span>. Biết vàng có khối lượng riêng là <span class="m">19,3 g/cm<sup>3</sup></span> còn bạc có khối lượng riêng là <span class="m">10,5 g/cm<sup>3</sup></span>. Hỏi thể tích của vàng và bạc được sử dụng để làm chiếc vòng? Biết rằng công thức tính khối lượng là <span class="m">m = D · V</span>, trong đó <span class="m">m</span> là khối lượng, <span class="m">D</span> là khối lượng riêng và <span class="m">V</span> là thể tích.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr132" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ca8a04"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="149" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Gold -->
+                    <rect x="24" y="28" width="155" height="106" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+                    <text x="101" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#854d0e">VÀNG (Au)</text>
+                    <text x="101" y="74" text-anchor="middle" font-size="12" fill="#334155">V₁ = x (cm³)</text>
+                    <text x="101" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#a16207">D₁ = 19,3 g/cm³</text>
+                    <text x="101" y="117" text-anchor="middle" font-size="12" fill="#0f766e">m₁ = 19,3x (g)</text>
+
+                    <text x="198" y="87" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Silver -->
+                    <rect x="216" y="28" width="155" height="106" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+                    <text x="293" y="50" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">BẠC (Ag)</text>
+                    <text x="293" y="74" text-anchor="middle" font-size="12" fill="#334155">V₂ = y (cm³)</text>
+                    <text x="293" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">D₂ = 10,5 g/cm³</text>
+                    <text x="293" y="117" text-anchor="middle" font-size="12" fill="#0f766e">m₂ = 10,5y (g)</text>
+
+                    <line x1="382" y1="81" x2="416" y2="81" stroke="#ca8a04" stroke-width="2.5" marker-end="url(#arr132)"/>
+
+                    <!-- Ring visual + summary -->
+                    <rect x="426" y="22" width="192" height="118" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <circle cx="462" cy="54" r="18" fill="none" stroke="#eab308" stroke-width="6"/>
+                    <circle cx="462" cy="54" r="14" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                    <text x="546" y="47" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">CHIẾC VÒNG</text>
+                    <text x="546" y="65" text-anchor="middle" font-size="11.5" fill="#047857">V = 10 cm³; m = 171 g</text>
+                    <text x="522" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">x + y = 10</text>
+                    <text x="522" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">19,3x + 10,5y = 171</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ cấu tạo chiếc vòng vàng – bạc: đặt ẩn trực tiếp theo thể tích <span class="m">x, y</span> (<span class="m">cm<sup>3</sup></span>)</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kim loại</th>
+                      <th>Thể tích <span class="m">V</span> (<span class="m">cm<sup>3</sup></span>)</th>
+                      <th>Khối lượng riêng <span class="m">D</span> (<span class="m">g/cm<sup>3</sup></span>)</th>
+                      <th>Khối lượng <span class="m">m = D · V</span> (<span class="m">g</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Vàng (<span class="m">Au</span>)</td>
+                      <td><span class="m">x</span></td>
+                      <td><span class="m">19,3</span></td>
+                      <td><span class="m">19,3x</span></td>
+                    </tr>
+                    <tr>
+                      <td>Bạc (<span class="m">Ag</span>)</td>
+                      <td><span class="m">y</span></td>
+                      <td><span class="m">10,5</span></td>
+                      <td><span class="m">10,5y</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Chiếc vòng</strong></td>
+                      <td><strong><span class="m">x + y = 10</span></strong></td>
+                      <td>—</td>
+                      <td><strong><span class="m">19,3x + 10,5y = 171</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Các đơn vị trong đề bài (<span class="m">cm<sup>3</sup></span>, <span class="m">g</span>, <span class="m">g/cm<sup>3</sup></span>) đã hoàn toàn đồng nhất nên không cần đổi đơn vị. Đề bài hỏi <strong>thể tích</strong> của vàng và bạc, do đó đặt ẩn trực tiếp <span class="m">x, y</span> là thể tích giúp biểu thức khối lượng <span class="m">m = D · V</span> hoàn toàn không có phân số!
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">cm<sup>3</sup></span>) lần lượt là thể tích của vàng và bạc được dùng để làm chiếc vòng. Điều kiện: <span class="m">0 &lt; x, y &lt; 10</span>.<br/>
+                    • Tổng thể tích chiếc vòng là <span class="m">10 cm<sup>3</sup></span>, nên ta có phương trình:
+                    <div class="eq">x + y = 10 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • Áp dụng công thức <span class="m">m = D · V</span>:
+                    <br/>– Khối lượng vàng trong chiếc vòng là <span class="m">19,3x</span> (<span class="m">g</span>).
+                    <br/>– Khối lượng bạc trong chiếc vòng là <span class="m">10,5y</span> (<span class="m">g</span>).
+                    <br/>• Vì chiếc vòng cân nặng <span class="m">171 g</span>, ta có phương trình thứ hai:
+                    <div class="eq">19,3x + 10,5y = 171 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Giải hệ phương trình bằng phương pháp thế</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + y = 10</div><div>19,3x + 10,5y = 171</div></span></span></div>
+                    Từ phương trình <span class="m">(1)</span> rút ra <span class="m">y = 10 − x</span>, thay vào phương trình <span class="m">(2)</span>:
+                    <div class="eq">19,3x + 10,5(10 − x) = 171</div>
+                    <div class="eq">⇔ 19,3x + 105 − 10,5x = 171</div>
+                    <div class="eq">⇔ 8,8x = 171 − 105 = 66</div>
+                    <div class="eq">⇔ x = <span class="frac"><span class="num">66</span><span class="den">8,8</span></span> = <span class="frac"><span class="num">660</span><span class="den">88</span></span> = <span class="frac"><span class="num">15</span><span class="den">2</span></span> = 7,5.</div>
+                    Thay <span class="m">x = 7,5</span> vào <span class="m">y = 10 − x</span>:
+                    <div class="eq">y = 10 − 7,5 = 2,5.</div>
+                    Đối chiếu điều kiện: <span class="m">x = 7,5</span> và <span class="m">y = 2,5</span> đều thỏa mãn <span class="m">0 &lt; x, y &lt; 10</span>.<br/>
+                    <em>Kiểm tra lại:</em> Khối lượng vàng <span class="m">= 19,3 · 7,5 = 144,75 g</span>; khối lượng bạc <span class="m">= 10,5 · 2,5 = 26,25 g</span>; tổng <span class="m">= 144,75 + 26,25 = 171 g</span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Thể tích vàng là <span class="m">7,5 cm<sup>3</sup></span> và thể tích bạc là <span class="m">2,5 cm<sup>3</sup></span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.134 -->
+        <article id="bai-2-134" class="problem-card" data-level="medium">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.134</strong></span>
+              <span class="badge badge-medium"><strong>Khá - Giỏi</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Có hai loại quặng sắt: Quặng loại A chứa <span class="m">60%</span> sắt, quặng loại B chứa <span class="m">50%</span> sắt. Người ta trộn một lượng quặng loại A với một lượng quặng loại B thì được hỗn hợp chứa <span class="m"><span class="frac"><span class="num">8</span><span class="den">15</span></span></span> sắt. Nếu lấy tăng hơn lúc đầu là <span class="m">10 tấn</span> quặng loại A và lấy giảm hơn lúc đầu là <span class="m">10 tấn</span> quặng loại B thì được hỗn hợp quặng chứa <span class="m"><span class="frac"><span class="num">17</span><span class="den">30</span></span></span> sắt. Tính khối lượng quặng mỗi loại đem trộn lúc đầu.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 185" width="600" height="175" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr134" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="169" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Row 1: Lúc đầu -->
+                    <rect x="22" y="22" width="150" height="62" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+                    <text x="97" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">LÚC ĐẦU: Quặng A</text>
+                    <text x="97" y="60" text-anchor="middle" font-size="11.5" fill="#1e293b">x tấn • 60% Fe</text>
+                    <text x="97" y="76" text-anchor="middle" font-size="11" fill="#b91c1c">m_Fe = 0,6x tấn</text>
+
+                    <text x="190" y="58" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">+</text>
+
+                    <rect x="208" y="22" width="150" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+                    <text x="283" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">LÚC ĐẦU: Quặng B</text>
+                    <text x="283" y="60" text-anchor="middle" font-size="11.5" fill="#1e293b">y tấn • 50% Fe</text>
+                    <text x="283" y="76" text-anchor="middle" font-size="11" fill="#1d4ed8">m_Fe = 0,5y tấn</text>
+
+                    <line x1="366" y1="53" x2="404" y2="53" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr134)"/>
+
+                    <rect x="414" y="22" width="204" height="62" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+                    <text x="516" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Hỗn hợp 1: Tổng (x + y) tấn</text>
+                    <text x="516" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">(0,6x + 0,5y)/(x + y) = 8/15</text>
+
+                    <!-- Row 2: Thay đổi -->
+                    <rect x="22" y="102" width="150" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+                    <text x="97" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">THAY ĐỔI: Quặng A</text>
+                    <text x="97" y="140" text-anchor="middle" font-size="11.5" fill="#1e293b">(x + 10) tấn • 60% Fe</text>
+                    <text x="97" y="156" text-anchor="middle" font-size="11" fill="#b45309">m_Fe = 0,6(x + 10)</text>
+
+                    <text x="190" y="138" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">+</text>
+
+                    <rect x="208" y="102" width="150" height="62" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+                    <text x="283" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6">THAY ĐỔI: Quặng B</text>
+                    <text x="283" y="140" text-anchor="middle" font-size="11.5" fill="#1e293b">(y − 10) tấn • 50% Fe</text>
+                    <text x="283" y="156" text-anchor="middle" font-size="11" fill="#6d28d9">m_Fe = 0,5(y − 10)</text>
+
+                    <line x1="366" y1="133" x2="404" y2="133" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr134)"/>
+
+                    <rect x="414" y="102" width="204" height="62" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+                    <text x="516" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#134e4a">Hỗn hợp 2: Vẫn (x + y) tấn!</text>
+                    <text x="516" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">(0,6x + 0,5y + 1)/(x + y) = 17/30</text>
+                  </svg>
+                  <div class="diagram-caption">Mấu chốt cực hay: tăng A thêm <span class="m">10 tấn</span> và giảm B đi <span class="m">10 tấn</span> nên tổng khối lượng <span class="m">(x + y)</span> không đổi!</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Trường hợp</th>
+                      <th>Quặng A (<span class="m">60%</span> Fe)</th>
+                      <th>Quặng B (<span class="m">50%</span> Fe)</th>
+                      <th>Tổng khối lượng quặng</th>
+                      <th>Tổng khối lượng sắt (<span class="m">tấn</span>)</th>
+                      <th>Tỉ lệ sắt</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Lúc đầu</td>
+                      <td><span class="m">x</span> (<span class="m">tấn</span>)</td>
+                      <td><span class="m">y</span> (<span class="m">tấn</span>)</td>
+                      <td><span class="m">x + y</span></td>
+                      <td><span class="m">0,6x + 0,5y</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">8</span><span class="den">15</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td>Sau thay đổi</td>
+                      <td><span class="m">x + 10</span> (<span class="m">tấn</span>)</td>
+                      <td><span class="m">y − 10</span> (<span class="m">tấn</span>)</td>
+                      <td><span class="m">(x + 10) + (y − 10) = x + y</span></td>
+                      <td><span class="m">0,6(x + 10) + 0,5(y − 10)</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">17</span><span class="den">30</span></span></span></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải &amp; Bẫy điều kiện</div>
+                  • Chú ý điều kiện ẩn: vì ở trường hợp sau ta lấy <em>giảm</em> đi <span class="m">10 tấn</span> quặng loại B nên bắt buộc <span class="m">y &gt; 10</span> (còn <span class="m">x &gt; 0</span>).<br/>
+                  • Nhìn tinh ý: ở trường hợp sau, tổng khối lượng quặng vẫn đúng bằng <span class="m">x + y</span>, còn khối lượng sắt tăng thêm <span class="m">0,6 · 10 − 0,5 · 10 = 1 tấn</span>! Nhờ đó ta tìm ngay được tổng <span class="m">x + y = 30</span> siêu gọn.
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, nêu điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">tấn</span>) lần lượt là khối lượng quặng loại A và quặng loại B đem trộn lúc đầu.<br/>
+                    Điều kiện: <span class="m">x &gt; 0</span> và <span class="m">y &gt; 10</span> (do ở lần trộn thứ hai phải giảm <span class="m">10 tấn</span> quặng loại B).<br/>
+                    • <strong>Lần trộn lúc đầu:</strong>
+                    <br/>– Tổng khối lượng hỗn hợp quặng là <span class="m">x + y</span> (<span class="m">tấn</span>).
+                    <br/>– Khối lượng sắt trong quặng A là <span class="m">60% · x = 0,6x</span> (<span class="m">tấn</span>); trong quặng B là <span class="m">50% · y = 0,5y</span> (<span class="m">tấn</span>).
+                    <br/>– Vì hỗn hợp lúc đầu chứa <span class="m"><span class="frac"><span class="num">8</span><span class="den">15</span></span></span> sắt, ta có phương trình thứ nhất:
+                    <div class="eq"><span class="frac"><span class="num">0,6x + 0,5y</span><span class="den">x + y</span></span> = <span class="frac"><span class="num">8</span><span class="den">15</span></span> &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • <strong>Lần trộn sau khi thay đổi:</strong>
+                    <br/>– Khối lượng quặng A lấy là <span class="m">x + 10</span> (<span class="m">tấn</span>), quặng B lấy là <span class="m">y − 10</span> (<span class="m">tấn</span>).
+                    <br/>– Tổng khối lượng hỗn hợp mới là <span class="m">(x + 10) + (y − 10) = x + y</span> (<span class="m">tấn</span>).
+                    <br/>– Tổng khối lượng sắt trong hỗn hợp mới là <span class="m">0,6(x + 10) + 0,5(y − 10) = 0,6x + 0,5y + 1</span> (<span class="m">tấn</span>).
+                    <br/>– Vì hỗn hợp mới chứa <span class="m"><span class="frac"><span class="num">17</span><span class="den">30</span></span></span> sắt, ta có phương trình thứ hai:
+                    <div class="eq"><span class="frac"><span class="num">0,6x + 0,5y + 1</span><span class="den">x + y</span></span> = <span class="frac"><span class="num">17</span><span class="den">30</span></span> &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Giải hệ phương trình từng bước</div>
+                    • Biến đổi phương trình <span class="m">(1)</span> (vì <span class="m">x + y &gt; 0</span>, nhân chéo hai vế):
+                    <div class="eq">15(0,6x + 0,5y) = 8(x + y) &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 9x + 7,5y = 8x + 8y</div>
+                    <div class="eq">⇔ 9x − 8x = 8y − 7,5y &nbsp;&nbsp; ⇔ &nbsp;&nbsp; x = 0,5y &nbsp;&nbsp; ⇔ &nbsp;&nbsp; y = 2x &nbsp;&nbsp;&nbsp;&nbsp; (1').</div>
+                    • Tách vế trái của phương trình <span class="m">(2)</span> thành hai phân thức cùng mẫu:
+                    <div class="eq"><span class="frac"><span class="num">0,6x + 0,5y</span><span class="den">x + y</span></span> + <span class="frac"><span class="num">1</span><span class="den">x + y</span></span> = <span class="frac"><span class="num">17</span><span class="den">30</span></span>.</div>
+                    Thay <span class="m"><span class="frac"><span class="num">0,6x + 0,5y</span><span class="den">x + y</span></span> = <span class="frac"><span class="num">8</span><span class="den">15</span></span> = <span class="frac"><span class="num">16</span><span class="den">30</span></span></span> từ phương trình <span class="m">(1)</span> vào phương trình trên:
+                    <div class="eq"><span class="frac"><span class="num">16</span><span class="den">30</span></span> + <span class="frac"><span class="num">1</span><span class="den">x + y</span></span> = <span class="frac"><span class="num">17</span><span class="den">30</span></span> &nbsp;&nbsp; ⇔ &nbsp;&nbsp; <span class="frac"><span class="num">1</span><span class="den">x + y</span></span> = <span class="frac"><span class="num">17</span><span class="den">30</span></span> − <span class="frac"><span class="num">16</span><span class="den">30</span></span> = <span class="frac"><span class="num">1</span><span class="den">30</span></span> &nbsp;&nbsp; ⇔ &nbsp;&nbsp; x + y = 30 &nbsp;&nbsp;&nbsp;&nbsp; (2').</div>
+                    • Kết hợp <span class="m">(1')</span> và <span class="m">(2')</span>, ta thay <span class="m">y = 2x</span> vào <span class="m">x + y = 30</span>:
+                    <div class="eq">x + 2x = 30 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; 3x = 30 &nbsp;&nbsp; ⇔ &nbsp;&nbsp; x = 10.</div>
+                    Suy ra:
+                    <div class="eq">y = 2 · 10 = 20.</div>
+                    Đối chiếu điều kiện: <span class="m">x = 10 &gt; 0</span> và <span class="m">y = 20 &gt; 10</span> (cả hai đều thỏa mãn!).<br/>
+                    <em>Kiểm tra lại:</em>
+                    <br/>– Lúc đầu: tổng <span class="m">30 tấn</span>, lượng sắt <span class="m">= 0,6 · 10 + 0,5 · 20 = 6 + 10 = 16 tấn</span>, tỉ lệ <span class="m">= <span class="frac"><span class="num">16</span><span class="den">30</span></span> = <span class="frac"><span class="num">8</span><span class="den">15</span></span></span> (đúng!).
+                    <br/>– Sau thay đổi: <span class="m">20 tấn</span> A và <span class="m">10 tấn</span> B, lượng sắt <span class="m">= 0,6 · 20 + 0,5 · 10 = 12 + 5 = 17 tấn</span>, tỉ lệ <span class="m">= <span class="frac"><span class="num">17</span><span class="den">30</span></span></span> (đúng!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Lúc đầu đem trộn <span class="m">10 tấn</span> quặng loại A và <span class="m">20 tấn</span> quặng loại B.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.136 -->
+        <article id="bai-2-136" class="problem-card" data-level="hard">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.136</strong></span>
+              <span class="badge badge-hard"><strong>Nâng cao • PT bậc 2</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Người ta hòa lẫn <span class="m">7 kg</span> chất lỏng I với <span class="m">5 kg</span> chất lỏng II thì được một hỗn hợp có khối lượng riêng <span class="m">600 kg/m<sup>3</sup></span>. Biết khối lượng riêng của chất lỏng I lớn hơn khối lượng riêng của chất lỏng II là <span class="m">200 kg/m<sup>3</sup></span>. Tính khối lượng riêng của mỗi chất lỏng.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr136" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#6d28d9"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="149" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Beaker 1 -->
+                    <path d="M28,34 L28,132 Q28,142 38,142 L158,142 Q168,142 168,132 L168,34" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <rect x="30" y="64" width="136" height="76" rx="4" fill="#bfdbfe" opacity="0.8"/>
+                    <text x="98" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">Chất lỏng I</text>
+                    <text x="98" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m₁ = 7 kg</text>
+                    <text x="98" y="104" text-anchor="middle" font-size="11.5" fill="#1d4ed8">D₁ = x + 200</text>
+                    <text x="98" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">V₁ = 7/(x + 200)</text>
+
+                    <text x="188" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Beaker 2 -->
+                    <path d="M208,34 L208,132 Q208,142 218,142 L338,142 Q348,142 348,132 L348,34" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+                    <rect x="210" y="72" width="136" height="68" rx="4" fill="#ddd6fe" opacity="0.8"/>
+                    <text x="278" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b21b6">Chất lỏng II</text>
+                    <text x="278" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m₂ = 5 kg</text>
+                    <text x="278" y="110" text-anchor="middle" font-size="11.5" fill="#6d28d9">D₂ = x (kg/m³)</text>
+                    <text x="278" y="130" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">V₂ = 5/x</text>
+
+                    <line x1="358" y1="88" x2="394" y2="88" stroke="#6d28d9" stroke-width="2.5" marker-end="url(#arr136)"/>
+
+                    <!-- Mixed beaker -->
+                    <path d="M404,28 L404,134 Q404,144 414,144 L604,144 Q614,144 614,134 L614,28" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <rect x="406" y="56" width="206" height="86" rx="4" fill="#a7f3d0" opacity="0.55"/>
+                    <text x="509" y="46" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">HỖN HỢP SAU KHI TRỘN</text>
+                    <text x="509" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m = 7 + 5 = 12 kg</text>
+                    <text x="509" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">D_hh = 600 kg/m³</text>
+                    <text x="509" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">V_hh = 12/600 = 1/50 m³</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ hòa lẫn hai chất lỏng: bảo toàn thể tích <span class="m">V<sub>1</sub> + V<sub>2</sub> = V<sub>hh</sub></span> dẫn đến phương trình chứa ẩn ở mẫu</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Chất lỏng</th>
+                      <th>Khối lượng <span class="m">m</span> (<span class="m">kg</span>)</th>
+                      <th>Khối lượng riêng <span class="m">D</span> (<span class="m">kg/m<sup>3</sup></span>)</th>
+                      <th>Thể tích <span class="m">V = <span class="frac"><span class="num">m</span><span class="den">D</span></span></span> (<span class="m">m<sup>3</sup></span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Chất lỏng II</td>
+                      <td><span class="m">5</span></td>
+                      <td><span class="m">x</span> (<span class="m">x &gt; 0</span>)</td>
+                      <td><span class="m"><span class="frac"><span class="num">5</span><span class="den">x</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td>Chất lỏng I</td>
+                      <td><span class="m">7</span></td>
+                      <td><span class="m">x + 200</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">7</span><span class="den">x + 200</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Hỗn hợp</strong></td>
+                      <td><strong><span class="m">7 + 5 = 12</span></strong></td>
+                      <td><strong><span class="m">600</span></strong></td>
+                      <td><strong><span class="m"><span class="frac"><span class="num">12</span><span class="den">600</span></span> = <span class="frac"><span class="num">1</span><span class="den">50</span></span></span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải &amp; Kiểm tra đơn vị</div>
+                  Kiểm tra đơn vị trước tiên: khối lượng đều ở <span class="m">kg</span>, khối lượng riêng đều ở <span class="m">kg/m<sup>3</sup></span> nên thể tích sẽ ở <span class="m">m<sup>3</sup></span> — hệ đơn vị đã hoàn toàn đồng nhất (không cần đổi sang <span class="m">g/cm<sup>3</sup></span>, ghi chú thêm <span class="m">600 kg/m<sup>3</sup> = 0,6 g/cm<sup>3</sup></span>). Ta lập phương trình theo <strong>bảo toàn thể tích</strong> <span class="m">V<sub>1</sub> + V<sub>2</sub> = V<sub>hh</sub></span>, quy đồng khử mẫu sẽ thu được phương trình bậc hai một ẩn!
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Tính khối lượng và thể tích của hỗn hợp</div>
+                    Các đại lượng trong đề bài đã cùng hệ đơn vị <span class="m">kg</span> và <span class="m">kg/m<sup>3</sup></span> (nên thể tích tính theo <span class="m">m<sup>3</sup></span>).<br/>
+                    • Tổng khối lượng hỗn hợp sau khi hòa lẫn là:
+                    <div class="eq">m<sub>hh</sub> = 7 + 5 = 12 (kg).</div>
+                    • Thể tích của hỗn hợp (với <span class="m">D<sub>hh</sub> = 600 kg/m<sup>3</sup></span>) là:
+                    <div class="eq">V<sub>hh</sub> = <span class="frac"><span class="num">m<sub>hh</sub></span><span class="den">D<sub>hh</sub></span></span> = <span class="frac"><span class="num">12</span><span class="den">600</span></span> = <span class="frac"><span class="num">1</span><span class="den">50</span></span> (m<sup>3</sup>) = 0,02 (m<sup>3</sup>).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Đặt ẩn, điều kiện và lập phương trình</div>
+                    Gọi <span class="m">x</span> (<span class="m">kg/m<sup>3</sup></span>) là khối lượng riêng của chất lỏng II. Điều kiện: <span class="m">x &gt; 0</span>.<br/>
+                    • Vì khối lượng riêng của chất lỏng I lớn hơn chất lỏng II là <span class="m">200 kg/m<sup>3</sup></span> nên khối lượng riêng của chất lỏng I là <span class="m">x + 200</span> (<span class="m">kg/m<sup>3</sup></span>).<br/>
+                    • Thể tích của <span class="m">7 kg</span> chất lỏng I là <span class="m"><span class="frac"><span class="num">7</span><span class="den">x + 200</span></span></span> (<span class="m">m<sup>3</sup></span>).<br/>
+                    • Thể tích của <span class="m">5 kg</span> chất lỏng II là <span class="m"><span class="frac"><span class="num">5</span><span class="den">x</span></span></span> (<span class="m">m<sup>3</sup></span>).<br/>
+                    Vì thể tích hỗn hợp bằng tổng thể tích hai chất lỏng thành phần (<span class="m">V<sub>1</sub> + V<sub>2</sub> = V<sub>hh</sub></span>), ta có phương trình:
+                    <div class="eq"><span class="frac"><span class="num">7</span><span class="den">x + 200</span></span> + <span class="frac"><span class="num">5</span><span class="den">x</span></span> = <span class="frac"><span class="num">1</span><span class="den">50</span></span>.</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 3: Giải phương trình bậc hai và đối chiếu điều kiện</div>
+                    Với điều kiện <span class="m">x &gt; 0</span>, ta quy đồng và khử mẫu hai vế (mẫu chung là <span class="m">50x(x + 200)</span>):
+                    <div class="eq">50 · 7x + 50 · 5(x + 200) = x(x + 200)</div>
+                    <div class="eq">⇔ 350x + 250x + 50000 = x<sup>2</sup> + 200x</div>
+                    <div class="eq">⇔ 600x + 50000 = x<sup>2</sup> + 200x</div>
+                    <div class="eq">⇔ x<sup>2</sup> − 400x − 50000 = 0.</div>
+                    Giải phương trình bậc hai với <span class="m">a = 1</span>, <span class="m">b' = -200</span>, <span class="m">c = -50000</span>:
+                    <div class="eq">Δ' = (b')<sup>2</sup> − ac = (-200)<sup>2</sup> − 1 · (-50000) = 40000 + 50000 = 90000 &gt; 0.</div>
+                    <div class="eq">⇒ <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span> = <span class="sqrt"><span class="rad">√</span><span class="radicand">90000</span></span> = 300.</div>
+                    Phương trình có hai nghiệm phân biệt:
+                    <div class="eq">x<sub>1</sub> = <span class="frac"><span class="num">-b' + <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span></span><span class="den">a</span></span> = 200 + 300 = 500 &nbsp;&nbsp; (thỏa mãn x &gt; 0 ⇒ nhận)</div>
+                    <div class="eq">x<sub>2</sub> = <span class="frac"><span class="num">-b' − <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span></span><span class="den">a</span></span> = 200 − 300 = -100 &nbsp;&nbsp; (không thỏa mãn x &gt; 0 ⇒ loại).</div>
+                    Vậy khối lượng riêng của chất lỏng II là <span class="m">D<sub>2</sub> = 500 kg/m<sup>3</sup></span>, suy ra khối lượng riêng của chất lỏng I là:
+                    <div class="eq">D<sub>1</sub> = 500 + 200 = 700 (kg/m<sup>3</sup>).</div>
+                    <em>Kiểm tra lại:</em> <span class="m">V<sub>1</sub> + V<sub>2</sub> = <span class="frac"><span class="num">7</span><span class="den">700</span></span> + <span class="frac"><span class="num">5</span><span class="den">500</span></span> = 0,01 + 0,01 = 0,02 m<sup>3</sup> ⇒ D<sub>hh</sub> = <span class="frac"><span class="num">12</span><span class="den">0,02</span></span> = 600 kg/m<sup>3</sup></span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Khối lượng riêng của chất lỏng I là <span class="m">700 kg/m<sup>3</sup></span> và chất lỏng II là <span class="m">500 kg/m<sup>3</sup></span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.140 -->
+        <article id="bai-2-140" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.140</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Có hai thỏi thép vụn, một thỏi chứa <span class="m">10%</span> Niken và thỏi còn lại chứa <span class="m">35%</span> Niken. Cần lấy bao nhiêu tấn thép vụn mỗi loại trên để luyện được <span class="m">140 tấn</span> thép mới chứa <span class="m">30%</span> Niken?</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 155" width="600" height="145" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr140" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#dc2626"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="139" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Ingot 1 -->
+                    <polygon points="36,42 156,42 172,126 20,126" fill="#e2e8f0" stroke="#475569" stroke-width="1.8"/>
+                    <text x="96" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e293b">THÉP LOẠI 1</text>
+                    <text x="96" y="88" text-anchor="middle" font-size="12" fill="#334155">x tấn • 10% Ni</text>
+                    <text x="96" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">m_Ni = 0,10x tấn</text>
+
+                    <text x="192" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Ingot 2 -->
+                    <polygon points="228,42 348,42 364,126 212,126" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+                    <text x="288" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">THÉP LOẠI 2</text>
+                    <text x="288" y="88" text-anchor="middle" font-size="12" fill="#334155">y tấn • 35% Ni</text>
+                    <text x="288" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">m_Ni = 0,35y tấn</text>
+
+                    <line x1="374" y1="84" x2="412" y2="84" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arr140)"/>
+
+                    <!-- New Steel -->
+                    <rect x="422" y="26" width="194" height="104" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+                    <text x="519" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">THÉP MỚI (LÒ LUYỆN)</text>
+                    <text x="519" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">x + y = 140 tấn</text>
+                    <text x="519" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">30% Ni ⇒ m_Ni = 42 tấn</text>
+                    <text x="519" y="116" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">0,10x + 0,35y = 42</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ bảo toàn tổng khối lượng thép và tổng khối lượng Niken khi luyện thép mới</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Loại thép</th>
+                      <th>Khối lượng thép (<span class="m">tấn</span>)</th>
+                      <th>Tỉ lệ Niken</th>
+                      <th>Khối lượng Niken (<span class="m">tấn</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Thép vụn loại 1</td>
+                      <td><span class="m">x</span></td>
+                      <td><span class="m">10% = 0,10</span></td>
+                      <td><span class="m">0,10x</span></td>
+                    </tr>
+                    <tr>
+                      <td>Thép vụn loại 2</td>
+                      <td><span class="m">y</span></td>
+                      <td><span class="m">35% = 0,35</span></td>
+                      <td><span class="m">0,35y</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Thép mới</strong></td>
+                      <td><strong><span class="m">x + y = 140</span></strong></td>
+                      <td><strong><span class="m">30% = 0,30</span></strong></td>
+                      <td><strong><span class="m">140 · 0,30 = 42</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Tương tự bài toán pha trộn dung dịch, khi nấu chảy hai loại thép vụn để luyện thép mới, ta dùng hai phương trình bảo toàn: <strong>tổng khối lượng thép</strong> (<span class="m">x + y = 140</span>) và <strong>tổng khối lượng Niken nguyên chất</strong> (<span class="m">0,10x + 0,35y = 42</span>).
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">tấn</span>) lần lượt là khối lượng thép vụn loại chứa <span class="m">10%</span> Niken và loại chứa <span class="m">35%</span> Niken cần lấy. Điều kiện: <span class="m">0 &lt; x, y &lt; 140</span>.<br/>
+                    • Tổng khối lượng thép mới luyện được là <span class="m">140 tấn</span>, nên:
+                    <div class="eq">x + y = 140 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • Khối lượng Niken có trong <span class="m">x tấn</span> loại 1 là <span class="m">10% · x = 0,10x</span> (<span class="m">tấn</span>).<br/>
+                    • Khối lượng Niken có trong <span class="m">y tấn</span> loại 2 là <span class="m">35% · y = 0,35y</span> (<span class="m">tấn</span>).<br/>
+                    • Khối lượng Niken có trong <span class="m">140 tấn</span> thép mới chứa <span class="m">30%</span> Niken là:
+                    <div class="eq">140 · 30% = 140 · 0,30 = 42 (tấn).</div>
+                    Theo định luật bảo toàn khối lượng Niken, ta có phương trình thứ hai:
+                    <div class="eq">0,10x + 0,35y = 42 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Giải hệ phương trình</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + y = 140</div><div>0,10x + 0,35y = 42</div></span></span></div>
+                    Từ <span class="m">(1)</span> rút ra <span class="m">x = 140 − y</span>, thay vào phương trình <span class="m">(2)</span>:
+                    <div class="eq">0,10(140 − y) + 0,35y = 42</div>
+                    <div class="eq">⇔ 14 − 0,10y + 0,35y = 42</div>
+                    <div class="eq">⇔ 0,25y = 42 − 14 = 28</div>
+                    <div class="eq">⇔ y = <span class="frac"><span class="num">28</span><span class="den">0,25</span></span> = 28 · 4 = 112.</div>
+                    Thay <span class="m">y = 112</span> vào <span class="m">x = 140 − y</span>:
+                    <div class="eq">x = 140 − 112 = 28.</div>
+                    Cả <span class="m">x = 28</span> và <span class="m">y = 112</span> đều thỏa mãn điều kiện <span class="m">0 &lt; x, y &lt; 140</span>.<br/>
+                    <em>Kiểm tra lại:</em> Khối lượng Niken <span class="m">= 0,10 · 28 + 0,35 · 112 = 2,8 + 39,2 = 42 tấn</span>, chiếm <span class="m"><span class="frac"><span class="num">42</span><span class="den">140</span></span> · 100% = 30%</span> (đúng!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Cần lấy <span class="m">28 tấn</span> thép vụn chứa <span class="m">10%</span> Niken và <span class="m">112 tấn</span> thép vụn chứa <span class="m">35%</span> Niken.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- NHÓM 3: PHA TRỘN DUNG DỊCH & NỒNG ĐỘ PHẦN TRĂM        -->
+      <!-- ==================================================== -->
+      <section id="nhom-3" class="section-block">
+        <div class="section-header">
+          <span class="section-badge">Nhóm 3</span>
+          <h2>Pha trộn dung dịch &amp; Nồng độ phần trăm (5 bài)</h2>
+        </div>
+
+        <!-- Bài 2.133 -->
+        <article id="bai-2-133" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.133</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Có hai dung dịch muối I và II. Người ta trộn <span class="m">150 g</span> dung dịch muối I với <span class="m">250 g</span> dung dịch muối II thì được một dung dịch muối III có nồng độ là <span class="m">30%</span>. Tính nồng độ phần trăm trong mỗi dung dịch muối I và II, biết nồng độ phần trăm trong dung dịch I lớn hơn nồng độ phần trăm trong dung dịch II là <span class="m">12%</span>.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr133" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="149" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Cốc I -->
+                    <path d="M26,34 L26,132 Q26,142 36,142 L156,142 Q166,142 166,132 L166,34" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <rect x="28" y="72" width="136" height="68" rx="4" fill="#93c5fd" opacity="0.55"/>
+                    <text x="96" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">Dung dịch I</text>
+                    <text x="96" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m_dd = 150 g</text>
+                    <text x="96" y="108" text-anchor="middle" font-size="12" fill="#1d4ed8">C₁ = x%</text>
+                    <text x="96" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">m_muối = 1,5x g</text>
+
+                    <text x="186" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Cốc II -->
+                    <path d="M206,34 L206,132 Q206,142 216,142 L336,142 Q346,142 346,132 L346,34" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                    <rect x="208" y="60" width="136" height="80" rx="4" fill="#99f6e4" opacity="0.55"/>
+                    <text x="276" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#134e4a">Dung dịch II</text>
+                    <text x="276" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m_dd = 250 g</text>
+                    <text x="276" y="106" text-anchor="middle" font-size="12" fill="#0f766e">C₂ = y%</text>
+                    <text x="276" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">m_muối = 2,5y g</text>
+
+                    <line x1="356" y1="88" x2="394" y2="88" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr133)"/>
+
+                    <!-- Cốc III -->
+                    <path d="M404,26 L404,134 Q404,144 414,144 L604,144 Q614,144 614,134 L614,26" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <rect x="406" y="50" width="206" height="92" rx="4" fill="#6ee7b7" opacity="0.45"/>
+                    <text x="509" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">Dung dịch III (30%)</text>
+                    <text x="509" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m_dd = 150 + 250 = 400 g</text>
+                    <text x="509" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">m_muối = 400 · 30% = 120 g</text>
+                    <text x="509" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">1,5x + 2,5y = 120 ; x − y = 12</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ pha trộn 2 dung dịch muối I và II tạo thành dung dịch muối III nồng độ <span class="m">30%</span></div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Dung dịch</th>
+                      <th>Khối lượng dung dịch <span class="m">m<sub>dd</sub></span> (<span class="m">g</span>)</th>
+                      <th>Nồng độ <span class="m">C%</span> (<span class="m">%</span>)</th>
+                      <th>Khối lượng muối <span class="m">m<sub>ct</sub> = m<sub>dd</sub> · <span class="frac"><span class="num">C%</span><span class="den">100</span></span></span> (<span class="m">g</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Dung dịch I</td>
+                      <td><span class="m">150</span></td>
+                      <td><span class="m">x</span></td>
+                      <td><span class="m">150 · <span class="frac"><span class="num">x</span><span class="den">100</span></span> = 1,5x</span></td>
+                    </tr>
+                    <tr>
+                      <td>Dung dịch II</td>
+                      <td><span class="m">250</span></td>
+                      <td><span class="m">y</span></td>
+                      <td><span class="m">250 · <span class="frac"><span class="num">y</span><span class="den">100</span></span> = 2,5y</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Dung dịch III</strong></td>
+                      <td><strong><span class="m">150 + 250 = 400</span></strong></td>
+                      <td><strong><span class="m">30</span></strong></td>
+                      <td><strong><span class="m">400 · <span class="frac"><span class="num">30</span><span class="den">100</span></span> = 120</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Bài toán đã cho biết rõ khối lượng hai dung dịch (<span class="m">150 g</span> và <span class="m">250 g</span>), yêu cầu tìm nồng độ <span class="m">x%</span> và <span class="m">y%</span>. Dùng bảo toàn khối lượng muối <span class="m">1,5x + 2,5y = 120</span> kết hợp hiệu nồng độ <span class="m">x − y = 12</span> là giải ra ngay! Chú ý điều kiện <span class="m">0 &lt; y &lt; x &lt; 100</span>.
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">%</span>) lần lượt là nồng độ phần trăm của dung dịch muối I và dung dịch muối II. Điều kiện: <span class="m">0 &lt; y &lt; x &lt; 100</span> (và <span class="m">x &gt; 12</span>).<br/>
+                    • Vì nồng độ phần trăm trong dung dịch I lớn hơn trong dung dịch II là <span class="m">12%</span>, ta có phương trình thứ nhất:
+                    <div class="eq">x − y = 12 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • Khối lượng dung dịch III sau khi trộn là:
+                    <div class="eq">m<sub>dd III</sub> = 150 + 250 = 400 (g).</div>
+                    • Khối lượng muối trong dung dịch I là <span class="m">150 · <span class="frac"><span class="num">x</span><span class="den">100</span></span> = 1,5x</span> (<span class="m">g</span>).<br/>
+                    • Khối lượng muối trong dung dịch II là <span class="m">250 · <span class="frac"><span class="num">y</span><span class="den">100</span></span> = 2,5y</span> (<span class="m">g</span>).<br/>
+                    • Khối lượng muối trong dung dịch III (nồng độ <span class="m">30%</span>) là:
+                    <div class="eq">400 · <span class="frac"><span class="num">30</span><span class="den">100</span></span> = 120 (g).</div>
+                    Theo định luật bảo toàn khối lượng chất tan, ta có phương trình thứ hai:
+                    <div class="eq">1,5x + 2,5y = 120 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Giải hệ phương trình</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x − y = 12</div><div>1,5x + 2,5y = 120</div></span></span></div>
+                    Từ <span class="m">(1)</span> rút ra <span class="m">x = y + 12</span>, thay vào phương trình <span class="m">(2)</span>:
+                    <div class="eq">1,5(y + 12) + 2,5y = 120</div>
+                    <div class="eq">⇔ 1,5y + 18 + 2,5y = 120</div>
+                    <div class="eq">⇔ 4y = 120 − 18 = 102</div>
+                    <div class="eq">⇔ y = <span class="frac"><span class="num">102</span><span class="den">4</span></span> = 25,5.</div>
+                    Thay <span class="m">y = 25,5</span> vào <span class="m">x = y + 12</span>:
+                    <div class="eq">x = 25,5 + 12 = 37,5.</div>
+                    Đối chiếu điều kiện: <span class="m">0 &lt; 25,5 &lt; 37,5 &lt; 100</span> (thỏa mãn!).<br/>
+                    <em>Kiểm tra lại:</em> Lượng muối <span class="m">= 1,5 · 37,5 + 2,5 · 25,5 = 56,25 + 63,75 = 120 g</span>, nồng độ <span class="m">= <span class="frac"><span class="num">120</span><span class="den">400</span></span> · 100% = 30%</span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Nồng độ dung dịch muối I là <span class="m">37,5%</span> và nồng độ dung dịch muối II là <span class="m">25,5%</span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.137 -->
+        <article id="bai-2-137" class="problem-card" data-level="medium">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.137</strong></span>
+              <span class="badge badge-medium"><strong>Khá - Giỏi • PT bậc 2</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Người ta đổ thêm <span class="m">100 g</span> nước vào một dung dịch chứa <span class="m">20 g</span> muối thì nồng độ của dung dịch giảm đi <span class="m">10%</span>. Hỏi trước khi đổ thêm nước thì dung dịch chứa bao nhiêu nước?</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr137" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0284c7"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="149" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Cốc ban đầu -->
+                    <path d="M24,34 L24,132 Q24,142 34,142 L176,142 Q186,142 186,132 L186,34" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <rect x="26" y="72" width="158" height="68" rx="4" fill="#bfdbfe" opacity="0.7"/>
+                    <text x="105" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">Dung dịch BAN ĐẦU</text>
+                    <text x="105" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">20 g muối + x g nước</text>
+                    <text x="105" y="108" text-anchor="middle" font-size="11.5" fill="#1d4ed8">m_dd = x + 20 (g)</text>
+                    <text x="105" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">C₁ = 20/(x+20) · 100%</text>
+
+                    <!-- Rót thêm 100g nước -->
+                    <rect x="210" y="34" width="128" height="72" rx="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5,3"/>
+                    <text x="274" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">+ ĐỔ THÊM NƯỚC</text>
+                    <text x="274" y="80" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c4a6e">100 g nước</text>
+                    <text x="274" y="98" text-anchor="middle" font-size="11" fill="#0284c7">(0 g muối!)</text>
+                    <text x="274" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">C₁ − C₂ = 10%</text>
+
+                    <line x1="348" y1="84" x2="386" y2="84" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr137)"/>
+
+                    <!-- Cốc lúc sau -->
+                    <path d="M396,26 L396,134 Q396,144 406,144 L608,144 Q618,144 618,134 L618,26" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <rect x="398" y="54" width="218" height="88" rx="4" fill="#a7f3d0" opacity="0.5"/>
+                    <text x="507" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">Dung dịch LÚC SAU</text>
+                    <text x="507" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Vẫn 20 g muối!</text>
+                    <text x="507" y="94" text-anchor="middle" font-size="12" fill="#047857">m_dd = (x + 20) + 100 = x + 120 (g)</text>
+                    <text x="507" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">C₂ = 20/(x + 120) · 100%</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ pha loãng dung dịch muối bằng cách đổ thêm <span class="m">100 g</span> nước nguyên chất</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Trạng thái</th>
+                      <th>Khối lượng muối <span class="m">m<sub>ct</sub></span> (<span class="m">g</span>)</th>
+                      <th>Khối lượng nước (<span class="m">g</span>)</th>
+                      <th>Khối lượng dung dịch <span class="m">m<sub>dd</sub></span> (<span class="m">g</span>)</th>
+                      <th>Nồng độ <span class="m">C%</span> (<span class="m">%</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Trước khi đổ nước</td>
+                      <td><span class="m">20</span></td>
+                      <td><span class="m">x</span> (<span class="m">x &gt; 0</span>)</td>
+                      <td><span class="m">x + 20</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">20</span><span class="den">x + 20</span></span> · 100</span></td>
+                    </tr>
+                    <tr>
+                      <td>Sau khi đổ thêm <span class="m">100 g</span> nước</td>
+                      <td><span class="m">20</span> (không đổi)</td>
+                      <td><span class="m">x + 100</span></td>
+                      <td><span class="m">x + 120</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">20</span><span class="den">x + 120</span></span> · 100</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-warn">
+                  <div class="callout-title">⚠️ Cẩn thận bẫy câu hỏi!</div>
+                  Đề bài hỏi: <em>"trước khi đổ thêm nước thì dung dịch chứa <strong>bao nhiêu nước</strong>?"</em> — KHÔNG phải khối lượng cả dung dịch! Nếu đặt <span class="m">x</span> là khối lượng nước ban đầu (<span class="m">x &gt; 0</span>) thì khối lượng dung dịch ban đầu phải là <span class="m">x + 20</span> (<span class="m">g</span>), và sau khi đổ thêm <span class="m">100 g</span> nước thì khối lượng dung dịch là <span class="m">x + 120</span> (<span class="m">g</span>).
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, điều kiện và biểu diễn các đại lượng</div>
+                    Gọi <span class="m">x</span> (<span class="m">g</span>) là khối lượng nước có trong dung dịch trước khi đổ thêm nước. Điều kiện: <span class="m">x &gt; 0</span>.<br/>
+                    • Trước khi đổ thêm nước:
+                    <br/>– Khối lượng dung dịch ban đầu là <span class="m">x + 20</span> (<span class="m">g</span>) (gồm <span class="m">x g</span> nước và <span class="m">20 g</span> muối).
+                    <br/>– Nồng độ phần trăm của dung dịch ban đầu là:
+                    <div class="eq">C<sub>1</sub> = <span class="frac"><span class="num">20</span><span class="den">x + 20</span></span> · 100 (%).</div>
+                    • Sau khi đổ thêm <span class="m">100 g</span> nước nguyên chất:
+                    <br/>– Lượng muối vẫn giữ nguyên là <span class="m">20 g</span>.
+                    <br/>– Khối lượng dung dịch lúc sau là <span class="m">(x + 20) + 100 = x + 120</span> (<span class="m">g</span>).
+                    <br/>– Nồng độ phần trăm của dung dịch lúc sau là:
+                    <div class="eq">C<sub>2</sub> = <span class="frac"><span class="num">20</span><span class="den">x + 120</span></span> · 100 (%).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Lập phương trình và giải phương trình bậc hai</div>
+                    Vì sau khi đổ thêm nước nồng độ dung dịch giảm đi <span class="m">10%</span> nên <span class="m">C<sub>1</sub> − C<sub>2</sub> = 10</span>, ta có phương trình:
+                    <div class="eq"><span class="frac"><span class="num">20</span><span class="den">x + 20</span></span> · 100 − <span class="frac"><span class="num">20</span><span class="den">x + 120</span></span> · 100 = 10</div>
+                    Chia cả hai vế cho <span class="m">10</span> để rút gọn hệ số:
+                    <div class="eq"><span class="frac"><span class="num">200</span><span class="den">x + 20</span></span> − <span class="frac"><span class="num">200</span><span class="den">x + 120</span></span> = 1.</div>
+                    Với điều kiện <span class="m">x &gt; 0</span>, quy đồng và khử mẫu hai vế (mẫu chung là <span class="m">(x + 20)(x + 120)</span>):
+                    <div class="eq">200(x + 120) − 200(x + 20) = (x + 20)(x + 120)</div>
+                    <div class="eq">⇔ 200x + 24000 − 200x − 4000 = x<sup>2</sup> + 140x + 2400</div>
+                    <div class="eq">⇔ 20000 = x<sup>2</sup> + 140x + 2400</div>
+                    <div class="eq">⇔ x<sup>2</sup> + 140x − 17600 = 0.</div>
+                    Giải phương trình bậc hai với <span class="m">a = 1</span>, <span class="m">b' = 70</span>, <span class="m">c = -17600</span>:
+                    <div class="eq">Δ' = (b')<sup>2</sup> − ac = 70<sup>2</sup> − 1 · (-17600) = 4900 + 17600 = 22500 &gt; 0.</div>
+                    <div class="eq">⇒ <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span> = <span class="sqrt"><span class="rad">√</span><span class="radicand">22500</span></span> = 150.</div>
+                    Phương trình có hai nghiệm phân biệt:
+                    <div class="eq">x<sub>1</sub> = <span class="frac"><span class="num">-b' + <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span></span><span class="den">a</span></span> = -70 + 150 = 80 &nbsp;&nbsp; (thỏa mãn x &gt; 0 ⇒ nhận)</div>
+                    <div class="eq">x<sub>2</sub> = <span class="frac"><span class="num">-b' − <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span></span><span class="den">a</span></span> = -70 − 150 = -220 &nbsp;&nbsp; (không thỏa mãn x &gt; 0 ⇒ loại).</div>
+                    <em>Kiểm tra lại:</em> Ban đầu có <span class="m">80 g</span> nước và <span class="m">20 g</span> muối <span class="m">⇒ m<sub>dd</sub> = 100 g</span>, <span class="m">C<sub>1</sub> = <span class="frac"><span class="num">20</span><span class="den">100</span></span> · 100% = 20%</span>. Đổ thêm <span class="m">100 g</span> nước <span class="m">⇒ m<sub>dd</sub> = 200 g</span>, <span class="m">C<sub>2</sub> = <span class="frac"><span class="num">20</span><span class="den">200</span></span> · 100% = 10%</span>, giảm đúng <span class="m">20% − 10% = 10%</span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Trước khi đổ thêm nước, dung dịch chứa <span class="m">80 g</span> nước.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.138 -->
+        <article id="bai-2-138" class="problem-card" data-level="hard">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.138</strong></span>
+              <span class="badge badge-hard"><strong>Nâng cao • PT bậc 2</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Hai dung dịch có tổng khối lượng là <span class="m">220 g</span>. Lượng muối trong dung dịch I là <span class="m">5 g</span>, lượng muối trong dung dịch II là <span class="m">4,8 g</span>. Biết nồng độ muối trong dung dịch I nhiều hơn nồng độ muối trong dung dịch II là <span class="m">1%</span>. Tính khối lượng của cả hai dung dịch.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="624" height="149" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Cốc I -->
+                    <path d="M30,34 L30,132 Q30,142 40,142 L195,142 Q205,142 205,132 L205,34" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <rect x="32" y="66" width="171" height="74" rx="4" fill="#bfdbfe" opacity="0.65"/>
+                    <text x="117" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">DUNG DỊCH I</text>
+                    <text x="117" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m_dd = x (g)</text>
+                    <text x="117" y="104" text-anchor="middle" font-size="12" fill="#1d4ed8">m_muối = 5 g</text>
+                    <text x="117" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">C₁ = (5/x) · 100%</text>
+
+                    <!-- So sánh ở giữa -->
+                    <rect x="225" y="42" width="190" height="84" rx="9" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+                    <text x="320" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">HAI DỮ KIỆN LIÊN KẾT</text>
+                    <text x="320" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m₁ + m₂ = 220 g</text>
+                    <text x="320" y="112" text-anchor="middle" font-size="12.5" font-weight="800" fill="#be123c">C₁ − C₂ = 1%</text>
+
+                    <!-- Cốc II -->
+                    <path d="M435,34 L435,132 Q435,142 445,142 L600,142 Q610,142 610,132 L610,34" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+                    <rect x="437" y="60" width="171" height="80" rx="4" fill="#99f6e4" opacity="0.6"/>
+                    <text x="522" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#134e4a">DUNG DỊCH II</text>
+                    <text x="522" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m_dd = 220 − x (g)</text>
+                    <text x="522" y="104" text-anchor="middle" font-size="12" fill="#0f766e">m_muối = 4,8 g</text>
+                    <text x="522" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">C₂ = 4,8/(220−x) · 100%</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ so sánh nồng độ hai dung dịch muối có tổng khối lượng <span class="m">220 g</span></div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Dung dịch</th>
+                      <th>Khối lượng dung dịch <span class="m">m<sub>dd</sub></span> (<span class="m">g</span>)</th>
+                      <th>Khối lượng muối <span class="m">m<sub>ct</sub></span> (<span class="m">g</span>)</th>
+                      <th>Nồng độ muối <span class="m">C%</span> (<span class="m">%</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Dung dịch I</td>
+                      <td><span class="m">x</span> (<span class="m">5 &lt; x &lt; 215,2</span>)</td>
+                      <td><span class="m">5</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">5</span><span class="den">x</span></span> · 100 = <span class="frac"><span class="num">500</span><span class="den">x</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td>Dung dịch II</td>
+                      <td><span class="m">220 − x</span></td>
+                      <td><span class="m">4,8</span></td>
+                      <td><span class="m"><span class="frac"><span class="num">4,8</span><span class="den">220 − x</span></span> · 100 = <span class="frac"><span class="num">480</span><span class="den">220 − x</span></span></span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Quan hệ</strong></td>
+                      <td><strong>Tổng <span class="m">= 220 g</span></strong></td>
+                      <td>—</td>
+                      <td><strong><span class="m"><span class="frac"><span class="num">500</span><span class="den">x</span></span> − <span class="frac"><span class="num">480</span><span class="den">220 − x</span></span> = 1</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải &amp; Điều kiện chặt chẽ</div>
+                  Đặt <span class="m">x</span> là khối lượng dung dịch I thì khối lượng dung dịch II là <span class="m">220 − x</span>. Lưu ý điều kiện chặt chẽ: khối lượng dung dịch luôn lớn hơn khối lượng chất tan bên trong nó, tức <span class="m">x &gt; 5</span> và <span class="m">220 − x &gt; 4,8 ⇔ 5 &lt; x &lt; 215,2</span>. Nhờ điều kiện này ta loại ngay nghiệm dương ngoại lai <span class="m">x = 1100</span>!
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, điều kiện và lập phương trình</div>
+                    Gọi <span class="m">x</span> (<span class="m">g</span>) là khối lượng của dung dịch I.<br/>
+                    • Khi đó khối lượng của dung dịch II là <span class="m">220 − x</span> (<span class="m">g</span>).<br/>
+                    • Điều kiện: vì dung dịch I chứa <span class="m">5 g</span> muối nên <span class="m">x &gt; 5</span>; dung dịch II chứa <span class="m">4,8 g</span> muối nên <span class="m">220 − x &gt; 4,8 ⇔ x &lt; 215,2</span>. Vậy <span class="m">5 &lt; x &lt; 215,2</span>.<br/>
+                    • Nồng độ muối trong dung dịch I là:
+                    <div class="eq">C<sub>1</sub> = <span class="frac"><span class="num">5</span><span class="den">x</span></span> · 100 = <span class="frac"><span class="num">500</span><span class="den">x</span></span> (%).</div>
+                    • Nồng độ muối trong dung dịch II là:
+                    <div class="eq">C<sub>2</sub> = <span class="frac"><span class="num">4,8</span><span class="den">220 − x</span></span> · 100 = <span class="frac"><span class="num">480</span><span class="den">220 − x</span></span> (%).</div>
+                    Vì nồng độ muối trong dung dịch I nhiều hơn nồng độ muối trong dung dịch II là <span class="m">1%</span> nên ta có phương trình:
+                    <div class="eq"><span class="frac"><span class="num">500</span><span class="den">x</span></span> − <span class="frac"><span class="num">480</span><span class="den">220 − x</span></span> = 1.</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Giải phương trình bậc hai và đối chiếu điều kiện</div>
+                    Với điều kiện <span class="m">5 &lt; x &lt; 215,2</span>, quy đồng và khử mẫu hai vế (mẫu chung là <span class="m">x(220 − x)</span>):
+                    <div class="eq">500(220 − x) − 480x = x(220 − x)</div>
+                    <div class="eq">⇔ 110000 − 500x − 480x = 220x − x<sup>2</sup></div>
+                    <div class="eq">⇔ 110000 − 980x = 220x − x<sup>2</sup></div>
+                    <div class="eq">⇔ x<sup>2</sup> − 1200x + 110000 = 0.</div>
+                    Giải phương trình bậc hai với <span class="m">a = 1</span>, <span class="m">b' = -600</span>, <span class="m">c = 110000</span>:
+                    <div class="eq">Δ' = (b')<sup>2</sup> − ac = (-600)<sup>2</sup> − 1 · 110000 = 360000 − 110000 = 250000 &gt; 0.</div>
+                    <div class="eq">⇒ <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span> = <span class="sqrt"><span class="rad">√</span><span class="radicand">250000</span></span> = 500.</div>
+                    Phương trình có hai nghiệm phân biệt:
+                    <div class="eq">x<sub>1</sub> = <span class="frac"><span class="num">-b' + <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span></span><span class="den">a</span></span> = 600 + 500 = 1100 &nbsp;&nbsp; (không thỏa mãn x &lt; 215,2 ⇒ loại)</div>
+                    <div class="eq">x<sub>2</sub> = <span class="frac"><span class="num">-b' − <span class="sqrt"><span class="rad">√</span><span class="radicand">Δ'</span></span></span><span class="den">a</span></span> = 600 − 500 = 100 &nbsp;&nbsp; (thỏa mãn 5 &lt; x &lt; 215,2 ⇒ nhận).</div>
+                    Vậy khối lượng dung dịch I là <span class="m">100 g</span>, suy ra khối lượng dung dịch II là:
+                    <div class="eq">220 − 100 = 120 (g).</div>
+                    <em>Kiểm tra lại:</em> <span class="m">C<sub>1</sub> = <span class="frac"><span class="num">5</span><span class="den">100</span></span> · 100% = 5%</span>; <span class="m">C<sub>2</sub> = <span class="frac"><span class="num">4,8</span><span class="den">120</span></span> · 100% = 4%</span>; hiệu <span class="m">C<sub>1</sub> − C<sub>2</sub> = 5% − 4% = 1%</span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Khối lượng dung dịch I là <span class="m">100 g</span> và khối lượng dung dịch II là <span class="m">120 g</span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.139 -->
+        <article id="bai-2-139" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.139</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Người ta trộn lẫn dung dịch muối A có nồng độ <span class="m">8%</span> và dung dịch muối B có nồng độ <span class="m">10%</span> thì được <span class="m">60 g</span> dung dịch muối C có nồng độ <span class="m">9,2%</span>. Tính khối lượng dung dịch mỗi loại.</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr139" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#1d4ed8"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="149" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Cốc A -->
+                    <path d="M26,34 L26,132 Q26,142 36,142 L156,142 Q166,142 166,132 L166,34" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <rect x="28" y="72" width="136" height="68" rx="4" fill="#bfdbfe" opacity="0.65"/>
+                    <text x="96" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">Dung dịch A (8%)</text>
+                    <text x="96" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m_dd = x (g)</text>
+                    <text x="96" y="108" text-anchor="middle" font-size="12" fill="#1d4ed8">C = 8%</text>
+                    <text x="96" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">m_muối = 0,08x g</text>
+
+                    <text x="186" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Cốc B -->
+                    <path d="M206,34 L206,132 Q206,142 216,142 L336,142 Q346,142 346,132 L346,34" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                    <rect x="208" y="64" width="136" height="76" rx="4" fill="#fde68a" opacity="0.65"/>
+                    <text x="276" y="52" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">Dung dịch B (10%)</text>
+                    <text x="276" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">m_dd = y (g)</text>
+                    <text x="276" y="108" text-anchor="middle" font-size="12" fill="#b45309">C = 10%</text>
+                    <text x="276" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">m_muối = 0,10y g</text>
+
+                    <line x1="356" y1="88" x2="394" y2="88" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arr139)"/>
+
+                    <!-- Cốc C -->
+                    <path d="M404,26 L404,134 Q404,144 414,144 L604,144 Q614,144 614,134 L614,26" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <rect x="406" y="52" width="206" height="90" rx="4" fill="#a7f3d0" opacity="0.5"/>
+                    <text x="509" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">Dung dịch C (9,2%)</text>
+                    <text x="509" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">x + y = 60 g</text>
+                    <text x="509" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">m_muối = 60 · 9,2% = 5,52 g</text>
+                    <text x="509" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">0,08x + 0,10y = 5,52</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ pha trộn dung dịch muối A (<span class="m">8%</span>) và dung dịch muối B (<span class="m">10%</span>) tạo <span class="m">60 g</span> dung dịch C (<span class="m">9,2%</span>)</div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Dung dịch</th>
+                      <th>Khối lượng dung dịch <span class="m">m<sub>dd</sub></span> (<span class="m">g</span>)</th>
+                      <th>Nồng độ <span class="m">C%</span></th>
+                      <th>Khối lượng muối <span class="m">m<sub>ct</sub></span> (<span class="m">g</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Dung dịch A</td>
+                      <td><span class="m">x</span></td>
+                      <td><span class="m">8% = 0,08</span></td>
+                      <td><span class="m">0,08x</span></td>
+                    </tr>
+                    <tr>
+                      <td>Dung dịch B</td>
+                      <td><span class="m">y</span></td>
+                      <td><span class="m">10% = 0,10</span></td>
+                      <td><span class="m">0,10y</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Dung dịch C</strong></td>
+                      <td><strong><span class="m">x + y = 60</span></strong></td>
+                      <td><strong><span class="m">9,2% = 0,092</span></strong></td>
+                      <td><strong><span class="m">60 · 0,092 = 5,52</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Đây là mẫu bài toán pha trộn dung dịch kinh điển: lập hệ 2 phương trình từ bảo toàn khối lượng dung dịch (<span class="m">x + y = 60</span>) và bảo toàn khối lượng chất tan muối (<span class="m">0,08x + 0,10y = 5,52</span>).
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">g</span>) lần lượt là khối lượng của dung dịch muối A và dung dịch muối B cần trộn. Điều kiện: <span class="m">0 &lt; x, y &lt; 60</span>.<br/>
+                    • Tổng khối lượng dung dịch muối C thu được là <span class="m">60 g</span>, nên ta có phương trình thứ nhất:
+                    <div class="eq">x + y = 60 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • Khối lượng muối trong dung dịch A là <span class="m">8% · x = 0,08x</span> (<span class="m">g</span>).<br/>
+                    • Khối lượng muối trong dung dịch B là <span class="m">10% · y = 0,10y</span> (<span class="m">g</span>).<br/>
+                    • Khối lượng muối trong <span class="m">60 g</span> dung dịch C nồng độ <span class="m">9,2%</span> là:
+                    <div class="eq">60 · 9,2% = 60 · 0,092 = 5,52 (g).</div>
+                    Theo định luật bảo toàn khối lượng muối, ta có phương trình thứ hai:
+                    <div class="eq">0,08x + 0,10y = 5,52 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Giải hệ phương trình</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + y = 60</div><div>0,08x + 0,10y = 5,52</div></span></span></div>
+                    Từ <span class="m">(1)</span> rút ra <span class="m">x = 60 − y</span>, thay vào phương trình <span class="m">(2)</span>:
+                    <div class="eq">0,08(60 − y) + 0,10y = 5,52</div>
+                    <div class="eq">⇔ 4,8 − 0,08y + 0,10y = 5,52</div>
+                    <div class="eq">⇔ 0,02y = 5,52 − 4,8 = 0,72</div>
+                    <div class="eq">⇔ y = <span class="frac"><span class="num">0,72</span><span class="den">0,02</span></span> = <span class="frac"><span class="num">72</span><span class="den">2</span></span> = 36.</div>
+                    Thay <span class="m">y = 36</span> vào <span class="m">x = 60 − y</span>:
+                    <div class="eq">x = 60 − 36 = 24.</div>
+                    Cả <span class="m">x = 24</span> và <span class="m">y = 36</span> đều thỏa mãn điều kiện <span class="m">0 &lt; x, y &lt; 60</span>.<br/>
+                    <em>Kiểm tra lại:</em> Tổng muối <span class="m">= 0,08 · 24 + 0,10 · 36 = 1,92 + 3,6 = 5,52 g</span>; nồng độ <span class="m">= <span class="frac"><span class="num">5,52</span><span class="den">60</span></span> · 100% = 9,2%</span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Khối lượng dung dịch muối A là <span class="m">24 g</span> và khối lượng dung dịch muối B là <span class="m">36 g</span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- Bài 2.141 -->
+        <article id="bai-2-141" class="problem-card" data-level="basic">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Dạng 5 • Bài 2.141</strong></span>
+              <span class="badge badge-basic"><strong>Cơ bản</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Trong phòng thí nghiệm, cô Linh muốn tạo ra <span class="m">500 g</span> dung dịch <span class="m">HCl</span> <span class="m">19%</span> từ hai loại dung dịch <span class="m">HCl</span> <span class="m">10%</span> và <span class="m">HCl</span> <span class="m">25%</span>. Hỏi cô Linh cần dùng bao nhiêu gam cho mỗi loại dung dịch đó?</strong></p>
+            </div>
+          </div>
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Sơ đồ minh họa, Bảng phân tích &amp; Hướng tư duy</div>
+                <div class="diagram-box">
+                  <svg viewBox="0 0 640 165" width="600" height="155" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <marker id="arr141" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#0f766e"/></marker>
+                    </defs>
+                    <rect x="8" y="8" width="624" height="149" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+                    <!-- Bình HCl 10% -->
+                    <path d="M52,32 L132,32 L132,54 L162,126 Q166,138 154,140 L30,140 Q18,138 22,126 L52,54 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                    <path d="M40,84 L144,84 L160,126 Q163,136 152,138 L32,138 Q21,136 24,126 Z" fill="#bfdbfe" opacity="0.75"/>
+                    <text x="92" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">dd HCl 10%</text>
+                    <text x="92" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">x (g)</text>
+                    <text x="92" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">m_HCl = 0,10x</text>
+
+                    <text x="184" y="96" text-anchor="middle" font-size="22" font-weight="800" fill="#334155">+</text>
+
+                    <!-- Bình HCl 25% -->
+                    <path d="M236,32 L316,32 L316,54 L346,126 Q350,138 338,140 L214,140 Q202,138 206,126 L236,54 Z" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+                    <path d="M224,80 L328,80 L344,126 Q347,136 336,138 L216,138 Q205,136 208,126 Z" fill="#fecdd3" opacity="0.75"/>
+                    <text x="276" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#9f1239">dd HCl 25%</text>
+                    <text x="276" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">y (g)</text>
+                    <text x="276" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#be123c">m_HCl = 0,25y</text>
+
+                    <line x1="358" y1="90" x2="396" y2="90" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arr141)"/>
+
+                    <!-- Bình HCl 19% -->
+                    <rect x="406" y="26" width="210" height="114" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                    <text x="511" y="48" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">dd HCl 19% (500 g)</text>
+                    <text x="511" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">x + y = 500 g</text>
+                    <text x="511" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">m_HCl = 500 · 19% = 95 g</text>
+                    <text x="511" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">0,10x + 0,25y = 95</text>
+                  </svg>
+                  <div class="diagram-caption">Sơ đồ pha chế <span class="m">500 g</span> dung dịch <span class="m">HCl</span> <span class="m">19%</span> từ hai dung dịch <span class="m">HCl</span> <span class="m">10%</span> và <span class="m">25%</span></div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Dung dịch axit</th>
+                      <th>Khối lượng dung dịch <span class="m">m<sub>dd</sub></span> (<span class="m">g</span>)</th>
+                      <th>Nồng độ <span class="m">C%</span></th>
+                      <th>Khối lượng <span class="m">HCl</span> nguyên chất (<span class="m">g</span>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="m">HCl</span> <span class="m">10%</span></td>
+                      <td><span class="m">x</span></td>
+                      <td><span class="m">10% = 0,10</span></td>
+                      <td><span class="m">0,10x</span></td>
+                    </tr>
+                    <tr>
+                      <td><span class="m">HCl</span> <span class="m">25%</span></td>
+                      <td><span class="m">y</span></td>
+                      <td><span class="m">25% = 0,25</span></td>
+                      <td><span class="m">0,25y</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong><span class="m">HCl</span> <span class="m">19%</span></strong></td>
+                      <td><strong><span class="m">x + y = 500</span></strong></td>
+                      <td><strong><span class="m">19% = 0,19</span></strong></td>
+                      <td><strong><span class="m">500 · 0,19 = 95</span></strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Tư duy giải</div>
+                  Đặt <span class="m">x, y</span> lần lượt là khối lượng dung dịch <span class="m">HCl</span> <span class="m">10%</span> và <span class="m">25%</span> cần lấy. Áp dụng bảo toàn khối lượng dung dịch (<span class="m">x + y = 500</span>) và bảo toàn khối lượng chất tan <span class="m">HCl</span> (<span class="m">0,10x + 0,25y = 95</span>) ta giải hệ bậc nhất hai ẩn rất nhanh chóng!
+                </div>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Bước 1: Đặt ẩn, điều kiện và lập hệ phương trình</div>
+                    Gọi <span class="m">x, y</span> (<span class="m">g</span>) lần lượt là khối lượng dung dịch <span class="m">HCl</span> <span class="m">10%</span> và dung dịch <span class="m">HCl</span> <span class="m">25%</span> mà cô Linh cần dùng. Điều kiện: <span class="m">0 &lt; x, y &lt; 500</span>.<br/>
+                    • Tổng khối lượng dung dịch <span class="m">HCl</span> <span class="m">19%</span> tạo thành là <span class="m">500 g</span>, nên ta có phương trình thứ nhất:
+                    <div class="eq">x + y = 500 &nbsp;&nbsp;&nbsp;&nbsp; (1).</div>
+                    • Khối lượng chất tan <span class="m">HCl</span> trong <span class="m">x (g)</span> dung dịch <span class="m">10%</span> là <span class="m">10% · x = 0,10x</span> (<span class="m">g</span>).<br/>
+                    • Khối lượng chất tan <span class="m">HCl</span> trong <span class="m">y (g)</span> dung dịch <span class="m">25%</span> là <span class="m">25% · y = 0,25y</span> (<span class="m">g</span>).<br/>
+                    • Khối lượng chất tan <span class="m">HCl</span> trong <span class="m">500 g</span> dung dịch <span class="m">19%</span> là:
+                    <div class="eq">500 · 19% = 500 · 0,19 = 95 (g).</div>
+                    Theo định luật bảo toàn khối lượng chất tan, ta có phương trình thứ hai:
+                    <div class="eq">0,10x + 0,25y = 95 &nbsp;&nbsp;&nbsp;&nbsp; (2).</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Bước 2: Giải hệ phương trình</div>
+                    Từ <span class="m">(1)</span> và <span class="m">(2)</span> ta có hệ phương trình:
+                    <div class="eq"><span class="sys"><span class="sys-brace"></span><span class="sys-rows"><div>x + y = 500</div><div>0,10x + 0,25y = 95</div></span></span></div>
+                    Từ <span class="m">(1)</span> rút ra <span class="m">x = 500 − y</span>, thay vào phương trình <span class="m">(2)</span>:
+                    <div class="eq">0,10(500 − y) + 0,25y = 95</div>
+                    <div class="eq">⇔ 50 − 0,10y + 0,25y = 95</div>
+                    <div class="eq">⇔ 0,15y = 95 − 50 = 45</div>
+                    <div class="eq">⇔ y = <span class="frac"><span class="num">45</span><span class="den">0,15</span></span> = <span class="frac"><span class="num">4500</span><span class="den">15</span></span> = 300.</div>
+                    Thay <span class="m">y = 300</span> vào <span class="m">x = 500 − y</span>:
+                    <div class="eq">x = 500 − 300 = 200.</div>
+                    Cả <span class="m">x = 200</span> và <span class="m">y = 300</span> đều thỏa mãn điều kiện <span class="m">0 &lt; x, y &lt; 500</span>.<br/>
+                    <em>Kiểm tra lại:</em> Tổng <span class="m">HCl = 0,10 · 200 + 0,25 · 300 = 20 + 75 = 95 g</span>, nồng độ <span class="m">= <span class="frac"><span class="num">95</span><span class="den">500</span></span> · 100% = 19%</span> (chính xác!).
+                  </li>
+                </ol>
+              </div>
+
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Cô Linh cần dùng <span class="m">200 g</span> dung dịch <span class="m">HCl</span> <span class="m">10%</span> và <span class="m">300 g</span> dung dịch <span class="m">HCl</span> <span class="m">25%</span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="empty-state">
+        <h3>Không tìm thấy bài tập nào phù hợp 🔍</h3>
+        <p>Thử xóa từ khóa tìm kiếm hoặc chọn bộ lọc <strong>"Tất cả (13)"</strong> nhé!</p>
+      </div>
+
+      <footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--border);font-size:13px;color:var(--text-light);text-align:center;">
+        Biên soạn hoàn chỉnh dành cho học sinh lớp 9 • Dạng 5: Toán Hóa học, Nồng độ dung dịch &amp; Hợp kim (Bài 2.129 → Bài 2.141 • 13/13 bài tập)
+      </footer>
+    </main>
+  </div>
+
+<script>
+/* ============================================================
+   TÀI LIỆU ÔN THI CHUYÊN LÝ 9 - INTERACTIVE WORKBOOK SCRIPT (v2)
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const pageKey = document.body.dataset.topicKey || 'chude_default';
+  const storageKey = `vatly9_done_${pageKey}`;
+  let doneMap = {};
+  try {
+    doneMap = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  } catch (e) {
+    doneMap = {};
+  }
+
+  const cards = Array.from(document.querySelectorAll('.problem-card'));
+  const progressText = document.getElementById('progress-text');
+  const progressFill = document.getElementById('progress-fill');
+
+  function updateProgress() {
+    const total = cards.length;
+    const completed = cards.filter(c => c.classList.contains('done')).length;
+    const pct = total ? Math.round((completed / total) * 100) : 0;
+    if (progressText) progressText.textContent = `${completed}/${total} bài (${pct}%)`;
+    if (progressFill) progressFill.style.width = `${pct}%`;
+  }
+
+  cards.forEach(card => {
+    const id = card.id;
+    const checkbox = card.querySelector('.done-checkbox');
+    if (doneMap[id]) {
+      card.classList.add('done');
+      if (checkbox) checkbox.checked = true;
+    }
+    if (checkbox) {
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          card.classList.add('done');
+          doneMap[id] = true;
+        } else {
+          card.classList.remove('done');
+          delete doneMap[id];
+        }
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(doneMap));
+        } catch (e) {}
+        updateProgress();
+      });
+    }
+  });
+  updateProgress();
+
+  // Search & Filter Pills
+  const searchInput = document.getElementById('search-input');
+  const pills = Array.from(document.querySelectorAll('.pill[data-filter]'));
+  const emptyState = document.getElementById('empty-state');
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const level = card.dataset.level || '';
+      const inClass = card.dataset.class === 'true';
+      const isDone = card.classList.contains('done');
+      const text = card.textContent.toLowerCase();
+
+      let matchFilter = true;
+      if (activeFilter === 'basic') matchFilter = level === 'basic';
+      else if (activeFilter === 'medium') matchFilter = level === 'medium';
+      else if (activeFilter === 'hard') matchFilter = level === 'hard';
+      else if (activeFilter === 'class') matchFilter = inClass;
+      else if (activeFilter === 'todo') matchFilter = !isDone;
+
+      const matchQuery = !q || text.includes(q);
+      const show = matchFilter && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount++;
+    });
+
+    if (emptyState) {
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  // Expand / Collapse all solutions
+  const btnExpandAll = document.getElementById('btn-expand-all');
+  const btnCollapseAll = document.getElementById('btn-collapse-all');
+
+  if (btnExpandAll) {
+    btnExpandAll.addEventListener('click', () => {
+      document.querySelectorAll('.solution-details').forEach(d => (d.open = true));
+    });
+  }
+  if (btnCollapseAll) {
+    btnCollapseAll.addEventListener('click', () => {
+      document.querySelectorAll('.solution-details').forEach(d => (d.open = false));
+    });
+  }
+
+  // Update toggle hint text when individual details open/close
+  document.querySelectorAll('.solution-details').forEach(det => {
+    const hint = det.querySelector('.toggle-hint');
+    const syncHint = () => {
+      if (hint) hint.textContent = det.open ? 'Ẩn bớt ▲' : 'Mở bài giải ▼';
+    };
+    syncHint();
+    det.addEventListener('toggle', syncHint);
+  });
+
+  // Print helper
+  const btnPrint = document.getElementById('btn-print');
+  if (btnPrint) {
+    btnPrint.addEventListener('click', () => {
+      document.querySelectorAll('.solution-details').forEach(d => (d.open = true));
+      setTimeout(() => window.print(), 100);
+    });
+  }
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.solution-details').forEach(d => (d.open = true));
+  });
+
+  // Mobile sidebar toggle
+  const sidebar = document.querySelector('.sidebar');
+  const btnMenu = document.getElementById('btn-menu');
+  if (btnMenu && sidebar) {
+    btnMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a.nav-link').forEach(a => {
+      a.addEventListener('click', () => sidebar.classList.remove('open'));
+    });
+  }
+
+  // Scrollspy
+  const sections = Array.from(document.querySelectorAll('.section-block[id]'));
+  const navLinks = Array.from(document.querySelectorAll('.sidebar a.nav-link[href^="#"]'));
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' }
+    );
+    sections.forEach(s => observer.observe(s));
+  }
+});
+
+</script>
+</body>
+</html>

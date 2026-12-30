@@ -1,0 +1,1925 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dạng 4: Hình vuông &amp; Hình bình hành kết hợp Đường tròn — Hình học 9</title>
+  <style>
+/* ============================================================
+   TÀI LIỆU ÔN THI CHUYÊN LÝ 9 - SHARED DESIGN SYSTEM (v2)
+   - 100% Font hệ thống tiếng Việt chuẩn (Segoe UI / Arial)
+   - 100% Công thức toán HTML+CSS thuần (không cần mạng/CDN)
+   - Bố cục chuẩn: ĐỀ BÀI -> BÀI GIẢI (Sơ đồ | Lời giải | Đáp số)
+   ============================================================ */
+
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --border: #dce3ec;
+  --border-strong: #b8c4d4;
+  --text: #111827;
+  --text-muted: #374151;
+  --text-light: #6b7280;
+
+  --primary: #1d4ed8;
+  --primary-dark: #1e3a8a;
+  --primary-soft: #eff6ff;
+  --primary-border: #bfdbfe;
+
+  --teal: #0f766e;
+  --teal-soft: #f0fdfa;
+  --teal-border: #99f6e4;
+
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --rose-border: #fecdd3;
+
+  --purple: #6d28d9;
+  --purple-soft: #f5f3ff;
+  --purple-border: #ddd6fe;
+
+  --emerald: #047857;
+  --emerald-soft: #ecfdf5;
+  --emerald-border: #6ee7b7;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --sidebar-w: 276px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   PURE HTML/CSS MATH TYPESETTING (ZERO CDN, 100% VIETNAMESE SAFE)
+   ============================================================ */
+.m {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  white-space: nowrap;
+}
+
+.m i,
+.eq i,
+.math-var {
+  font-style: italic;
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  font-size: 1.07em;
+  padding-right: 1px;
+}
+
+sub, sup {
+  font-size: 0.74em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+  font-style: normal;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+sup { top: -0.45em; }
+sub { bottom: -0.25em; }
+
+/* Display equation block */
+.eq {
+  display: block;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  margin: 10px 0;
+  font-size: 15.5px;
+  line-height: 2.1;
+  overflow-x: auto;
+}
+
+.eq-plain {
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+}
+
+/* Crisp Fraction */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  text-align: center;
+  font-size: 0.94em;
+}
+
+.frac > .num {
+  padding: 0 5px 2px;
+  border-bottom: 1.5px solid #1e293b;
+  width: 100%;
+}
+
+.frac > .den {
+  padding: 2px 5px 0;
+  width: 100%;
+}
+
+/* Crisp Square Root */
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0 2px;
+  line-height: 1.2;
+}
+
+.sqrt > .rad {
+  font-size: 1.18em;
+  line-height: 1;
+  margin-right: -1px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.sqrt > .radicand {
+  border-top: 1.5px solid #1e293b;
+  padding: 3px 4px 0 3px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Vector arrow over variable */
+.vec {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-family: 'Cambria Math', 'Times New Roman', serif;
+  padding-top: 2px;
+}
+
+.vec::before {
+  content: '→';
+  position: absolute;
+  top: -0.68em;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72em;
+  font-style: normal;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1;
+}
+
+/* System of equations / cases */
+.sys {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 2px 4px;
+}
+
+.sys-brace {
+  width: 10px;
+  border-left: 2.2px solid #1e293b;
+  border-top: 2px solid #1e293b;
+  border-bottom: 2px solid #1e293b;
+  border-radius: 6px 0 0 6px;
+  margin-right: 8px;
+}
+
+.sys-or {
+  width: 8px;
+  border-left: 2.2px solid #1e293b;
+  border-top: 2px solid #1e293b;
+  border-bottom: 2px solid #1e293b;
+  margin-right: 8px;
+}
+
+.sys-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  justify-content: center;
+}
+
+.paren-lg {
+  font-size: 1.65em;
+  font-weight: 300;
+  line-height: 1;
+  vertical-align: middle;
+  color: #334155;
+}
+
+/* ============================================================
+   LAYOUT & SIDEBAR
+   ============================================================ */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  overflow-y: auto;
+  padding: 20px 16px 24px;
+  transition: transform 0.25s ease;
+}
+
+.sidebar-brand {
+  padding: 4px 8px 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.sidebar-brand .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.sidebar-brand h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.progress-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.progress-bar-track {
+  height: 7px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--teal));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.nav-group {
+  margin-bottom: 14px;
+}
+
+.nav-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+  padding: 4px 10px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.nav-count {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text-light);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-link.active .nav-count {
+  background: var(--primary-border);
+  color: var(--primary-dark);
+}
+
+.sidebar-actions {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ============================================================
+   MAIN CONTENT & HERO
+   ============================================================ */
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+  padding: 26px 34px 80px;
+  max-width: 1080px;
+}
+
+.mobile-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 26px 30px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hero p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 760px;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-stat {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   TOOLBAR & CONTROLS
+   ============================================================ */
+.toolbar {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.search-wrap {
+  flex: 1 1 220px;
+  min-width: 200px;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 12px 8px 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+/* ============================================================
+   SECTIONS & THEORY CARDS
+   ============================================================ */
+.section-block {
+  margin-bottom: 42px;
+  scroll-margin-top: 112px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 65%, #f0fdfa 100%);
+  border-left: 6px solid var(--primary-dark);
+  border-bottom: 2.5px solid var(--primary);
+  border-radius: 10px;
+}
+
+.section-badge {
+  background: var(--primary-dark);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.theory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.theory-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.theory-card.teal { border-top-color: var(--teal); }
+.theory-card.purple { border-top-color: var(--purple); }
+.theory-card.amber { border-top-color: var(--amber); }
+
+.theory-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.theory-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.theory-card li {
+  margin-bottom: 7px;
+  font-size: 14.5px;
+}
+
+/* ============================================================
+   STRUCTURED PROBLEM CARD:
+   ĐỀ BÀI  -->  BÀI GIẢI (1. Sơ đồ & Tóm tắt | 2. Lời giải | 3. Đáp số)
+   ============================================================ */
+.problem-card {
+  background: var(--surface);
+  border: 2px solid #94a3b8;
+  border-top: 4px solid var(--primary-dark);
+  border-radius: var(--radius);
+  margin-bottom: 44px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+  overflow: hidden;
+  scroll-margin-top: 112px;
+}
+
+.problem-card.done {
+  border-left: 6px solid var(--emerald);
+}
+
+.problem-card.hidden {
+  display: none !important;
+}
+
+/* Header bar of each problem */
+.problem-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 22px;
+  background: #dbeafe;
+  border-bottom: 2px solid #93c5fd;
+}
+
+.problem-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+}
+
+.badge-id {
+  background: var(--primary-dark);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 5px 14px;
+  letter-spacing: 0.01em;
+}
+
+.badge-basic {
+  background: #d1fae5;
+  color: #065f46;
+  border-color: #34d399;
+}
+
+.badge-medium {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fbbf24;
+}
+
+.badge-hard {
+  background: #ffe4e6;
+  color: #9f1239;
+  border-color: #fb7185;
+}
+
+.badge-class {
+  background: #ffffff;
+  color: #1e3a8a;
+  border-color: #60a5fa;
+}
+
+.badge-source {
+  background: #ede9fe;
+  color: #5b21b6;
+  border-color: #a78bfa;
+}
+
+.done-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  user-select: none;
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.done-toggle input {
+  accent-color: var(--emerald);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+/* Block 1: ĐỀ BÀI */
+.de-bai-box {
+  padding: 18px 22px;
+  background: #f5f9ff;
+  border-bottom: 2px dashed #94a3b8;
+}
+
+.part-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 10px;
+}
+
+.part-heading.de-bai-title {
+  color: #ffffff;
+  background: var(--primary-dark);
+  padding: 4px 14px;
+  border-radius: 6px;
+}
+
+.problem-statement,
+.problem-statement p,
+.problem-statement li,
+.problem-statement .m {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000000;
+  line-height: 1.75;
+}
+
+.problem-statement .m {
+  font-size: inherit;
+}
+
+.problem-statement em {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.problem-statement p {
+  margin: 0 0 8px;
+}
+
+.problem-statement p:last-child {
+  margin-bottom: 0;
+}
+
+.problem-statement ol,
+.problem-statement ul {
+  margin: 6px 0 0;
+  padding-left: 24px;
+}
+
+.problem-statement li {
+  margin-bottom: 4px;
+}
+
+/* Block 2: BÀI GIẢI (open by default, collapsible if student wants to self-test) */
+.solution-details {
+  background: #fcfdff;
+}
+
+.solution-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--teal-soft);
+  border-bottom: 1px solid var(--teal-border);
+  user-select: none;
+}
+
+.solution-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.solution-details summary:hover {
+  background: #ccfbf1;
+}
+
+.solution-details summary .toggle-hint {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #0f766e;
+}
+
+.solution-body {
+  padding: 18px 22px 20px;
+  font-size: 15px;
+}
+
+/* 3 Sub-sections inside BÀI GIẢI */
+.sol-sub {
+  margin-bottom: 16px;
+}
+
+.sol-sub:last-child {
+  margin-bottom: 0;
+}
+
+.sol-sub-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14.5px;
+  margin-bottom: 10px;
+}
+
+/* Diagrams */
+.diagram-box {
+  margin: 8px 0 12px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  overflow-x: auto;
+}
+
+.diagram-box svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.diagram-caption {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* Callouts */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin: 10px 0 12px;
+  font-size: 14.5px;
+  border-left: 4px solid;
+}
+
+.callout-title {
+  font-weight: 800;
+  margin-bottom: 3px;
+}
+
+.callout-idea {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  color: #134e4a;
+}
+
+.callout-tip {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+  color: #4c1d95;
+}
+
+.callout-warn {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: #78350f;
+}
+
+.callout-fix {
+  background: var(--rose-soft);
+  border-color: var(--rose);
+  color: #881337;
+}
+
+/* Steps */
+.step-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.step-item {
+  padding-left: 14px;
+  border-left: 3px solid #cbd5e1;
+  margin-bottom: 14px;
+}
+
+.step-item:last-child {
+  margin-bottom: 0;
+}
+
+.step-label {
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 4px;
+}
+
+/* Sub-section 3: ĐÁP SỐ */
+.answer-box {
+  background: var(--emerald-soft);
+  border: 2px solid var(--emerald-border);
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  color: #064e3b;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.answer-label {
+  display: inline-block;
+  background: var(--emerald);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 5px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 12px;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  border: 1px solid var(--border-strong);
+  padding: 7px 10px;
+  text-align: center;
+}
+
+.data-table th {
+  background: #eef2ff;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .mobile-topbar { display: flex; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 0 10px 36px rgba(0, 0, 0, 0.25); }
+  .main-content { margin-left: 0; padding: 16px 14px 60px; }
+  .hero { padding: 20px 18px; }
+  .hero h1 { font-size: 22px; }
+}
+
+/* Print / Save as PDF */
+@media print {
+  @page { size: A4; margin: 13mm 13mm 15mm 13mm; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.5; }
+  .sidebar, .mobile-topbar, .toolbar, .done-toggle, .toggle-hint { display: none !important; }
+  .main-content { margin-left: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .hero { background: #eef2ff !important; color: #111827 !important; border: 2px solid #1e3a8a; box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hero p, .hero-tag, .hero-stat { color: #111827 !important; background: #fff !important; border-color: #cbd5e1 !important; }
+  .problem-card { box-shadow: none !important; border: 1.5px solid #64748b !important; border-top: 3px solid #1e3a8a !important; break-inside: avoid-page; page-break-inside: avoid; margin-bottom: 24px !important; }
+  .problem-card.hidden { display: block !important; }
+  .section-header, .section-badge, .de-bai-box, .problem-header, .solution-details summary, .answer-box, .callout, .summary-box, .badge, .part-heading { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .diagram-box, .answer-box, .callout { break-inside: avoid; page-break-inside: avoid; }
+}
+
+</style>
+  </head>
+<body data-topic-key="hinh9_dang4_tugiac_duongtron">
+
+  <!-- Mobile top bar -->
+  <div class="mobile-topbar">
+    <button id="btn-menu" class="btn">☰ Mục lục</button>
+    <strong>Dạng 4: Tứ giác &amp; Đường tròn</strong>
+    <button onclick="window.print()" class="btn btn-primary">🖨 In PDF</button>
+  </div>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="eyebrow">Ôn thi Chuyên Toán 9 • Hình học</div>
+        <h2>Dạng 4: Hình vuông &amp; Hình bình hành kết hợp Đường tròn</h2>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Tiến độ tự luyện</span>
+          <span id="progress-text">0/2 bài (0%)</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <nav class="nav-group">
+        <div class="nav-group-title">Mục lục chuyên đề</div>
+        <a href="#ly-thuyet" class="nav-link active">
+          <span>0. Tóm tắt Phương pháp</span>
+          <span class="nav-count">4 thẻ</span>
+        </a>
+        <a href="#dang-4" class="nav-link">
+          <span>Dạng 4. Bài toán Chuyên sâu</span>
+          <span class="nav-count">2 bài</span>
+        </a>
+        <a href="#bai-5-114" class="nav-link">
+          <span>• Bài 5.114 (STAR 2024-1)</span>
+          <span class="nav-count">H. vuông</span>
+        </a>
+        <a href="#bai-5-115" class="nav-link">
+          <span>• Bài 5.115 (STAR 2026-2)</span>
+          <span class="nav-count">H. bình hành</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-actions">
+        <a href="./index.html" class="btn" style="text-decoration:none;background:#f8fafc;">← Mục lục Hình học (4 Dạng)</a>
+        <button id="btn-expand-all" class="btn">Mở tất cả bài giải</button>
+        <button id="btn-collapse-all" class="btn">Ẩn tất cả bài giải (tự làm)</button>
+        <button id="btn-print" class="btn btn-primary">In / Lưu thành PDF</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Hero -->
+      <header class="hero">
+        <span class="hero-tag">HÌNH HỌC 9 • DẠNG 4 • CHUYÊN SÂU STAR 2024 &amp; 2026</span>
+        <h1>Hình vuông &amp; Hình bình hành kết hợp Đường tròn</h1>
+        <p>
+          Phân tích chuyên sâu <strong>2 bài toán hình học tổng hợp mức độ Chuyên / HSG</strong> (<strong>Bài 5.114 STAR 2024-1</strong> và <strong>Bài 5.115 STAR 2026-2</strong>) — khai thác trọn vẹn mô hình hai trung điểm trên hình vuông, hình thang cân nội tiếp, tia phân giác trong hình bình hành, đối xứng trục và trực tâm tam giác.
+        </p>
+        <div class="hero-stats">
+          <div class="hero-stat">📘 4 thẻ phương pháp cốt lõi</div>
+          <div class="hero-stat">✏️ 2 bài chuyên sâu (6 ý a/b/c)</div>
+          <div class="hero-stat">📐 4 hình vẽ SVG chuẩn tọa độ</div>
+          <div class="hero-stat">🎯 Kiểm chứng tọa độ chính xác 100%</div>
+        </div>
+      </header>
+
+      <!-- Sticky Toolbar -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="search-input" class="search-input" type="text" placeholder="Tìm nhanh theo số bài, từ khóa (vd: 5.114, 5.115, hình thang cân, trực tâm, phân giác)..." />
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">Tất cả (2)</button>
+          <button class="pill" data-filter="hard">Chuyên / HSG (2)</button>
+          <button class="pill" data-filter="todo">Chưa làm</button>
+        </div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- PHẦN 0: TÓM TẮT PHƯƠNG PHÁP                          -->
+      <!-- ==================================================== -->
+      <section id="ly-thuyet" class="section-block">
+        <div class="section-header">
+          <span class="section-badge">Phần 0</span>
+          <h2>Tóm tắt Phương pháp: Hình vuông &amp; Hình bình hành kết hợp Đường tròn</h2>
+        </div>
+
+        <div class="theory-grid">
+          <!-- Card 1 -->
+          <div class="theory-card">
+            <h3>1. Mô hình Hình vuông <span class="m">ABCD</span> cạnh <span class="m">2a</span> với 2 trung điểm <span class="m">M, N</span></h3>
+            <ul>
+              <li>Với <span class="m">M, N</span> là trung điểm <span class="m">CD, BC</span> và <span class="m">K</span> là giao điểm <span class="m">AM</span> với <span class="m">DN</span>: cặp tam giác vuông bằng nhau <span class="m">△ AMD = △ DNC</span> (c.g.c) lập tức kéo theo <span class="m">∠DAM = ∠CDN</span> và <strong><span class="m">AM ⊥ DN</span> tại <span class="m">K</span></strong>.</li>
+              <li>Hai góc vuông đối <span class="m">∠AKN = ∠ABN = 90<sup>°</sup></span> cho <strong>tứ giác <span class="m">AKNB</span> nội tiếp đường tròn <span class="m">(ω)</span> đường kính <span class="m">AN</span></strong>, tâm <span class="m">O</span> là trung điểm <span class="m">AN</span>, bán kính <span class="m">R = <span class="frac"><span class="num">a<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span></span><span class="den">2</span></span></span>.</li>
+              <li>Tam giác đồng dạng <span class="m">△ DKM ∼ △ DCN</span> (g.g) cho ngay hệ thức vàng không cần tính căn thức:</li>
+            </ul>
+            <div class="eq">DK · DN = DM · DC = a · 2a = 2a<sup>2</sup> &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;|&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; DN<sup>2</sup> = 5a<sup>2</sup></div>
+            <ul>
+              <li>Gọi <span class="m">P</span> là trung điểm <span class="m">AB</span>: đường trung bình <span class="m">OP</span> của <span class="m">△ ABN</span> có <span class="m">OP ∥ BC</span> và <span class="m">OP = <span class="frac"><span class="num">a</span><span class="den">2</span></span></span>, dẫn tới <span class="m">O, P, M</span> thẳng hàng, <strong><span class="m">OM ∥ AD ∥ BC</span></strong> và <span class="m">OM = 2a − <span class="frac"><span class="num">a</span><span class="den">2</span></span> = <span class="frac"><span class="num">3a</span><span class="den">2</span></span></span>.</li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="theory-card teal">
+            <h3>2. Nhận biết Hình thang cân &amp; Đối xứng qua trung điểm</h3>
+            <ul>
+              <li><strong>Nhận biết hình thang cân siêu gọn:</strong> Sau khi chỉ ra hai đáy song song (<span class="m">KM ∥ OF</span> vì cùng vuông góc với <span class="m">DN</span>), chỉ cần chứng minh <em>hai đường chéo bằng nhau</em> (<span class="m">OM = KF</span>) hoặc <em>hai góc kề một đáy bằng nhau</em> (<span class="m">∠KOF = ∠MFO</span>).</li>
+              <li><strong>Khai thác đường trung trực <span class="m">OE</span> của dây <span class="m">KN</span>:</strong> Mọi điểm trên <span class="m">OE</span> đều cách đều <span class="m">K</span> và <span class="m">N</span>, nên <span class="m">FK = FN</span>. Do đó bài toán chứng minh <span class="m">KF = OM</span> quy ngay về so sánh <span class="m">FN</span> với <span class="m">OM</span>!</li>
+              <li><strong>Kỹ thuật đối xứng qua <span class="m">E</span> chứng minh 4 điểm cùng thuộc đường tròn:</strong> Khi <span class="m">T</span> đối xứng với <span class="m">H</span> qua <span class="m">E</span> (<span class="m">ET = EH</span>) và <span class="m">E</span> nằm trong cả hai đoạn <span class="m">DN, TF</span>, ta dùng cặp tam giác vuông đồng dạng để đổi tích:</li>
+            </ul>
+            <div class="eq">EH · EF = ED · EN ⇒ ET · EF = ED · EN ⇒ △ ETD ∼ △ ENF</div>
+            <ul>
+              <li>Từ đó suy ra <span class="m">∠FTD = ∠FND</span>, nên 4 điểm <span class="m">D, T, N, F</span> cùng thuộc một đường tròn!</li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="theory-card purple">
+            <h3>3. Tia phân giác trong Hình bình hành tạo bộ ba tam giác cân</h3>
+            <ul>
+              <li>Trong hình bình hành <span class="m">ABCD</span> có <span class="m">∠B = 2α</span> nhọn và <span class="m">BC > BA</span>, tia phân giác <span class="m">BF</span> cắt <span class="m">AD</span> tại <span class="m">E</span> và cắt <span class="m">CD</span> (kéo dài) tại <span class="m">F</span> luôn sinh ra <strong>3 tam giác cân đồng thời</strong>:
+                <ul>
+                  <li><span class="m">△ ABE</span> cân tại <span class="m">A</span> (<span class="m">AE = AB < AD ⇒ E</span> nằm giữa <span class="m">A</span> và <span class="m">D</span>).</li>
+                  <li><span class="m">△ CBF</span> cân tại <span class="m">C</span> (<span class="m">CF = CB > CD ⇒ D</span> nằm giữa <span class="m">C</span> và <span class="m">F</span>).</li>
+                  <li><span class="m">△ DEF</span> cân tại <span class="m">D</span> (<span class="m">DE = DF = BC − AB</span>, góc đỉnh <span class="m">∠EDF = 180<sup>°</sup> − 2α</span> tù).</li>
+                </ul>
+              </li>
+              <li><strong>Hệ quả trực tiếp cho tâm <span class="m">(O)</span> ngoại tiếp <span class="m">△ DEF</span>:</strong> <span class="m">OD</span> vừa là trung trực <span class="m">EF</span> (<span class="m">OD ⊥ BF</span>), vừa là phân giác <span class="m">∠EDF</span> nên <span class="m">∠ODE = ∠ODF = ∠OED = 90<sup>°</sup> − α</span>, suy ra cặp góc kề bù bằng nhau:</li>
+            </ul>
+            <div class="eq">∠AEO = ∠CDO = 180<sup>°</sup> − (90<sup>°</sup> − α) = 90<sup>°</sup> + α</div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="theory-card amber">
+            <h3>4. Kỹ thuật Hai tam giác bằng nhau, Trung trực &amp; Trực tâm</h3>
+            <ul>
+              <li><strong>Chuyển từ bằng nhau sang nội tiếp:</strong> Cặp <span class="m">△ AEO = △ CDO</span> (c.g.c) không chỉ cho <span class="m">∠DAO = ∠DCO</span> (suy ra <span class="m">ACDO</span> nội tiếp đường tròn tâm <span class="m">T</span>), mà còn cho ngay <strong><span class="m">OA = OC</span></strong>!</li>
+              <li><strong>Phối hợp hai điểm cách đều:</strong> Có <span class="m">OA = OC</span> và <span class="m">TA = TC ⇒</span> đường thẳng <strong><span class="m">OT</span> là đường trung trực của <span class="m">AC</span></strong>, nên mọi điểm <span class="m">H</span> trên <span class="m">OT</span> thỏa <span class="m">HA = HC</span> và <span class="m">OH ⊥ AC</span>.</li>
+              <li><strong>Mẹo lấy điểm đối xứng <span class="m">L</span> (<span class="m">BL = BA</span>):</strong> Khi <span class="m">H</span> thuộc tia phân giác <span class="m">BF</span>, <span class="m">△ BHA = △ BHL</span> (c.g.c) cho <span class="m">HL = HA = HC ⇒ ∠HCB = ∠HLC = 180<sup>°</sup> − ∠BLH = 180<sup>°</sup> − ∠BAH ⇒ BCHA</span> nội tiếp!</li>
+              <li><strong>Chứng minh trực tâm bằng cộng góc:</strong> Tính <span class="m">∠OCA = 90<sup>°</sup> − α</span> (từ <span class="m">△ OAC</span> cân) và <span class="m">∠HAC = α</span> (từ <span class="m">△ HAC</span> cân) <span class="m">⇒ ∠HAC + ∠OCA = 90<sup>°</sup> ⇒ AH ⊥ OC</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- DẠNG 4: BÀI TOÁN CHUYÊN SÂU                          -->
+      <!-- ==================================================== -->
+      <section id="dang-4" class="section-block">
+        <div class="section-header">
+          <span class="section-badge">Dạng 4</span>
+          <h2>Bài toán Hình vuông &amp; Hình bình hành kết hợp Đường tròn (2 bài chuyên sâu)</h2>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          Không tìm thấy bài tập nào khớp với bộ lọc hoặc từ khóa tìm kiếm.
+        </div>
+
+        <!-- ================================================ -->
+        <!-- BÀI 5.114 (STAR 2024-1)                          -->
+        <!-- ================================================ -->
+        <article id="bai-5-114" class="problem-card" data-level="hard">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Bài 5.114</strong></span>
+              <span class="badge badge-source"><strong>STAR 2024-1</strong></span>
+              <span class="badge badge-hard"><strong>Chuyên / HSG</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Cho hình vuông <span class="m">ABCD</span> có độ dài cạnh bằng <span class="m">2a</span>, trong đó <span class="m">M, N</span> lần lượt là trung điểm của các cạnh <span class="m">CD</span> và <span class="m">BC</span>. Gọi <span class="m">K</span> là giao điểm của hai đường thẳng <span class="m">DN</span> và <span class="m">AM</span>.</strong></p>
+              <ol type="a">
+                <li><strong>Chứng minh <span class="m">△ AMD = △ DNC</span> và tứ giác <span class="m">AKNB</span> nội tiếp đường tròn <span class="m">(ω)</span> tâm <span class="m">O</span>. Tính tích <span class="m">DK · DN</span> theo <span class="m">a</span>.</strong></li>
+                <li><strong>Gọi <span class="m">E</span> là trung điểm của đoạn thẳng <span class="m">KN</span>, đường thẳng <span class="m">OE</span> cắt đường thẳng <span class="m">BC</span> tại <span class="m">F</span>. Chứng minh <span class="m">∠OMA = ∠CDN</span> và tứ giác <span class="m">OKMF</span> là một hình thang cân.</strong></li>
+                <li><strong>Gọi <span class="m">H</span> là giao điểm của <span class="m">DC</span> và <span class="m">EF</span>; lấy điểm <span class="m">T</span> đối xứng với <span class="m">H</span> qua <span class="m">E</span>. Tính độ dài đoạn <span class="m">CF</span> theo <span class="m">a</span> và chứng minh đường tròn ngoại tiếp tam giác <span class="m">DFN</span> đi qua <span class="m">T</span>.</strong></li>
+              </ol>
+            </div>
+          </div>
+
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <!-- SUB 1: HÌNH VẼ & HƯỚNG TƯ DUY -->
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Hình vẽ minh họa &amp; Hướng tư duy</div>
+
+                <!-- SVG 1: Bài 5.114 - Câu a & b -->
+                <div class="diagram-box">
+                  <svg viewBox="0 0 540 410" width="520" height="395" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Highlight isosceles trapezoid OKMF -->
+                    <polygon points="260.0,165.0 240.0,275.0 260.0,315.0 360.0,365.0" fill="#ccfbf1" fill-opacity="0.55" stroke="#0f766e" stroke-width="2" />
+                    <!-- Circle (omega) centered at O(260, 165), R = 111.8 -->
+                    <circle cx="260.0" cy="165.0" r="111.8" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="6,4" />
+                    <!-- Square ABCD -->
+                    <polygon points="160.0,115.0 360.0,115.0 360.0,315.0 160.0,315.0" fill="none" stroke="#1e293b" stroke-width="2.2" />
+                    <!-- Extension BC to F -->
+                    <line x1="360.0" y1="315.0" x2="360.0" y2="365.0" stroke="#1e293b" stroke-width="1.8" stroke-dasharray="5,3" />
+                    <!-- Helper vertical PM through O -->
+                    <line x1="260.0" y1="115.0" x2="260.0" y2="315.0" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,4" />
+                    <!-- Diameter AN -->
+                    <line x1="160.0" y1="115.0" x2="360.0" y2="215.0" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,4" />
+                    <!-- Main lines AM and DN -->
+                    <line x1="160.0" y1="115.0" x2="260.0" y2="315.0" stroke="#be123c" stroke-width="2.1" />
+                    <line x1="160.0" y1="315.0" x2="360.0" y2="215.0" stroke="#1d4ed8" stroke-width="2.1" />
+                    <!-- Line OEF -->
+                    <line x1="260.0" y1="165.0" x2="360.0" y2="365.0" stroke="#0f766e" stroke-width="2.2" />
+                    <!-- Diagonals OM and KF of trapezoid OKMF -->
+                    <line x1="260.0" y1="165.0" x2="260.0" y2="315.0" stroke="#b45309" stroke-width="1.9" />
+                    <line x1="240.0" y1="275.0" x2="360.0" y2="365.0" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" />
+                    <!-- Right angle marks -->
+                    <path d="M 236.0,267.0 L 244.0,262.9 L 248.0,271.0" fill="none" stroke="#be123c" stroke-width="1.5" />
+                    <path d="M 296.0,237.0 L 304.0,232.9 L 308.0,241.0" fill="none" stroke="#0f766e" stroke-width="1.5" />
+                    <path d="M 160.0,305.0 L 170.0,305.0 L 170.0,315.0" fill="none" stroke="#475569" stroke-width="1.3" />
+                    <path d="M 350.0,115.0 L 350.0,125.0 L 360.0,125.0" fill="none" stroke="#475569" stroke-width="1.3" />
+                    <!-- Midpoint ticks on DM = MC and BN = NC -->
+                    <line x1="208.0" y1="310.0" x2="208.0" y2="320.0" stroke="#1e293b" stroke-width="1.5" />
+                    <line x1="310.0" y1="310.0" x2="310.0" y2="320.0" stroke="#1e293b" stroke-width="1.5" />
+                    <line x1="355.0" y1="165.0" x2="365.0" y2="165.0" stroke="#1e293b" stroke-width="1.5" />
+                    <line x1="355.0" y1="265.0" x2="365.0" y2="265.0" stroke="#1e293b" stroke-width="1.5" />
+                    <!-- Points -->
+                    <circle cx="160.0" cy="115.0" r="3.8" fill="#1e293b" />
+                    <circle cx="360.0" cy="115.0" r="3.8" fill="#1e293b" />
+                    <circle cx="360.0" cy="315.0" r="3.8" fill="#1e293b" />
+                    <circle cx="160.0" cy="315.0" r="3.8" fill="#1e293b" />
+                    <circle cx="260.0" cy="315.0" r="3.8" fill="#be123c" />
+                    <circle cx="360.0" cy="215.0" r="3.8" fill="#1d4ed8" />
+                    <circle cx="260.0" cy="115.0" r="3.5" fill="#7c3aed" />
+                    <circle cx="240.0" cy="275.0" r="4.0" fill="#be123c" />
+                    <circle cx="260.0" cy="165.0" r="4.0" fill="#1d4ed8" />
+                    <circle cx="300.0" cy="245.0" r="3.8" fill="#0f766e" />
+                    <circle cx="360.0" cy="365.0" r="4.0" fill="#0f766e" />
+                    <!-- Labels -->
+                    <text x="142" y="112" font-size="14" font-weight="700" fill="#1e293b">A</text>
+                    <text x="368" y="112" font-size="14" font-weight="700" fill="#1e293b">B</text>
+                    <text x="369" y="320" font-size="14" font-weight="700" fill="#1e293b">C</text>
+                    <text x="142" y="322" font-size="14" font-weight="700" fill="#1e293b">D</text>
+                    <text x="253" y="335" font-size="14" font-weight="700" fill="#be123c">M</text>
+                    <text x="371" y="219" font-size="14" font-weight="700" fill="#1d4ed8">N</text>
+                    <text x="255" y="106" font-size="13.5" font-weight="700" fill="#7c3aed">P</text>
+                    <text x="220" y="274" font-size="14" font-weight="700" fill="#be123c">K</text>
+                    <text x="268" y="160" font-size="14" font-weight="700" fill="#1d4ed8">O</text>
+                    <text x="311" y="246" font-size="14" font-weight="700" fill="#0f766e">E</text>
+                    <text x="370" y="372" font-size="14" font-weight="700" fill="#0f766e">F</text>
+                    <text x="180" y="72" font-size="13.5" font-weight="700" fill="#1d4ed8">(ω)</text>
+                    <!-- Legend -->
+                    <text x="270" y="396" text-anchor="middle" font-size="12.5" fill="#475569">Tô xanh nhạt: Hình thang cân OKMF (KM ∥ OF và OM = KF = 3a/2)</text>
+                  </svg>
+                  <div class="diagram-caption">Hình 1 (Bài 5.114 — Câu a &amp; b): Đường tròn <span class="m">(ω)</span> đường kính <span class="m">AN</span>, trục <span class="m">PM</span> đi qua <span class="m">O</span>, và hình thang cân <span class="m">OKMF</span>.</div>
+                </div>
+
+                <!-- SVG 2: Bài 5.114 - Câu c -->
+                <div class="diagram-box">
+                  <svg viewBox="0 0 540 425" width="520" height="410" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Circumcircle of DFN passing through T: center (272.5, 290.0), R = 115.2 -->
+                    <circle cx="272.5" cy="290.0" r="115.2" fill="#eff6ff" fill-opacity="0.35" stroke="#0f766e" stroke-width="2.1" />
+                    <!-- Square ABCD (subtle reference) -->
+                    <polygon points="160.0,115.0 360.0,115.0 360.0,315.0 160.0,315.0" fill="none" stroke="#94a3b8" stroke-width="1.6" />
+                    <!-- Segment BC extended to F -->
+                    <line x1="360.0" y1="215.0" x2="360.0" y2="365.0" stroke="#1e293b" stroke-width="2.0" />
+                    <!-- AM faint -->
+                    <line x1="160.0" y1="115.0" x2="260.0" y2="315.0" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4,3" />
+                    <!-- Diagonals of cyclic quad DTNF: DN and TF -->
+                    <line x1="160.0" y1="315.0" x2="360.0" y2="215.0" stroke="#1d4ed8" stroke-width="2.2" />
+                    <line x1="265.0" y1="175.0" x2="360.0" y2="365.0" stroke="#be123c" stroke-width="2.2" />
+                    <!-- Cyclic quadrilateral DTNF sides -->
+                    <polygon points="160.0,315.0 265.0,175.0 360.0,215.0 360.0,365.0" fill="none" stroke="#0f766e" stroke-width="2.0" stroke-dasharray="6,3" />
+                    <!-- Highlight triangle DEH (subtle fill) -->
+                    <polygon points="160.0,315.0 300.0,245.0 335.0,315.0" fill="#fef3c7" fill-opacity="0.45" stroke="#b45309" stroke-width="1.5" />
+                    <!-- Right angle at E (D-E-H) -->
+                    <path d="M 292.0,249.0 L 296.0,257.1 L 304.0,253.0" fill="none" stroke="#be123c" stroke-width="1.6" />
+                    <!-- Equal ticks for ET = EH on line TF -->
+                    <line x1="278.0" y1="213.0" x2="287.0" y2="208.5" stroke="#be123c" stroke-width="2.0" />
+                    <line x1="313.0" y1="283.0" x2="322.0" y2="278.5" stroke="#be123c" stroke-width="2.0" />
+                    <!-- Points -->
+                    <circle cx="160.0" cy="115.0" r="3.2" fill="#64748b" />
+                    <circle cx="360.0" cy="115.0" r="3.2" fill="#64748b" />
+                    <circle cx="360.0" cy="315.0" r="3.8" fill="#1e293b" />
+                    <circle cx="160.0" cy="315.0" r="4.2" fill="#0f766e" />
+                    <circle cx="260.0" cy="315.0" r="3.2" fill="#64748b" />
+                    <circle cx="360.0" cy="215.0" r="4.2" fill="#0f766e" />
+                    <circle cx="240.0" cy="275.0" r="3.3" fill="#64748b" />
+                    <circle cx="300.0" cy="245.0" r="4.0" fill="#be123c" />
+                    <circle cx="335.0" cy="315.0" r="4.0" fill="#b45309" />
+                    <circle cx="265.0" cy="175.0" r="4.4" fill="#be123c" />
+                    <circle cx="360.0" cy="365.0" r="4.2" fill="#0f766e" />
+                    <!-- Labels -->
+                    <text x="144" y="112" font-size="13" font-weight="700" fill="#64748b">A</text>
+                    <text x="368" y="112" font-size="13" font-weight="700" fill="#64748b">B</text>
+                    <text x="370" y="320" font-size="14" font-weight="700" fill="#1e293b">C</text>
+                    <text x="140" y="323" font-size="14.5" font-weight="700" fill="#0f766e">D</text>
+                    <text x="255" y="334" font-size="13" font-weight="700" fill="#64748b">M</text>
+                    <text x="371" y="218" font-size="14.5" font-weight="700" fill="#0f766e">N</text>
+                    <text x="225" y="274" font-size="13" font-weight="700" fill="#64748b">K</text>
+                    <text x="309" y="247" font-size="14" font-weight="700" fill="#be123c">E</text>
+                    <text x="328" y="334" font-size="14" font-weight="700" fill="#b45309">H</text>
+                    <text x="255" y="164" font-size="14.5" font-weight="700" fill="#be123c">T</text>
+                    <text x="370" y="373" font-size="14.5" font-weight="700" fill="#0f766e">F</text>
+                    <text x="270" y="418" text-anchor="middle" font-size="12.5" fill="#475569">Đường tròn (DFN) đi qua T nhờ ET = EH và ET · EF = EH · EF = ED · EN</text>
+                  </svg>
+                  <div class="diagram-caption">Hình 2 (Bài 5.114 — Câu c): Phép đối xứng qua <span class="m">E</span> (<span class="m">ET = EH</span>) cùng cặp tam giác đồng dạng <span class="m">△ DEH ∼ △ FEN</span> kéo theo <span class="m">DTNF</span> nội tiếp.</div>
+                </div>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Chiến lược liên kết 3 câu a → b → c</div>
+                  • <strong>Câu a:</strong> Cặp <span class="m">△ AMD = △ DNC</span> cho <span class="m">AM ⊥ DN</span> tại <span class="m">K</span>, suy ra <span class="m">AKNB</span> nội tiếp đường kính <span class="m">AN</span> và <span class="m">△ DKM ∼ △ DCN ⇒ DK · DN = 2a<sup>2</sup></span>.<br/>
+                  • <strong>Câu b:</strong> Lấy trung điểm <span class="m">P</span> của <span class="m">AB</span> chứng minh <span class="m">O, P, M</span> thẳng hàng (<span class="m">OM ∥ AD ∥ BC</span> và <span class="m">OM = <span class="frac"><span class="num">3a</span><span class="den">2</span></span></span>), vừa có ngay <span class="m">∠OMA = ∠CDN</span>, vừa kết hợp <span class="m">OE ⊥ KN</span> (<span class="m">KM ∥ OF</span> và <span class="m">KF = NF</span>) cùng <span class="m">△ NEF ∼ △ NCD</span> tính được <span class="m">NF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span> = OM ⇒ KF = OM ⇒ OKMF</span> là hình thang cân.<br/>
+                  • <strong>Câu c:</strong> Từ <span class="m">NF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span></span> suy ngay <span class="m">CF = NF − NC = <span class="frac"><span class="num">a</span><span class="den">2</span></span></span>. Sau đó dùng cặp tam giác vuông đồng dạng <span class="m">△ DEH ∼ △ FEN ⇒ EH · EF = ED · EN</span>, thay <span class="m">EH = ET</span> thu được <span class="m">ET · EF = ED · EN ⇒ △ ETD ∼ △ ENF ⇒ ∠FTD = ∠FND</span>, kết luận <span class="m">T</span> thuộc đường tròn ngoại tiếp <span class="m">△ DFN</span>.
+                </div>
+              </div>
+
+              <!-- SUB 2: LỜI GIẢI CHI TIẾT -->
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Câu a) Chứng minh <span class="m">△ AMD = △ DNC</span>, <span class="m">AKNB</span> nội tiếp <span class="m">(ω)</span> tâm <span class="m">O</span> và tính <span class="m">DK · DN</span></div>
+                    <p><strong>• Chứng minh <span class="m">△ AMD = △ DNC</span>:</strong><br/>
+                    Vì <span class="m">ABCD</span> là hình vuông cạnh <span class="m">2a</span> nên <span class="m">AD = DC = BC = 2a</span> và <span class="m">∠ADM = ∠DCN = 90<sup>°</sup></span>.<br/>
+                    Do <span class="m">M, N</span> lần lượt là trung điểm của <span class="m">CD</span> và <span class="m">BC</span> nên <span class="m">DM = <span class="frac"><span class="num">CD</span><span class="den">2</span></span> = a</span> và <span class="m">CN = <span class="frac"><span class="num">BC</span><span class="den">2</span></span> = a</span>, suy ra <span class="m">DM = CN = a</span>.<br/>
+                    Xét <span class="m">△ AMD</span> và <span class="m">△ DNC</span> có: <span class="m">AD = DC = 2a</span>, <span class="m">∠ADM = ∠DCN = 90<sup>°</sup></span>, <span class="m">DM = CN = a</span>.<br/>
+                    Suy ra <strong><span class="m">△ AMD = △ DNC</span> (c.g.c)</strong>.</p>
+
+                    <p><strong>• Chứng minh tứ giác <span class="m">AKNB</span> nội tiếp đường tròn <span class="m">(ω)</span> tâm <span class="m">O</span>:</strong><br/>
+                    Từ <span class="m">△ AMD = △ DNC</span> suy ra <span class="m">∠DAM = ∠CDN</span> (hai góc tương ứng).<br/>
+                    Trong <span class="m">△ ADM</span> vuông tại <span class="m">D</span> có <span class="m">∠DAM + ∠AMD = 90<sup>°</sup></span>. Do đó trong <span class="m">△ DKM</span>:
+                    </p>
+                    <div class="eq">∠KDM + ∠KMD = ∠CDN + ∠AMD = ∠DAM + ∠AMD = 90<sup>°</sup></div>
+                    <p>Suy ra <span class="m">∠DKM = 90<sup>°</sup></span>, tức là <span class="m">AM ⊥ DN</span> tại <span class="m">K</span>, hay <span class="m">∠AKN = 90<sup>°</sup></span>.<br/>
+                    Xét tứ giác <span class="m">AKNB</span> có <span class="m">∠AKN = 90<sup>°</sup></span> và <span class="m">∠ABN = 90<sup>°</sup></span> (góc hình vuông <span class="m">ABCD</span>), suy ra tổng hai góc đối:
+                    </p>
+                    <div class="eq">∠AKN + ∠ABN = 90<sup>°</sup> + 90<sup>°</sup> = 180<sup>°</sup></div>
+                    <p>Vậy tứ giác <strong><span class="m">AKNB</span> nội tiếp</strong> đường tròn <span class="m">(ω)</span> đường kính <span class="m">AN</span>, có tâm <span class="m">O</span> là trung điểm của đoạn thẳng <span class="m">AN</span>.</p>
+
+                    <p><strong>• Tính tích <span class="m">DK · DN</span> theo <span class="m">a</span>:</strong><br/>
+                    Xét <span class="m">△ DKM</span> và <span class="m">△ DCN</span> có <span class="m">∠DKM = ∠DCN = 90<sup>°</sup></span> và <span class="m">∠MDK = ∠NDC</span> (góc chung).<br/>
+                    Suy ra <span class="m">△ DKM ∼ △ DCN</span> (g.g), do đó:
+                    </p>
+                    <div class="eq"><span class="frac"><span class="num">DK</span><span class="den">DC</span></span> = <span class="frac"><span class="num">DM</span><span class="den">DN</span></span> ⇒ DK · DN = DM · DC = a · 2a = 2a<sup>2</sup>.</div>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu b) Chứng minh <span class="m">∠OMA = ∠CDN</span> và tứ giác <span class="m">OKMF</span> là hình thang cân</div>
+                    <p><strong>• Chứng minh <span class="m">∠OMA = ∠CDN</span>:</strong><br/>
+                    Gọi <span class="m">P</span> là trung điểm của cạnh <span class="m">AB</span>.<br/>
+                    – Trong <span class="m">△ ABN</span> có <span class="m">P</span> là trung điểm <span class="m">AB</span> và <span class="m">O</span> là trung điểm <span class="m">AN</span>, nên <span class="m">OP</span> là đường trung bình của <span class="m">△ ABN</span>. Suy ra <span class="m">OP ∥ BN</span> (tức <span class="m">OP ∥ BC</span>) và <span class="m">OP = <span class="frac"><span class="num">BN</span><span class="den">2</span></span> = <span class="frac"><span class="num">a</span><span class="den">2</span></span></span>.<br/>
+                    – Trong hình vuông <span class="m">ABCD</span>, vì <span class="m">P</span> và <span class="m">M</span> lần lượt là trung điểm hai cạnh đối <span class="m">AB</span> và <span class="m">CD</span> nên tứ giác <span class="m">APMD</span> là hình chữ nhật, suy ra <span class="m">PM ∥ AD ∥ BC</span> và <span class="m">PM = AD = 2a</span>.<br/>
+                    – Qua điểm <span class="m">P</span>, hai đường thẳng <span class="m">OP</span> và <span class="m">PM</span> cùng song song với <span class="m">BC</span> nên theo tiên đề Euclid, ba điểm <span class="m">O, P, M</span> thẳng hàng. Hơn nữa vì <span class="m">O</span> nằm trong hình vuông (trên đoạn <span class="m">AN</span>) nên <span class="m">O</span> nằm giữa <span class="m">P</span> và <span class="m">M</span>, do đó:
+                    </p>
+                    <div class="eq">OM ∥ AD ∥ BC &nbsp;&nbsp;&nbsp;&nbsp; và &nbsp;&nbsp;&nbsp;&nbsp; OM = PM − OP = 2a − <span class="frac"><span class="num">a</span><span class="den">2</span></span> = <span class="frac"><span class="num">3a</span><span class="den">2</span></span>.</div>
+                    <p>Vì <span class="m">OM ∥ AD</span> nên <span class="m">∠OMA = ∠DAM</span> (hai góc so le trong). Kết hợp với <span class="m">∠DAM = ∠CDN</span> (từ câu a), ta suy ra <strong><span class="m">∠OMA = ∠CDN</span></strong>.</p>
+
+                    <p><strong>• Chứng minh tứ giác <span class="m">OKMF</span> là hình thang cân:</strong><br/>
+                    – Trong đường tròn <span class="m">(ω)</span> tâm <span class="m">O</span>, <span class="m">E</span> là trung điểm của dây cung <span class="m">KN</span> (không đi qua tâm <span class="m">O</span>) nên <span class="m">OE ⊥ KN</span> tại <span class="m">E</span> (quan hệ đường kính và dây cung), tức là <span class="m">OF ⊥ DN</span> tại <span class="m">E</span>.<br/>
+                    – Ta lại có <span class="m">KM ⊥ DN</span> tại <span class="m">K</span> (vì <span class="m">AM ⊥ DN</span>). Do đó <span class="m">KM ∥ OF</span> (cùng vuông góc với <span class="m">DN</span>), suy ra tứ giác <span class="m">OKMF</span> là <strong>hình thang</strong> có hai đáy là <span class="m">KM</span> và <span class="m">OF</span>.<br/>
+                    – Vì <span class="m">EF ⊥ KN</span> tại trung điểm <span class="m">E</span> của <span class="m">KN</span> nên <span class="m">EF</span> là đường trung trực của đoạn thẳng <span class="m">KN</span>. Mà <span class="m">F</span> thuộc <span class="m">EF</span> nên <strong><span class="m">KF = NF</span></strong>.<br/>
+                    – Trong <span class="m">△ DCN</span> vuông tại <span class="m">C</span> có <span class="m">∠CND < 90<sup>°</sup></span>; còn trong <span class="m">△ NEF</span> vuông tại <span class="m">E</span> có <span class="m">∠ENF < 90<sup>°</sup></span> (góc nhọn). Vì <span class="m">E</span> thuộc đoạn <span class="m">DN</span> nên tia <span class="m">NF</span> phải trùng với tia <span class="m">NC</span> (nếu <span class="m">F</span> nằm về phía <span class="m">B</span> thì <span class="m">∠ENF = 180<sup>°</sup> − ∠CND > 90<sup>°</sup></span>, vô lý).<br/>
+                    – Xét <span class="m">△ NEF</span> và <span class="m">△ NCD</span> có <span class="m">∠NEF = ∠NCD = 90<sup>°</sup></span> và <span class="m">∠ENF = ∠CND</span> (góc chung), suy ra <span class="m">△ NEF ∼ △ NCD</span> (g.g). Từ đó:
+                    </p>
+                    <div class="eq"><span class="frac"><span class="num">NF</span><span class="den">ND</span></span> = <span class="frac"><span class="num">NE</span><span class="den">NC</span></span> ⇒ NF · NC = NE · ND.</div>
+                    <p>Vì <span class="m">E</span> là trung điểm <span class="m">KN</span> nên <span class="m">NE = <span class="frac"><span class="num">KN</span><span class="den">2</span></span> = <span class="frac"><span class="num">DN − DK</span><span class="den">2</span></span></span>. Áp dụng định lý Pythagore cho <span class="m">△ DCN</span> vuông tại <span class="m">C</span> có <span class="m">DN<sup>2</sup> = DC<sup>2</sup> + CN<sup>2</sup> = (2a)<sup>2</sup> + a<sup>2</sup> = 5a<sup>2</sup></span>, kết hợp <span class="m">DK · DN = 2a<sup>2</sup></span> (câu a):
+                    </p>
+                    <div class="eq">NF · a = <span class="frac"><span class="num">(DN − DK) · DN</span><span class="den">2</span></span> = <span class="frac"><span class="num">DN<sup>2</sup> − DK · DN</span><span class="den">2</span></span> = <span class="frac"><span class="num">5a<sup>2</sup> − 2a<sup>2</sup></span><span class="den">2</span></span> = <span class="frac"><span class="num">3a<sup>2</sup></span><span class="den">2</span></span> ⇒ NF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span>.</div>
+                    <p>Do đó <span class="m">KF = NF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span> = OM</span>.<br/>
+                    Hình thang <span class="m">OKMF</span> (hai đáy <span class="m">KM ∥ OF</span>) có hai đường chéo bằng nhau (<span class="m">OM = KF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span></span>) nên <strong><span class="m">OKMF</span> là hình thang cân</strong>.</p>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu c) Tính độ dài <span class="m">CF</span> và chứng minh đường tròn ngoại tiếp tam giác <span class="m">DFN</span> đi qua <span class="m">T</span></div>
+                    <p><strong>• Tính độ dài <span class="m">CF</span> theo <span class="m">a</span>:</strong><br/>
+                    Theo chứng minh ở câu b, điểm <span class="m">F</span> nằm trên tia <span class="m">NC</span> và có <span class="m">NF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span> > a = NC</span>.<br/>
+                    Do đó điểm <span class="m">C</span> nằm giữa <span class="m">N</span> và <span class="m">F</span>, suy ra:
+                    </p>
+                    <div class="eq">CF = NF − NC = <span class="frac"><span class="num">3a</span><span class="den">2</span></span> − a = <span class="frac"><span class="num">a</span><span class="den">2</span></span>.</div>
+                    <p><em>(Kiểm tra độc lập bằng hình thang cân <span class="m">OKMF</span>: vì <span class="m">OKMF</span> là hình thang cân nên hai cạnh bên bằng nhau <span class="m">MF = OK = <span class="frac"><span class="num">AN</span><span class="den">2</span></span> = <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">(2a)<sup>2</sup> + a<sup>2</sup></span></span></span><span class="den">2</span></span> = <span class="frac"><span class="num">a<span class="sqrt"><span class="rad">√</span><span class="radicand">5</span></span></span><span class="den">2</span></span></span>. Trong <span class="m">△ MCF</span> vuông tại <span class="m">C</span>, <span class="m">CF = <span class="sqrt"><span class="rad">√</span><span class="radicand">MF<sup>2</sup> − MC<sup>2</sup></span></span> = <span class="sqrt"><span class="rad">√</span><span class="radicand"><span class="frac"><span class="num">5a<sup>2</sup></span><span class="den">4</span></span> − a<sup>2</sup></span></span> = <span class="frac"><span class="num">a</span><span class="den">2</span></span></span>, khớp tuyệt đối!)</em></p>
+
+                    <p><strong>• Chứng minh đường tròn ngoại tiếp <span class="m">△ DFN</span> đi qua <span class="m">T</span>:</strong><br/>
+                    – Trước hết xác định vị trí các điểm trên hai đường thẳng <span class="m">DN</span> và <span class="m">TF</span>:
+                      <br/>+ Vì <span class="m">K</span> nằm trên đoạn <span class="m">DN</span> và <span class="m">E</span> là trung điểm <span class="m">KN</span> nên <span class="m">E</span> nằm trong hình vuông <span class="m">ABCD</span> và <strong><span class="m">E</span> nằm giữa <span class="m">D</span> và <span class="m">N</span></strong>.
+                      <br/>+ Vì <span class="m">C</span> nằm giữa <span class="m">N</span> và <span class="m">F</span> nên <span class="m">F</span> nằm ở nửa mặt phẳng bờ <span class="m">DC</span> không chứa hình vuông <span class="m">ABCD</span>, còn <span class="m">E</span> nằm ở nửa mặt phẳng bờ <span class="m">DC</span> chứa hình vuông. Do đó đoạn thẳng <span class="m">EF</span> cắt đường thẳng <span class="m">DC</span> tại <span class="m">H</span>, tức là <strong><span class="m">H</span> nằm giữa <span class="m">E</span> và <span class="m">F</span></strong>.
+                      <br/>+ Vì <span class="m">T</span> đối xứng với <span class="m">H</span> qua <span class="m">E</span> nên <span class="m">E</span> là trung điểm <span class="m">HT</span> (<span class="m">ET = EH</span> và <span class="m">E</span> nằm giữa <span class="m">T, H</span>). Kết hợp với <span class="m">H</span> nằm giữa <span class="m">E, F</span>, suy ra <strong><span class="m">E</span> nằm giữa <span class="m">T</span> và <span class="m">F</span></strong>.
+                      <br/>+ Như vậy hai đoạn thẳng <span class="m">DN</span> và <span class="m">TF</span> cắt nhau tại điểm trong <span class="m">E</span>, nên <span class="m">DTNF</span> là tứ giác lồi có hai đường chéo là <span class="m">DN</span> và <span class="m">TF</span>.<br/>
+                    – Xét <span class="m">△ DEH</span> (vuông tại <span class="m">E</span>) và <span class="m">△ FEN</span> (vuông tại <span class="m">E</span>):
+                      <br/>+ Do <span class="m">∠DEH = 90<sup>°</sup></span> nên <span class="m">∠EDH</span> nhọn, suy ra <span class="m">H</span> nằm trên tia <span class="m">DC</span> và <span class="m">∠EDH = ∠NDC</span>.
+                      <br/>+ Trong <span class="m">△ FEN</span> vuông tại <span class="m">E</span> và <span class="m">△ DCN</span> vuông tại <span class="m">C</span>: <span class="m">∠EFN = 90<sup>°</sup> − ∠ENF = 90<sup>°</sup> − ∠CND = ∠NDC</span>.
+                      <br/>+ Suy ra <span class="m">∠EDH = ∠EFN</span>, cùng với <span class="m">∠DEH = ∠FEN = 90<sup>°</sup></span>, nên <span class="m">△ DEH ∼ △ FEN</span> (g.g).<br/>
+                    Từ đó ta có hệ thức:
+                    </p>
+                    <div class="eq"><span class="frac"><span class="num">ED</span><span class="den">EF</span></span> = <span class="frac"><span class="num">EH</span><span class="den">EN</span></span> ⇒ EH · EF = ED · EN.</div>
+                    <p>Vì <span class="m">T</span> đối xứng với <span class="m">H</span> qua <span class="m">E</span> nên <span class="m">ET = EH</span>. Thay vào đẳng thức trên ta được:</p>
+                    <div class="eq">ET · EF = ED · EN ⇒ <span class="frac"><span class="num">ET</span><span class="den">ED</span></span> = <span class="frac"><span class="num">EN</span><span class="den">EF</span></span>.</div>
+                    <p>Xét <span class="m">△ ETD</span> và <span class="m">△ ENF</span> có: <span class="m"><span class="frac"><span class="num">ET</span><span class="den">ED</span></span> = <span class="frac"><span class="num">EN</span><span class="den">EF</span></span></span> và <span class="m">∠TED = ∠NEF = 90<sup>°</sup></span>.<br/>
+                    Suy ra <span class="m">△ ETD ∼ △ ENF</span> (c.g.c), dẫn đến hai góc tương ứng bằng nhau:
+                    </p>
+                    <div class="eq">∠ETD = ∠ENF &nbsp;&nbsp; hay &nbsp;&nbsp; ∠FTD = ∠FND.</div>
+                    <p>Xét tứ giác lồi <span class="m">DTNF</span>: hai đỉnh kề nhau <span class="m">T</span> và <span class="m">N</span> cùng nằm về một phía đối với đường thẳng <span class="m">DF</span> và cùng nhìn đoạn thẳng <span class="m">DF</span> dưới hai góc bằng nhau (<span class="m">∠FTD = ∠FND</span>).<br/>
+                    Suy ra tứ giác <span class="m">DTNF</span> nội tiếp, hay <strong>đường tròn ngoại tiếp tam giác <span class="m">DFN</span> đi qua <span class="m">T</span></strong> (đpcm).</p>
+                  </li>
+                </ol>
+
+                <div class="callout callout-tip">
+                  <div class="callout-title">📌 Điểm nhấn chống bẫy &amp; Kiểm chứng tọa độ</div>
+                  • <strong>Chú ý vị trí điểm <span class="m">F</span>:</strong> Nhiều học sinh vẽ nhầm <span class="m">F</span> nằm trong đoạn <span class="m">BC</span>. Thực tế vì <span class="m">NF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span> > a = NC</span> nên <span class="m">F</span> luôn nằm trên <em>tia đối của tia <span class="m">CB</span></em> (ngoài hình vuông), còn <span class="m">H</span> nằm trên đoạn <span class="m">MC</span> (<span class="m">CH = <span class="frac"><span class="num">a</span><span class="den">4</span></span></span>).<br/>
+                  • <strong>Kiểm chứng hệ trục (<span class="m">a = 1</span>):</strong> Đặt <span class="m">D(0;0), C(2;0), B(2;2), A(0;2)</span>, ta tính được chính xác <span class="m">M(1;0), N(2;1), K(0,8; 0,4), O(1; 1,5), E(1,4; 0,7), F(2; -0,5), H(1,75; 0), T(1,05; 1,4)</span>. Khi đó <span class="m">DK · DN = 2</span>, <span class="m">OM = KF = 1,5</span>, <span class="m">CF = 0,5</span>, và tâm đường tròn <span class="m">(DFN)</span> là <span class="m">I(1,125; 0,25)</span> có <span class="m">ID = IF = IN = IT = <span class="frac"><span class="num"><span class="sqrt"><span class="rad">√</span><span class="radicand">340</span></span></span><span class="den">16</span></span> ≈ 1,1524</span> — chính xác tuyệt đối!
+                </div>
+              </div>
+
+              <!-- SUB 3: ĐÁP SỐ -->
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>a) <span class="m">DK · DN = 2a<sup>2</sup></span> &nbsp;|&nbsp; b) <span class="m">∠OMA = ∠CDN</span> và <span class="m">OKMF</span> là hình thang cân (<span class="m">KM ∥ OF</span>, <span class="m">OM = KF = <span class="frac"><span class="num">3a</span><span class="den">2</span></span></span>) &nbsp;|&nbsp; c) <span class="m">CF = <span class="frac"><span class="num">a</span><span class="den">2</span></span></span> và <span class="m">T</span> thuộc đường tròn ngoại tiếp <span class="m">△ DFN</span>.</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <!-- ================================================ -->
+        <!-- BÀI 5.115 (STAR 2026-2)                          -->
+        <!-- ================================================ -->
+        <article id="bai-5-115" class="problem-card" data-level="hard">
+          <div class="problem-header">
+            <div class="problem-badges">
+              <span class="badge badge-id"><strong>Bài 5.115</strong></span>
+              <span class="badge badge-source"><strong>STAR 2026-2</strong></span>
+              <span class="badge badge-hard"><strong>Chuyên / HSG</strong></span>
+            </div>
+            <label class="done-toggle"><input type="checkbox" class="done-checkbox" /> Đã làm</label>
+          </div>
+
+          <div class="de-bai-box">
+            <div class="part-heading de-bai-title"><strong>ĐỀ BÀI</strong></div>
+            <div class="problem-statement">
+              <p><strong>Cho hình bình hành <span class="m">ABCD</span> có góc <span class="m">∠B</span> nhọn và <span class="m">BC > BA</span>. Tia phân giác của góc <span class="m">∠ABC</span> cắt hai đường thẳng <span class="m">AD</span> và <span class="m">CD</span> lần lượt tại <span class="m">E</span> và <span class="m">F</span>. Gọi đường tròn tâm <span class="m">O</span> là đường tròn ngoại tiếp tam giác <span class="m">DEF</span>.</strong></p>
+              <ol type="a">
+                <li><strong>Chứng minh <span class="m">OD ⊥ BF</span> và <span class="m">△ AEO = △ CDO</span>, từ đó suy ra tứ giác <span class="m">ACDO</span> nội tiếp một đường tròn tâm <span class="m">T</span>.</strong></li>
+                <li><strong>Trên cạnh <span class="m">BC</span> lấy điểm <span class="m">L</span> sao cho <span class="m">BL = BA</span>. Gọi <span class="m">H</span> là giao điểm của <span class="m">OT</span> và <span class="m">BF</span>. Chứng minh <span class="m">HL = HA</span> và tứ giác <span class="m">BCHA</span> nội tiếp.</strong></li>
+                <li><strong>Chứng minh tứ giác <span class="m">HEOA</span> nội tiếp và <span class="m">H</span> là trực tâm của tam giác <span class="m">ACO</span>.</strong></li>
+              </ol>
+            </div>
+          </div>
+
+          <details class="solution-details" open>
+            <summary><span>Bài giải chi tiết</span><span class="toggle-hint">Ẩn bớt ▲</span></summary>
+            <div class="solution-body">
+              <!-- SUB 1: HÌNH VẼ & HƯỚNG TƯ DUY -->
+              <div class="sol-sub">
+                <div class="sol-sub-title">1. Hình vẽ minh họa &amp; Hướng tư duy</div>
+
+                <!-- SVG 3: Bài 5.115 - Câu a & b -->
+                <div class="diagram-box">
+                  <svg viewBox="0 0 500 485" width="490" height="475" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Circle (O) circumcircle of DEF: center (296.0, 156.5), R = 118.7 -->
+                    <circle cx="296.0" cy="156.5" r="118.7" fill="#eff6ff" fill-opacity="0.25" stroke="#1d4ed8" stroke-width="1.7" />
+                    <!-- Circle (T) circumcircle of ACDO: center (243.0, 243.5), R = 101.8 -->
+                    <circle cx="243.0" cy="243.5" r="101.8" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6,4" />
+                    <!-- Circle (BCHA): center (169.4, 364.3), R = 101.8 -->
+                    <circle cx="169.4" cy="364.3" r="101.8" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-dasharray="5,3" />
+                    <!-- Parallelogram ABCD -->
+                    <polygon points="143.6,265.7 70.0,342.0 268.8,342.0 342.4,265.7" fill="#f8fafc" fill-opacity="0.55" stroke="#1e293b" stroke-width="2.1" />
+                    <!-- Extension CD to F -->
+                    <line x1="342.4" y1="265.7" x2="406.8" y2="199.0" stroke="#1e293b" stroke-width="1.9" />
+                    <!-- Angle bisector BF -->
+                    <line x1="70.0" y1="342.0" x2="406.8" y2="199.0" stroke="#be123c" stroke-width="2.1" />
+                    <!-- Diagonal AC -->
+                    <line x1="143.6" y1="265.7" x2="268.8" y2="342.0" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3" />
+                    <!-- OD perpendicular to BF -->
+                    <line x1="296.0" y1="156.5" x2="342.4" y2="265.7" stroke="#1d4ed8" stroke-width="2.0" />
+                    <!-- EO and AO, CO for congruent triangles -->
+                    <line x1="249.6" y1="265.7" x2="296.0" y2="156.5" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="3,3" />
+                    <line x1="143.6" y1="265.7" x2="296.0" y2="156.5" stroke="#7c3aed" stroke-width="1.5" />
+                    <line x1="268.8" y1="342.0" x2="296.0" y2="156.5" stroke="#7c3aed" stroke-width="1.5" />
+                    <!-- Line O-T-H-I (perpendicular bisector of AC) -->
+                    <line x1="296.0" y1="156.5" x2="206.2" y2="303.9" stroke="#b45309" stroke-width="2.0" />
+                    <!-- Segments HA, HL, HC -->
+                    <line x1="222.4" y1="277.3" x2="143.6" y2="265.7" stroke="#0f766e" stroke-width="1.9" />
+                    <line x1="222.4" y1="277.3" x2="176.0" y2="342.0" stroke="#0f766e" stroke-width="1.9" />
+                    <line x1="222.4" y1="277.3" x2="268.8" y2="342.0" stroke="#0f766e" stroke-width="1.9" />
+                    <!-- Right angle at Q (OD perp BF) and I (OT perp AC) -->
+                    <path d="M 325.1,225.0 L 332.5,221.9 L 335.6,229.3" fill="none" stroke="#1d4ed8" stroke-width="1.5" />
+                    <path d="M 210.4,297.0 L 217.2,301.2 L 213.0,308.0" fill="none" stroke="#b45309" stroke-width="1.5" />
+                    <!-- Equal angle arcs at B -->
+                    <path d="M 96.0,342.0 A 26,26 0 0,0 93.9,331.8" fill="none" stroke="#be123c" stroke-width="1.6" />
+                    <path d="M 91.0,333.1 A 23,23 0 0,0 86.0,325.4" fill="none" stroke="#be123c" stroke-width="1.6" />
+                    <!-- Points -->
+                    <circle cx="143.6" cy="265.7" r="3.8" fill="#1e293b" />
+                    <circle cx="70.0" cy="342.0" r="3.8" fill="#1e293b" />
+                    <circle cx="268.8" cy="342.0" r="3.8" fill="#1e293b" />
+                    <circle cx="342.4" cy="265.7" r="3.8" fill="#1e293b" />
+                    <circle cx="249.6" cy="265.7" r="3.8" fill="#be123c" />
+                    <circle cx="406.8" cy="199.0" r="3.8" fill="#be123c" />
+                    <circle cx="296.0" cy="156.5" r="4.0" fill="#1d4ed8" />
+                    <circle cx="243.0" cy="243.5" r="3.8" fill="#7c3aed" />
+                    <circle cx="222.4" cy="277.3" r="4.0" fill="#0f766e" />
+                    <circle cx="176.0" cy="342.0" r="3.8" fill="#0f766e" />
+                    <!-- Labels -->
+                    <text x="128" y="261" font-size="14" font-weight="700" fill="#1e293b">A</text>
+                    <text x="53" y="350" font-size="14" font-weight="700" fill="#1e293b">B</text>
+                    <text x="275" y="356" font-size="14" font-weight="700" fill="#1e293b">C</text>
+                    <text x="351" y="274" font-size="14" font-weight="700" fill="#1e293b">D</text>
+                    <text x="255" y="259" font-size="13.5" font-weight="700" fill="#be123c">E</text>
+                    <text x="414" y="198" font-size="14" font-weight="700" fill="#be123c">F</text>
+                    <text x="291" y="145" font-size="14" font-weight="700" fill="#1d4ed8">O</text>
+                    <text x="228" y="242" font-size="13.5" font-weight="700" fill="#7c3aed">T</text>
+                    <text x="210" y="294" font-size="14" font-weight="700" fill="#0f766e">H</text>
+                    <text x="171" y="361" font-size="14" font-weight="700" fill="#0f766e">L</text>
+                    <text x="366" y="74" font-size="13" font-weight="700" fill="#1d4ed8">(O)</text>
+                    <text x="150" y="182" font-size="13" font-weight="700" fill="#7c3aed">(T)</text>
+                    <text x="90" y="454" font-size="12.5" font-weight="700" fill="#0f766e">(BCHA)</text>
+                    <text x="255" y="479" text-anchor="middle" font-size="12" fill="#475569">OD ⊥ BF; OT là trung trực AC; HA = HL = HC kéo theo BCHA nội tiếp</text>
+                  </svg>
+                  <div class="diagram-caption">Hình 3 (Bài 5.115 — Câu a &amp; b): Ba đường tròn <span class="m">(O)</span> ngoại tiếp <span class="m">△ DEF</span>, <span class="m">(T)</span> ngoại tiếp <span class="m">ACDO</span>, và đường tròn <span class="m">(BCHA)</span>.</div>
+                </div>
+
+                <!-- SVG 4: Bài 5.115 - Câu c -->
+                <div class="diagram-box">
+                  <svg viewBox="0 -18 530 400" width="510" height="385" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Circumcircle of HEOA: center (219.3, 136.4), R = 134.5 -->
+                    <circle cx="219.3" cy="136.4" r="134.5" fill="#f5f3ff" fill-opacity="0.45" stroke="#7c3aed" stroke-width="2.1" />
+                    <!-- Faint parallelogram ABCD -->
+                    <polygon points="149.3,251.3 52.0,352.0 314.5,352.0 411.8,251.3" fill="none" stroke="#cbd5e1" stroke-width="1.6" />
+                    <!-- Ray BF faint -->
+                    <line x1="52.0" y1="352.0" x2="496.8" y2="163.2" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4" />
+                    <!-- Highlight triangle ACO -->
+                    <polygon points="149.3,251.3 314.5,352.0 350.5,107.0" fill="#eff6ff" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="2.4" />
+                    <!-- Altitude 1: OI perpendicular to AC (passing through H) -->
+                    <line x1="350.5" y1="107.0" x2="231.9" y2="301.6" stroke="#be123c" stroke-width="2.2" />
+                    <!-- Altitude 2: AJ perpendicular to OC (passing through H) -->
+                    <line x1="149.3" y1="251.3" x2="325.5" y2="277.2" stroke="#0f766e" stroke-width="2.2" />
+                    <!-- Altitude 3 (dashed): CH extended to OA at Kc -->
+                    <line x1="314.5" y1="352.0" x2="210.7" y2="207.2" stroke="#b45309" stroke-width="1.6" stroke-dasharray="5,3" />
+                    <!-- Cyclic quad HEOA sides highlighted -->
+                    <polygon points="253.3,266.6 289.3,251.3 350.5,107.0 149.3,251.3" fill="none" stroke="#7c3aed" stroke-width="1.9" stroke-dasharray="6,3" />
+                    <!-- Segment EO and AE -->
+                    <line x1="149.3" y1="251.3" x2="289.3" y2="251.3" stroke="#64748b" stroke-width="1.7" />
+                    <!-- Right angle marks at I and J -->
+                    <path d="M 236.6,294.0 L 244.2,298.6 L 239.6,306.3" fill="none" stroke="#be123c" stroke-width="1.6" />
+                    <path d="M 316.6,275.9 L 317.9,267.0 L 326.8,268.3" fill="none" stroke="#0f766e" stroke-width="1.6" />
+                    <!-- Points -->
+                    <circle cx="149.3" cy="251.3" r="4.2" fill="#1d4ed8" />
+                    <circle cx="52.0" cy="352.0" r="3.2" fill="#94a3b8" />
+                    <circle cx="314.5" cy="352.0" r="4.2" fill="#1d4ed8" />
+                    <circle cx="411.8" cy="251.3" r="3.2" fill="#94a3b8" />
+                    <circle cx="289.3" cy="251.3" r="4.2" fill="#7c3aed" />
+                    <circle cx="350.5" cy="107.0" r="4.4" fill="#1d4ed8" />
+                    <circle cx="253.3" cy="266.6" r="4.6" fill="#be123c" />
+                    <circle cx="231.9" cy="301.6" r="3.5" fill="#be123c" />
+                    <circle cx="325.5" cy="277.2" r="3.5" fill="#0f766e" />
+                    <!-- Labels -->
+                    <text x="129" y="253" font-size="14.5" font-weight="700" fill="#1d4ed8">A</text>
+                    <text x="36" y="358" font-size="13" font-weight="700" fill="#94a3b8">B</text>
+                    <text x="322" y="362" font-size="14.5" font-weight="700" fill="#1d4ed8">C</text>
+                    <text x="419" y="255" font-size="13" font-weight="700" fill="#94a3b8">D</text>
+                    <text x="294" y="246" font-size="14" font-weight="700" fill="#7c3aed">E</text>
+                    <text x="358" y="104" font-size="14.5" font-weight="700" fill="#1d4ed8">O</text>
+                    <text x="247" y="258" font-size="14.5" font-weight="700" fill="#be123c">H</text>
+                    <text x="215" y="317" font-size="13.5" font-weight="700" fill="#be123c">I</text>
+                    <text x="334" y="282" font-size="13.5" font-weight="700" fill="#0f766e">J</text>
+                    <text x="120" y="36" font-size="13" font-weight="700" fill="#7c3aed">(HEOA)</text>
+                    <text x="265" y="375" text-anchor="middle" font-size="12.5" fill="#475569">Hai đường cao OI ⊥ AC, AJ ⊥ OC cắt nhau tại trực tâm H; ∠AHO = ∠AEO = 90° + α</text>
+                  </svg>
+                  <div class="diagram-caption">Hình 4 (Bài 5.115 — Câu c): <span class="m">H</span> là trực tâm của <span class="m">△ ACO</span> (vì <span class="m">OI ⊥ AC</span> và <span class="m">AJ ⊥ OC</span>) và tứ giác <span class="m">HEOA</span> nội tiếp.</div>
+                </div>
+
+                <div class="callout callout-idea">
+                  <div class="callout-title">💡 Chìa khóa giải toàn bộ bài toán bằng một tham số góc <span class="m">α = <span class="frac"><span class="num">∠ABC</span><span class="den">2</span></span></span></div>
+                  Đặt <span class="m">∠ABC = 2α</span> (<span class="m">0<sup>°</sup> < α < 45<sup>°</sup></span>). Mọi góc quan trọng trong cả 3 câu đều biểu diễn cực gọn theo <span class="m">α</span>:<br/>
+                  • <strong>Câu a:</strong> <span class="m">△ ABE, △ CBF, △ DEF</span> cùng cân <span class="m">⇒ OD</span> là trung trực <span class="m">EF</span> (<span class="m">OD ⊥ BF</span>) và <span class="m">∠AEO = ∠CDO = 90<sup>°</sup> + α ⇒ △ AEO = △ CDO</span> (c.g.c) <span class="m">⇒ ∠DAO = ∠DCO</span> (<span class="m">ACDO</span> nội tiếp tâm <span class="m">T</span>) và <span class="m">OA = OC</span>.<br/>
+                  • <strong>Câu b:</strong> <span class="m">OA = OC</span> và <span class="m">TA = TC ⇒ OT</span> là trung trực <span class="m">AC ⇒ HA = HC</span>. Đối xứng qua tia phân giác <span class="m">BF</span> cho <span class="m">△ BHA = △ BHL ⇒ HL = HA = HC ⇒ ∠BAH + ∠BCH = 180<sup>°</sup> ⇒ BCHA</span> nội tiếp.<br/>
+                  • <strong>Câu c:</strong> Từ <span class="m">ACDO</span> và <span class="m">BCHA</span> nội tiếp ta tính được ngay <span class="m">∠AOC = 2α</span> (<span class="m">⇒ ∠OCA = 90<sup>°</sup> − α</span>) và <span class="m">∠AHC = 180<sup>°</sup> − 2α</span> (<span class="m">⇒ ∠HAC = α</span>). Cộng lại được <span class="m">∠HAC + ∠OCA = 90<sup>°</sup> ⇒ AH ⊥ OC</span>, cùng với <span class="m">OH ⊥ AC</span> suy ra <span class="m">H</span> là trực tâm <span class="m">△ ACO</span> (nằm trong <span class="m">△ ACO</span> nhọn!), rồi suy ra <span class="m">∠AHO = 90<sup>°</sup> + α = ∠AEO ⇒ HEOA</span> nội tiếp!
+                </div>
+              </div>
+
+              <!-- SUB 2: LỜI GIẢI CHI TIẾT -->
+              <div class="sol-sub">
+                <div class="sol-sub-title">2. Lời giải chi tiết</div>
+                <ol class="step-list">
+                  <li class="step-item">
+                    <div class="step-label">Câu a) Chứng minh <span class="m">OD ⊥ BF</span>, <span class="m">△ AEO = △ CDO</span> và tứ giác <span class="m">ACDO</span> nội tiếp đường tròn tâm <span class="m">T</span></div>
+                    <p><strong>• Bước chuẩn bị (3 tam giác cân do tia phân giác <span class="m">BF</span>):</strong><br/>
+                    Đặt <span class="m">∠ABC = 2α</span>. Vì <span class="m">∠ABC</span> nhọn nên <span class="m">0<sup>°</sup> < 2α < 90<sup>°</sup> ⇒ 0<sup>°</sup> < α < 45<sup>°</sup></span>.<br/>
+                    Do <span class="m">BF</span> là tia phân giác của <span class="m">∠ABC</span> nên <span class="m">∠ABE = ∠CBE = α</span>.<br/>
+                    Vì <span class="m">ABCD</span> là hình bình hành nên <span class="m">AD ∥ BC</span>, <span class="m">AB ∥ CD</span>, <span class="m">AD = BC</span> và <span class="m">AB = CD</span>.<br/>
+                    – Do <span class="m">AD ∥ BC ⇒ ∠AEB = ∠CBE = α</span> (so le trong) <span class="m">⇒ ∠ABE = ∠AEB = α ⇒ △ ABE</span> cân tại <span class="m">A ⇒ AE = AB</span>.<br/>
+                    Vì <span class="m">AE = AB < BC = AD</span> nên điểm <strong><span class="m">E</span> nằm giữa <span class="m">A</span> và <span class="m">D</span></strong> (thuộc đoạn <span class="m">AD</span>).<br/>
+                    – Do <span class="m">AB ∥ CD ⇒ ∠CFB = ∠ABF = α</span> (so le trong) <span class="m">⇒ ∠CBF = ∠CFB = α ⇒ △ CBF</span> cân tại <span class="m">C ⇒ CF = CB</span>.<br/>
+                    Vì <span class="m">CF = CB > BA = CD</span> nên điểm <strong><span class="m">D</span> nằm giữa <span class="m">C</span> và <span class="m">F</span></strong>.<br/>
+                    – Xét <span class="m">△ DEF</span> có <span class="m">∠DEF = ∠AEB = α</span> (đối đỉnh) và <span class="m">∠DFE = ∠CFB = α</span>, suy ra <span class="m">∠DEF = ∠DFE = α</span>.<br/>
+                    Do đó <strong><span class="m">△ DEF</span> cân tại <span class="m">D</span></strong> (<span class="m">DE = DF</span>) và có góc ở đỉnh <span class="m">∠EDF = 180<sup>°</sup> − 2α > 90<sup>°</sup></span> (góc tù).</p>
+
+                    <p><strong>• Chứng minh <span class="m">OD ⊥ BF</span>:</strong><br/>
+                    Vì <span class="m">(O)</span> là đường tròn ngoại tiếp <span class="m">△ DEF</span> nên <span class="m">OE = OF</span> (bán kính).<br/>
+                    Ta lại có <span class="m">DE = DF</span> (chứng minh trên).<br/>
+                    Suy ra hai điểm <span class="m">O</span> và <span class="m">D</span> cùng cách đều hai đầu mút <span class="m">E</span> và <span class="m">F</span>, do đó đường thẳng <span class="m">OD</span> là đường trung trực của đoạn thẳng <span class="m">EF</span>.<br/>
+                    Vì <span class="m">E, F</span> nằm trên đường thẳng <span class="m">BF</span> nên <span class="m">OD ⊥ EF</span>, hay <strong><span class="m">OD ⊥ BF</span></strong>.</p>
+
+                    <p><strong>• Chứng minh <span class="m">△ AEO = △ CDO</span>:</strong><br/>
+                    Do <span class="m">△ DEF</span> có góc <span class="m">∠EDF = 180<sup>°</sup> − 2α > 90<sup>°</sup></span> (tù) nên tâm đường tròn ngoại tiếp <span class="m">O</span> và đỉnh <span class="m">D</span> nằm ở hai phía khác nhau đối với đường thẳng <span class="m">EF</span>. Do đó đường trung trực <span class="m">OD</span> cắt đoạn <span class="m">EF</span> tại trung điểm <span class="m">Q</span> của <span class="m">EF</span>, đồng thời <span class="m">DQ</span> là tia phân giác của <span class="m">∠EDF</span>:
+                    </p>
+                    <div class="eq">∠ODE = ∠ODF = <span class="frac"><span class="num">∠EDF</span><span class="den">2</span></span> = <span class="frac"><span class="num">180<sup>°</sup> − 2α</span><span class="den">2</span></span> = 90<sup>°</sup> − α.</div>
+                    <p>Vì <span class="m">△ ODE</span> cân tại <span class="m">O</span> (<span class="m">OD = OE</span>) nên <span class="m">∠DEO = ∠ODE = 90<sup>°</sup> − α</span>.<br/>
+                    – Do <span class="m">E</span> nằm giữa <span class="m">A</span> và <span class="m">D</span> (tia <span class="m">EA, ED</span> đối nhau) nên:
+                    </p>
+                    <div class="eq">∠AEO = 180<sup>°</sup> − ∠DEO = 180<sup>°</sup> − (90<sup>°</sup> − α) = 90<sup>°</sup> + α.</div>
+                    <p>– Do <span class="m">D</span> nằm giữa <span class="m">C</span> và <span class="m">F</span> (tia <span class="m">DC, DF</span> đối nhau) nên:</p>
+                    <div class="eq">∠CDO = 180<sup>°</sup> − ∠FDO = 180<sup>°</sup> − (90<sup>°</sup> − α) = 90<sup>°</sup> + α.</div>
+                    <p>Xét <span class="m">△ AEO</span> và <span class="m">△ CDO</span> có:
+                      <br/>+ <span class="m">AE = CD</span> (vì cùng bằng <span class="m">AB</span>),
+                      <br/>+ <span class="m">∠AEO = ∠CDO = 90<sup>°</sup> + α</span>,
+                      <br/>+ <span class="m">EO = DO</span> (cùng là bán kính đường tròn <span class="m">(O)</span>).
+                      <br/>Suy ra <strong><span class="m">△ AEO = △ CDO</span> (c.g.c)</strong>.</p>
+
+                    <p><strong>• Suy ra tứ giác <span class="m">ACDO</span> nội tiếp đường tròn tâm <span class="m">T</span>:</strong><br/>
+                    Từ <span class="m">△ AEO = △ CDO</span> suy ra <span class="m">∠EAO = ∠DCO</span> (và <span class="m">OA = OC</span>).<br/>
+                    Vì <span class="m">E</span> nằm giữa <span class="m">A</span> và <span class="m">D</span> nên tia <span class="m">AE</span> trùng tia <span class="m">AD</span>, do đó <span class="m">∠DAO = ∠DCO</span>.<br/>
+                    Mặt khác, vì <span class="m">OD</span> cắt đoạn <span class="m">EF</span> nên <span class="m">E</span> và <span class="m">F</span> nằm về hai phía khác nhau của đường thẳng <span class="m">OD</span>; <span class="m">D</span> nằm giữa <span class="m">C</span> và <span class="m">F</span> nên <span class="m">C</span> và <span class="m">F</span> nằm khác phía đối với <span class="m">OD</span>; suy ra <span class="m">C</span> và <span class="m">E</span> (tức <span class="m">C</span> và <span class="m">A</span>) nằm <strong>cùng một phía đối với đường thẳng <span class="m">OD</span></strong>.<br/>
+                    Hai đỉnh <span class="m">A</span> và <span class="m">C</span> kề nhau cùng nằm trên một nửa mặt phẳng bờ <span class="m">OD</span> và cùng nhìn đoạn <span class="m">OD</span> dưới hai góc bằng nhau (<span class="m">∠DAO = ∠DCO</span>), suy ra <strong>tứ giác <span class="m">ACDO</span> nội tiếp</strong> một đường tròn (gọi tâm là <span class="m">T</span>).</p>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu b) Chứng minh <span class="m">HL = HA</span> và tứ giác <span class="m">BCHA</span> nội tiếp</div>
+                    <p><strong>• Chứng minh <span class="m">HL = HA</span>:</strong><br/>
+                    Vì <span class="m">BC > BA</span> và <span class="m">L</span> thuộc cạnh <span class="m">BC</span> sao cho <span class="m">BL = BA</span>, nên điểm <span class="m">L</span> nằm giữa <span class="m">B</span> và <span class="m">C</span>.<br/>
+                    Xét <span class="m">△ BHA</span> và <span class="m">△ BHL</span> có:
+                      <br/>+ <span class="m">BA = BL</span> (giả thiết),
+                      <br/>+ <span class="m">∠ABH = ∠LBH</span> (vì <span class="m">H</span> nằm trên đường thẳng phân giác <span class="m">BF</span> của góc <span class="m">∠ABC</span>),
+                      <br/>+ <span class="m">BH</span> chung.
+                      <br/>Suy ra <span class="m">△ BHA = △ BHL</span> (c.g.c).<br/>
+                    Từ đó suy ra <strong><span class="m">HL = HA</span></strong> và <span class="m">∠BAH = ∠BLH</span> (hai cạnh và hai góc tương ứng).</p>
+
+                    <p><strong>• Chứng minh tứ giác <span class="m">BCHA</span> nội tiếp:</strong><br/>
+                    – Từ <span class="m">△ AEO = △ CDO</span> (câu a) ta có <span class="m">OA = OC</span>.<br/>
+                    – Vì <span class="m">T</span> là tâm đường tròn ngoại tiếp tứ giác <span class="m">ACDO</span> nên <span class="m">TA = TC</span>.<br/>
+                    – Suy ra hai điểm <span class="m">O</span> và <span class="m">T</span> cùng cách đều <span class="m">A</span> và <span class="m">C</span>, do đó đường thẳng <strong><span class="m">OT</span> là đường trung trực của đoạn thẳng <span class="m">AC</span></strong>.<br/>
+                    – Vì <span class="m">H</span> là giao điểm của <span class="m">OT</span> và <span class="m">BF</span> nên <span class="m">H</span> nằm trên đường trung trực <span class="m">OT</span> của <span class="m">AC</span>, suy ra <strong><span class="m">HA = HC</span></strong>.<br/>
+                    – Kết hợp <span class="m">HL = HA</span> (chứng minh trên) và <span class="m">HA = HC</span>, ta được <span class="m">HL = HC</span>, suy ra <span class="m">△ HLC</span> cân tại <span class="m">H</span>, do đó:
+                    </p>
+                    <div class="eq">∠HLC = ∠HCL = ∠HCB.</div>
+                    <p>Vì <span class="m">L</span> nằm giữa <span class="m">B</span> và <span class="m">C</span> nên <span class="m">∠BLH</span> và <span class="m">∠HLC</span> là hai góc kề bù, tức <span class="m">∠BLH + ∠HLC = 180<sup>°</sup></span>. Thay <span class="m">∠BLH = ∠BAH</span> và <span class="m">∠HLC = ∠HCB</span> vào ta được:</p>
+                    <div class="eq">∠BAH + ∠BCH = 180<sup>°</sup>.</div>
+                    <p>Xét tứ giác <span class="m">BCHA</span> có hai đỉnh <span class="m">A</span> và <span class="m">C</span> nằm về hai phía khác nhau của đường thẳng <span class="m">BH</span> (vì <span class="m">BH</span> là tia phân giác góc <span class="m">∠ABC</span>) và tổng hai góc đối <span class="m">∠BAH + ∠BCH = 180<sup>°</sup></span>, suy ra <strong>tứ giác <span class="m">BCHA</span> nội tiếp</strong>.</p>
+                  </li>
+
+                  <li class="step-item">
+                    <div class="step-label">Câu c) Chứng minh <span class="m">H</span> là trực tâm tam giác <span class="m">ACO</span> và tứ giác <span class="m">HEOA</span> nội tiếp</div>
+                    <p><em>(Ghi chú trình tự tối ưu: ta chứng minh <span class="m">H</span> là trực tâm <span class="m">△ ACO</span> trước để khẳng định chắc chắn <span class="m">H</span> nằm bên trong <span class="m">△ ACO</span> nhọn, từ đó lập luận cùng phía cho tứ giác nội tiếp <span class="m">HEOA</span> hoàn toàn chặt chẽ cho mọi hình bình hành thỏa giả thiết!)</em></p>
+
+                    <p><strong>• Chứng minh <span class="m">H</span> là trực tâm của tam giác <span class="m">ACO</span>:</strong><br/>
+                    1. Theo câu b, <span class="m">OT</span> là đường trung trực của đoạn thẳng <span class="m">AC</span> và <span class="m">H</span> thuộc <span class="m">OT</span>. Gọi <span class="m">I</span> là trung điểm của <span class="m">AC</span>, ta có <span class="m">O, H, I</span> thẳng hàng và <strong><span class="m">OH ⊥ AC</span> tại <span class="m">I</span></strong> (đường cao thứ nhất của <span class="m">△ ACO</span>).<br/>
+                    2. Vì tứ giác <span class="m">ACDO</span> là tứ giác lồi nội tiếp đường tròn <span class="m">(T)</span> (các đỉnh theo thứ tự <span class="m">A, C, D, O</span>) nên hai đỉnh <span class="m">D</span> và <span class="m">O</span> nằm về cùng một phía đối với đường thẳng <span class="m">AC</span>. Suy ra hai góc nội tiếp cùng chắn cung <span class="m">AC</span> bằng nhau:
+                    </p>
+                    <div class="eq">∠AOC = ∠ADC = ∠ABC = 2α.</div>
+                    <p>Xét <span class="m">△ OAC</span> cân tại <span class="m">O</span> (<span class="m">OA = OC</span>) có góc ở đỉnh <span class="m">∠AOC = 2α</span> (nhọn), suy ra hai góc ở đáy bằng nhau:</p>
+                    <div class="eq">∠OAC = ∠OCA = <span class="frac"><span class="num">180<sup>°</sup> − 2α</span><span class="den">2</span></span> = 90<sup>°</sup> − α.</div>
+                    <p>3. Mặt khác, vì tứ giác <span class="m">BCHA</span> nội tiếp (câu b) có hai đỉnh đối là <span class="m">B</span> và <span class="m">H</span> nên hai góc đối bù nhau:</p>
+                    <div class="eq">∠AHC = 180<sup>°</sup> − ∠ABC = 180<sup>°</sup> − 2α.</div>
+                    <p>Xét <span class="m">△ HAC</span> cân tại <span class="m">H</span> (<span class="m">HA = HC</span>) có <span class="m">∠AHC = 180<sup>°</sup> − 2α</span>, suy ra hai góc ở đáy bằng nhau:</p>
+                    <div class="eq">∠HAC = ∠HCA = <span class="frac"><span class="num">180<sup>°</sup> − (180<sup>°</sup> − 2α)</span><span class="den">2</span></span> = α.</div>
+                    <p>4. Gọi <span class="m">J</span> là giao điểm của hai đường thẳng <span class="m">AH</span> và <span class="m">OC</span>. Xét <span class="m">△ AJC</span>, ta có tổng hai góc:</p>
+                    <div class="eq">∠JAC + ∠JCA = ∠HAC + ∠OCA = α + (90<sup>°</sup> − α) = 90<sup>°</sup>.</div>
+                    <p>Suy ra <span class="m">∠AJC = 90<sup>°</sup></span>, tức là <strong><span class="m">AH ⊥ OC</span></strong> (đường cao thứ hai của <span class="m">△ ACO</span>).<br/>
+                    Trong <span class="m">△ ACO</span>, hai đường cao <span class="m">OH ⊥ AC</span> và <span class="m">AH ⊥ OC</span> cắt nhau tại <span class="m">H</span>, vậy <strong><span class="m">H</span> là trực tâm của tam giác <span class="m">ACO</span></strong>.</p>
+
+                    <p><strong>• Chứng minh tứ giác <span class="m">HEOA</span> nội tiếp:</strong><br/>
+                    – Vì <span class="m">△ ACO</span> có ba góc <span class="m">∠AOC = 2α < 90<sup>°</sup></span> và <span class="m">∠OAC = ∠OCA = 90<sup>°</sup> − α < 90<sup>°</sup></span> nên <span class="m">△ ACO</span> là <strong>tam giác nhọn</strong>. Do đó trực tâm <span class="m">H</span> nằm <strong>bên trong <span class="m">△ ACO</span></strong>, tức là <span class="m">H</span> nằm giữa <span class="m">O</span> và <span class="m">I</span> trên đường cao <span class="m">OI</span>.<br/>
+                    – Trong <span class="m">△ HAC</span> cân tại <span class="m">H</span>, đường cao <span class="m">HI</span> đồng thời là tia phân giác góc <span class="m">∠AHC</span> nên:
+                    </p>
+                    <div class="eq">∠AHI = <span class="frac"><span class="num">∠AHC</span><span class="den">2</span></span> = <span class="frac"><span class="num">180<sup>°</sup> − 2α</span><span class="den">2</span></span> = 90<sup>°</sup> − α.</div>
+                    <p>– Vì <span class="m">H</span> nằm giữa <span class="m">O</span> và <span class="m">I</span> (tia <span class="m">HO</span> và tia <span class="m">HI</span> đối nhau) nên hai góc <span class="m">∠AHO</span> và <span class="m">∠AHI</span> kề bù:</p>
+                    <div class="eq">∠AHO = 180<sup>°</sup> − ∠AHI = 180<sup>°</sup> − (90<sup>°</sup> − α) = 90<sup>°</sup> + α.</div>
+                    <p>– Theo chứng minh ở câu a, ta cũng có <span class="m">∠AEO = 90<sup>°</sup> + α</span>. Do đó:</p>
+                    <div class="eq">∠AHO = ∠AEO = 90<sup>°</sup> + α.</div>
+                    <p>– Hơn nữa, vì <span class="m">H</span> nằm bên trong <span class="m">△ ACO</span> nên <span class="m">H</span> và <span class="m">C</span> nằm cùng một phía đối với đường thẳng <span class="m">AO</span>; còn <span class="m">E</span> thuộc cạnh <span class="m">AD</span> của tứ giác lồi nội tiếp <span class="m">ACDO</span> (với <span class="m">AO</span> là một cạnh biên) nên <span class="m">D</span> và <span class="m">E</span> cũng nằm cùng phía với <span class="m">C</span> đối với đường thẳng <span class="m">AO</span>.<br/>
+                    – Suy ra hai đỉnh <span class="m">H</span> và <span class="m">E</span> nằm về <strong>cùng một phía đối với đường thẳng <span class="m">AO</span></strong> và cùng nhìn đoạn thẳng <span class="m">AO</span> dưới hai góc bằng nhau (<span class="m">∠AHO = ∠AEO</span>).<br/>
+                    Vậy bốn điểm <span class="m">H, E, O, A</span> cùng thuộc một đường tròn, tức <strong>tứ giác <span class="m">HEOA</span> nội tiếp</strong> (đpcm).</p>
+                  </li>
+                </ol>
+
+                <div class="callout callout-tip">
+                  <div class="callout-title">📌 Cảnh báo bẫy cấu hình &amp; Kiểm chứng bằng số</div>
+                  • <strong>Vì sao KHÔNG nên dùng tổng hai góc đối <span class="m">∠OAH + ∠OEH = 180<sup>°</sup></span> để chứng minh <span class="m">HEOA</span> nội tiếp?</strong> Khi tỉ số <span class="m"><span class="frac"><span class="num">BC</span><span class="den">BA</span></span></span> lớn hoặc <span class="m">∠B</span> gần <span class="m">90<sup>°</sup></span>, điểm <span class="m">H</span> có thể vượt qua <span class="m">E</span> trên tia <span class="m">BF</span>, làm đổi thứ tự đỉnh trên đường tròn <span class="m">(HEOA)</span>! Trong khi đó, tiêu chuẩn <strong><span class="m">∠AHO = ∠AEO = 90<sup>°</sup> + α</span></strong> với <span class="m">H, E</span> luôn cùng phía đối với <span class="m">AO</span> đúng <em>tuyệt đối trong mọi trường hợp</em> (<span class="m">∠B</span> nhọn bất kỳ và mọi <span class="m">BC > BA</span>)!<br/>
+                  • <strong>Lưu ý khi vẽ hình:</strong> Tránh chọn <span class="m">∠B = 60<sup>°</sup></span> vì khi đó <span class="m">T</span> trùng đúng điểm <span class="m">H</span> (trường hợp đặc biệt). Với <span class="m">∠B = 52<sup>°</sup>, BA = 4, BC = 7</span>: ta kiểm chứng được <span class="m">OD ⊥ BF</span>, <span class="m">∠AEO = ∠CDO = ∠AHO = 116<sup>°</sup></span>, <span class="m">HL = HA = HC = 3,0734</span>, bán kính 3 đường tròn <span class="m">(ACDO), (BCHA), (HEOA)</span> bằng nhau và đều bằng <span class="m">3,5055</span>, và cả 3 tích vô hướng <span class="m"><span class="vec">OH</span> · <span class="vec">AC</span> = <span class="vec">AH</span> · <span class="vec">OC</span> = <span class="vec">CH</span> · <span class="vec">OA</span> = 0</span>!
+                </div>
+              </div>
+
+              <!-- SUB 3: ĐÁP SỐ -->
+              <div class="sol-sub">
+                <div class="sol-sub-title">3. Kết luận &amp; Đáp số</div>
+                <div class="answer-box"><span class="answer-label">Đáp số</span>Đã chứng minh trọn vẹn: a) <span class="m">OD ⊥ BF</span>, <span class="m">△ AEO = △ CDO</span> và <span class="m">ACDO</span> nội tiếp <span class="m">(T)</span> &nbsp;|&nbsp; b) <span class="m">HL = HA = HC</span> và <span class="m">BCHA</span> nội tiếp &nbsp;|&nbsp; c) <span class="m">H</span> là trực tâm <span class="m">△ ACO</span> và tứ giác <span class="m">HEOA</span> nội tiếp (với <span class="m">∠AHO = ∠AEO = 90<sup>°</sup> + <span class="frac"><span class="num">∠ABC</span><span class="den">2</span></span></span>).</div>
+              </div>
+            </div>
+          </details>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+
+<script>
+/* ============================================================
+   TÀI LIỆU ÔN THI CHUYÊN LÝ 9 - INTERACTIVE WORKBOOK SCRIPT (v2)
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const pageKey = document.body.dataset.topicKey || 'chude_default';
+  const storageKey = `vatly9_done_${pageKey}`;
+  let doneMap = {};
+  try {
+    doneMap = JSON.parse(localStorage.getItem(storageKey) || '{}');
+  } catch (e) {
+    doneMap = {};
+  }
+
+  const cards = Array.from(document.querySelectorAll('.problem-card'));
+  const progressText = document.getElementById('progress-text');
+  const progressFill = document.getElementById('progress-fill');
+
+  function updateProgress() {
+    const total = cards.length;
+    const completed = cards.filter(c => c.classList.contains('done')).length;
+    const pct = total ? Math.round((completed / total) * 100) : 0;
+    if (progressText) progressText.textContent = `${completed}/${total} bài (${pct}%)`;
+    if (progressFill) progressFill.style.width = `${pct}%`;
+  }
+
+  cards.forEach(card => {
+    const id = card.id;
+    const checkbox = card.querySelector('.done-checkbox');
+    if (doneMap[id]) {
+      card.classList.add('done');
+      if (checkbox) checkbox.checked = true;
+    }
+    if (checkbox) {
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          card.classList.add('done');
+          doneMap[id] = true;
+        } else {
+          card.classList.remove('done');
+          delete doneMap[id];
+        }
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(doneMap));
+        } catch (e) {}
+        updateProgress();
+      });
+    }
+  });
+  updateProgress();
+
+  // Search & Filter Pills
+  const searchInput = document.getElementById('search-input');
+  const pills = Array.from(document.querySelectorAll('.pill[data-filter]'));
+  const emptyState = document.getElementById('empty-state');
+  let activeFilter = 'all';
+
+  function applyFilters() {
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const level = card.dataset.level || '';
+      const inClass = card.dataset.class === 'true';
+      const isDone = card.classList.contains('done');
+      const text = card.textContent.toLowerCase();
+
+      let matchFilter = true;
+      if (activeFilter === 'basic') matchFilter = level === 'basic';
+      else if (activeFilter === 'medium') matchFilter = level === 'medium';
+      else if (activeFilter === 'hard') matchFilter = level === 'hard';
+      else if (activeFilter === 'class') matchFilter = inClass;
+      else if (activeFilter === 'todo') matchFilter = !isDone;
+
+      const matchQuery = !q || text.includes(q);
+      const show = matchFilter && matchQuery;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount++;
+    });
+
+    if (emptyState) {
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  }
+
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilters);
+  }
+
+  // Expand / Collapse all solutions
+  const btnExpandAll = document.getElementById('btn-expand-all');
+  const btnCollapseAll = document.getElementById('btn-collapse-all');
+
+  if (btnExpandAll) {
+    btnExpandAll.addEventListener('click', () => {
+      document.querySelectorAll('.solution-details').forEach(d => (d.open = true));
+    });
+  }
+  if (btnCollapseAll) {
+    btnCollapseAll.addEventListener('click', () => {
+      document.querySelectorAll('.solution-details').forEach(d => (d.open = false));
+    });
+  }
+
+  // Update toggle hint text when individual details open/close
+  document.querySelectorAll('.solution-details').forEach(det => {
+    const hint = det.querySelector('.toggle-hint');
+    const syncHint = () => {
+      if (hint) hint.textContent = det.open ? 'Ẩn bớt ▲' : 'Mở bài giải ▼';
+    };
+    syncHint();
+    det.addEventListener('toggle', syncHint);
+  });
+
+  // Print helper
+  const btnPrint = document.getElementById('btn-print');
+  if (btnPrint) {
+    btnPrint.addEventListener('click', () => {
+      document.querySelectorAll('.solution-details').forEach(d => (d.open = true));
+      setTimeout(() => window.print(), 100);
+    });
+  }
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll('.solution-details').forEach(d => (d.open = true));
+  });
+
+  // Mobile sidebar toggle
+  const sidebar = document.querySelector('.sidebar');
+  const btnMenu = document.getElementById('btn-menu');
+  if (btnMenu && sidebar) {
+    btnMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
+    sidebar.querySelectorAll('a.nav-link').forEach(a => {
+      a.addEventListener('click', () => sidebar.classList.remove('open'));
+    });
+  }
+
+  // Scrollspy
+  const sections = Array.from(document.querySelectorAll('.section-block[id]'));
+  const navLinks = Array.from(document.querySelectorAll('.sidebar a.nav-link[href^="#"]'));
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' }
+    );
+    sections.forEach(s => observer.observe(s));
+  }
+});
+
+</script>
+</body>
+</html>

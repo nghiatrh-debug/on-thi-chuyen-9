@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Bài Giải Chi Tiết Toán 9 — Hình Học &amp; Toán Thực Tế (Bài 2.45 → 2.160)</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --teal: #0f766e;
+      --emerald: #047857;
+      --purple: #6d28d9;
+      --amber: #b45309;
+      --rose: #be123c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 52%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 34px 36px;
+      box-shadow: 0 10px 28px rgba(30, 58, 138, 0.18);
+      margin-bottom: 26px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      max-width: 800px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .overall-progress {
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .op-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--primary-dark);
+    }
+    .track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e, #059669);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 18px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 70%, #f0fdfa 100%);
+      border-left: 6px solid var(--primary-dark);
+      border-radius: 8px;
+    }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+    .topic-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-top: 6px solid var(--primary-dark);
+      border-radius: 14px;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(30, 58, 138, 0.14);
+      border-color: var(--primary);
+    }
+    .topic-card.c2 { border-top-color: var(--teal); }
+    .topic-card.c3 { border-top-color: var(--purple); }
+    .topic-card.c4 { border-top-color: var(--rose); }
+    .topic-card.c5 { border-top-color: var(--amber); }
+    .topic-card.c6 { border-top-color: var(--emerald); }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .topic-num {
+      display: inline-block;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .topic-card.c2 .topic-num { background: var(--teal); }
+    .topic-card.c3 .topic-num { background: var(--purple); }
+    .topic-card.c4 .topic-num { background: var(--rose); }
+    .topic-card.c5 .topic-num { background: var(--amber); }
+    .topic-card.c6 .topic-num { background: var(--emerald); }
+
+    .topic-meta {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .topic-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.3;
+    }
+    .topic-desc {
+      margin: 0 0 14px;
+      font-size: 14.2px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .t-tag {
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .topic-prog { margin-bottom: 14px; }
+    .topic-prog-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .topic-prog .track { height: 7px; }
+    .open-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .topic-card:hover .open-cta {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .guide-box {
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .guide-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .guide-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 23px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;"><a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.95);color:#1e3a8a;text-decoration:none;font-size:13.5px;font-weight:800;padding:7px 15px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.12);">← Trang chủ Web App (Lý &amp; Toán 9)</a></div>
+      <div class="hero-tag">TOÁN 9 • LUYỆN THI TUYỂN SINH VÀO LỚP 10</div>
+      <h1>Giải Bài Toán Bằng Cách Lập Phương Trình &amp; Hệ Phương Trình</h1>
+      <p>
+        Biên soạn lời giải chi tiết, dễ hiểu (không làm tắt) cho trọn bộ <strong>116 bài tập liên tục (Bài 2.45 → Bài 2.160, Trang 52–61)</strong> gồm Toán có yếu tố Hình học và Toán thực tế lớp 9. Trình bày đồng bộ chuẩn giao diện môn Lý: <strong>Đề bài in đậm → Sơ đồ SVG &amp; Bảng phân tích → Giải chi tiết từng bước (có điều kiện ẩn &amp; đối chiếu nghiệm) → Đáp số</strong>.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">📚 6 Dạng bài trọng tâm</div>
+        <div class="stat-pill">✏️ 116 bài giải chi tiết (2.45 → 2.160)</div>
+        <div class="stat-pill">📐 85+ sơ đồ SVG &amp; bảng phân tích</div>
+        <div class="stat-pill">✅ Đọc offline, không lỗi font, in PDF nét</div>
+      </div>
+    </header>
+
+    <section class="overall-progress">
+      <div class="op-head">
+        <span>Tiến độ tự luyện toàn bộ 116 bài (tự động lưu trên trình duyệt)</span>
+        <span id="overall-text">0 / 116 bài (0%)</span>
+      </div>
+      <div class="track"><div id="overall-fill" class="fill"></div></div>
+    </section>
+
+    <h2 class="section-title">Chọn Dạng bài để học &amp; xem lời giải chi tiết</h2>
+
+    <div class="topic-grid">
+      <!-- Dạng 1 -->
+      <a class="topic-card c1" href="./Dang_1_Toan_Hinh_Hoc.html" data-key="toan9_dang1_hinhhoc" data-total="18">
+        <div class="topic-top">
+          <span class="topic-num">Dạng 1</span>
+          <span class="topic-meta">18 bài (2.45 → 2.62)</span>
+        </div>
+        <h3>Bài toán có yếu tố Hình học</h3>
+        <p class="topic-desc">
+          Hình chữ nhật tăng/giảm kích thước, mảnh vườn có lối đi xung quanh, lát gạch nền nhà (đổi dm/cm → m, tính số thùng &amp; tiền), và bài toán tam giác vuông áp dụng định lý Pytago.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">18 sơ đồ hình học SVG</span>
+          <span class="t-tag">Lát gạch &amp; Lối đi</span>
+          <span class="t-tag">Tam giác vuông</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/18 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Dạng 1 (18 bài) →</div>
+      </a>
+
+      <!-- Dạng 2 -->
+      <a class="topic-card c2" href="./Dang_2_Toan_Chuyen_Dong.html" data-key="toan9_dang2_chuyendong" data-total="26">
+        <div class="topic-top">
+          <span class="topic-num">Dạng 2</span>
+          <span class="topic-meta">26 bài (2.63 → 2.88)</span>
+        </div>
+        <h3>Dạng toán Chuyển động</h3>
+        <p class="topic-desc">
+          Tăng/giảm vận tốc, đi lên dốc – xuống dốc, hai xe gặp nhau ngược chiều &amp; đuổi nhau cùng chiều, chuyển động trên đường tròn, và bài toán canô xuôi – ngược dòng đặt ẩn phụ.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">Bảng S–v–t từng bài</span>
+          <span class="t-tag">Canô &amp; Bè trôi</span>
+          <span class="t-tag">Đổi giờ – phút chuẩn</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/26 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Dạng 2 (26 bài) →</div>
+      </a>
+
+      <!-- Dạng 3 -->
+      <a class="topic-card c3" href="./Dang_3_Toan_Nang_Suat_Cong_Viec.html" data-key="toan9_dang3_nangsuat" data-total="20">
+        <div class="topic-top">
+          <span class="topic-num">Dạng 3</span>
+          <span class="topic-meta">20 bài (2.89 → 2.108)</span>
+        </div>
+        <h3>Toán Năng suất &amp; Làm chung – Làm riêng</h3>
+        <p class="topic-desc">
+          Kế hoạch sản xuất vượt mức hoàn thành trước thời hạn, hai đội/hai người làm chung – làm riêng, cần cẩu bốc dỡ hàng và bài toán hai vòi nước chảy vào bể giải bằng ẩn phụ.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">15 sơ đồ tiến độ SVG</span>
+          <span class="t-tag">Đặt ẩn phụ 1/x, 1/y</span>
+          <span class="t-tag">Hai vòi nước</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/20 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Dạng 3 (20 bài) →</div>
+      </a>
+
+      <!-- Dạng 4 -->
+      <a class="topic-card c4" href="./Dang_4_Toan_Phan_Tram_Thuc_Te.html" data-key="toan9_dang4_phantram" data-total="20">
+        <div class="topic-top">
+          <span class="topic-num">Dạng 4</span>
+          <span class="topic-meta">20 bài (2.109 → 2.128)</span>
+        </div>
+        <h3>Toán Phần trăm, Giảm giá, VAT &amp; Tuyển sinh</h3>
+        <p class="topic-desc">
+          Tỉ lệ đậu lớp 10, dân số, năng suất tăng giảm theo %, khuyến mãi giảm giá bậc thang, thuế giá trị gia tăng VAT, đầu tư – lãi suất ngân hàng và kinh doanh tính lời/lỗ.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">20 bảng phân tích %</span>
+          <span class="t-tag">Thuế VAT &amp; Giảm giá</span>
+          <span class="t-tag">Sát đề thi lớp 10 HCM</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/20 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Dạng 4 (20 bài) →</div>
+      </a>
+
+      <!-- Dạng 5 -->
+      <a class="topic-card c5" href="./Dang_5_Toan_Hoa_Hoc_Hop_Kim.html" data-key="toan9_dang5_hoahoc" data-total="13">
+        <div class="topic-top">
+          <span class="topic-num">Dạng 5</span>
+          <span class="topic-meta">13 bài (2.129 → 2.141)</span>
+        </div>
+        <h3>Toán Hóa học, Nồng độ dung dịch &amp; Hợp kim</h3>
+        <p class="topic-desc">
+          Cân bằng phương trình hóa học bằng đại số (5 ý a–e), phản ứng oxit với axit H<sub>2</sub>SO<sub>4</sub>, hợp kim &amp; khối lượng riêng, trộn quặng sắt/thép Niken và pha trộn dung dịch muối/HCl.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">13 sơ đồ cốc &amp; hợp kim</span>
+          <span class="t-tag">Nồng độ C%</span>
+          <span class="t-tag">Khối lượng riêng</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/13 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Dạng 5 (13 bài) →</div>
+      </a>
+
+      <!-- Dạng 6 -->
+      <a class="topic-card c6" href="./Dang_6_Toan_Thuc_Te_Tong_Hop.html" data-key="toan9_dang6_tonghop" data-total="19">
+        <div class="topic-top">
+          <span class="topic-num">Dạng 6</span>
+          <span class="topic-meta">19 bài (2.142 → 2.160)</span>
+        </div>
+        <h3>Toán Số học, Tuổi, Bóng đá, Toán cổ &amp; Logic</h3>
+        <p class="topic-desc">
+          Tìm số có 2 chữ số, phép chia có dư, toán tuổi, vòng bảng bóng đá (Ngoại hạng Anh, SEA Games 31, Cúp C1), toán cổ dân gian, đổ sữa/dầu giữa 2 thùng, chuyển bi 3 lượt và ghép 3 cặp vợ chồng.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">13 sơ đồ logic SVG</span>
+          <span class="t-tag">SEA Games &amp; Cúp C1</span>
+          <span class="t-tag">Nghiệm nguyên &amp; Logic</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/19 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Dạng 6 (19 bài) →</div>
+      </a>
+    </div>
+
+    <section class="guide-box">
+      <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;color:var(--primary-dark);">🎯 4 Bước làm bài Lập Phương trình / Hệ Phương trình đạt điểm tối đa thi Lớp 10</h3>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <strong>1. Chọn ẩn &amp; Đặt điều kiện chặt</strong>
+          Luôn ghi rõ đơn vị và điều kiện (<i>x</i> &gt; 0, nguyên dương, nhỏ hơn cạnh/vận tốc dòng nước...) — thiếu điều kiện rất dễ bị trừ 0,25 điểm!
+        </div>
+        <div class="guide-item">
+          <strong>2. Lập bảng phân tích đại lượng</strong>
+          Kẻ bảng 3 cột (<i>S – v – t</i>, Năng suất, Phần trăm, Chất tan–Dung dịch) để không bao giờ nhầm công thức khi lập phương trình.
+        </div>
+        <div class="guide-item">
+          <strong>3. Giải rõ từng bước &amp; Đối chiếu</strong>
+          Quy đồng, khai triển, tính Δ hoặc giải hệ cẩn thận; nhớ ghi rõ <em>(nhận)</em> hay <em>(loại)</em> sau khi tìm được nghiệm!
+        </div>
+        <div class="guide-item">
+          <strong>4. Kiểm tra lại câu hỏi cuối bài</strong>
+          Đề hay hỏi đại lượng suy ra (diện tích, số thùng gạch, tổng tiền sau VAT, lời hay lỗ...) chứ không chỉ hỏi trực tiếp ẩn <i>x, y</i>.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Bộ bài giải chi tiết Toán 9 • Hình học &amp; Toán thực tế (116 bài: 2.45 → 2.160) • Đồng bộ giao diện chuẩn môn Lý
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = Array.from(document.querySelectorAll('.topic-card[data-key]'));
+      let grandDone = 0;
+      let grandTotal = 0;
+
+      cards.forEach(card => {
+        const key = card.dataset.key;
+        const total = parseInt(card.dataset.total || '0', 10);
+        let done = 0;
+        try {
+          const map = JSON.parse(localStorage.getItem(`vatly9_done_${key}`) || '{}');
+          done = Object.keys(map).length;
+          if (done > total) done = total;
+        } catch (e) {}
+        grandDone += done;
+        grandTotal += total;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const txt = card.querySelector('.tp-text');
+        const fill = card.querySelector('.tp-fill');
+        if (txt) txt.textContent = `${done}/${total} (${pct}%)`;
+        if (fill) fill.style.width = `${pct}%`;
+      });
+
+      const gPct = grandTotal ? Math.round((grandDone / grandTotal) * 100) : 0;
+      const ot = document.getElementById('overall-text');
+      const ofill = document.getElementById('overall-fill');
+      if (ot) ot.textContent = `${grandDone} / ${grandTotal} bài (${gPct}%)`;
+      if (ofill) ofill.style.width = `${gPct}%`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ Tài Liệu Giải Chi Tiết Vật Lý 9 — Luyện Thi Trường Chuyên</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --teal: #0f766e;
+      --emerald: #047857;
+      --purple: #6d28d9;
+      --amber: #b45309;
+      --rose: #be123c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 52%, #0f766e 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 34px 36px;
+      box-shadow: 0 10px 28px rgba(30, 58, 138, 0.18);
+      margin-bottom: 26px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.32);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      font-size: 15.5px;
+      color: rgba(255,255,255,0.92);
+      max-width: 780px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .overall-progress {
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .op-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--primary-dark);
+    }
+    .track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e, #059669);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 18px;
+      padding: 10px 16px;
+      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 70%, #f0fdfa 100%);
+      border-left: 6px solid var(--primary-dark);
+      border-radius: 8px;
+    }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+    .topic-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-top: 6px solid var(--primary-dark);
+      border-radius: 14px;
+      padding: 20px 22px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .topic-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(30, 58, 138, 0.14);
+      border-color: var(--primary);
+    }
+    .topic-card.c2 { border-top-color: var(--teal); }
+    .topic-card.c3 { border-top-color: var(--purple); }
+    .topic-card.c4 { border-top-color: var(--rose); }
+    .topic-card.c6 { border-top-color: var(--amber); }
+    .topic-card.c7 { border-top-color: var(--emerald); }
+
+    .topic-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .topic-num {
+      display: inline-block;
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .topic-card.c2 .topic-num { background: var(--teal); }
+    .topic-card.c3 .topic-num { background: var(--purple); }
+    .topic-card.c4 .topic-num { background: var(--rose); }
+    .topic-card.c6 .topic-num { background: var(--amber); }
+    .topic-card.c7 .topic-num { background: var(--emerald); }
+
+    .topic-meta {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .topic-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.3;
+    }
+    .topic-desc {
+      margin: 0 0 14px;
+      font-size: 14.2px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .t-tag {
+      font-size: 12px;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .topic-prog {
+      margin-bottom: 14px;
+    }
+    .topic-prog-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .topic-prog .track { height: 7px; }
+    .open-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .topic-card:hover .open-cta {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .guide-box {
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .guide-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    .guide-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 23px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;"><a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.95);color:#1e3a8a;text-decoration:none;font-size:13.5px;font-weight:800;padding:7px 15px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.12);">← Trang chủ Web App (Lý &amp; Toán 9)</a></div>
+      <div class="hero-tag">BỘ TÀI LIỆU LUYỆN THI VÀO LỚP 10 CHUYÊN VẬT LÝ</div>
+      <h1>Hệ Thống Bài Tập &amp; Lời Giải Chi Tiết Vật Lý 9</h1>
+      <p>
+        Biên soạn hoàn chỉnh từ toàn bộ bộ tài liệu chuyên đề và bài sửa viết tay trên lớp, trình bày mạch lạc theo từng chủ đề &amp; dạng bài (<strong>Đề bài in đậm → Sơ đồ minh họa → Lời giải từng bước → Đáp số</strong>). Mỗi file hoạt động hoàn toàn độc lập, không cần Internet, không lỗi font và in PDF (<code>Ctrl + P</code>) sắc nét.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">📚 6 Chủ đề trọng tâm</div>
+        <div class="stat-pill">✏️ 290 thẻ bài tập (370+ bài/câu)</div>
+        <div class="stat-pill">📐 155 sơ đồ &amp; đồ thị SVG</div>
+        <div class="stat-pill">✅ Đã rà soát &amp; đính chính lỗi đề gốc</div>
+      </div>
+    </header>
+
+    <section class="overall-progress">
+      <div class="op-head">
+        <span>Tiến độ ôn luyện toàn khóa (tự động lưu trên trình duyệt)</span>
+        <span id="overall-text">0 / 290 bài (0%)</span>
+      </div>
+      <div class="track"><div id="overall-fill" class="fill"></div></div>
+    </section>
+
+    <h2 class="section-title">Chọn Chủ đề để học &amp; làm bài</h2>
+
+    <div class="topic-grid">
+      <!-- Chủ đề 1 -->
+      <a class="topic-card c1" href="./Chu_De_1_Chuyen_Dong_Co.html" data-key="chude1_chuyendongco" data-total="55">
+        <div class="topic-top">
+          <span class="topic-num">Chủ đề 1</span>
+          <span class="topic-meta">55 bài • 26 SVG</span>
+        </div>
+        <h3>Chuyển động cơ học</h3>
+        <p class="topic-desc">
+          Chuyển động thẳng đều, tốc độ trung bình, tính tương đối (xuồng – bè – qua sông), cực trị khoảng cách/vận tốc bằng tam thức bậc hai, phép đối xứng lấy đường ngắn nhất và 18 đề thi Chuyên/HSG.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">4 Dạng bài</span>
+          <span class="t-tag">BĐT Cauchy &amp; Δ ≥ 0</span>
+          <span class="t-tag">PTNK • LHP • HSG HCM</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/55 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Chủ đề 1 →</div>
+      </a>
+
+      <!-- Chủ đề 2 -->
+      <a class="topic-card c2" href="./Chu_De_2_Cong_Cong_Suat_Co_Nang.html" data-key="chude2_congnang" data-total="51">
+        <div class="topic-top">
+          <span class="topic-num">Chủ đề 2</span>
+          <span class="topic-meta">51 thẻ (42 TL + 88 TN) • 17 SVG</span>
+        </div>
+        <h3>Công, Công suất, Động năng, Thế năng &amp; Cơ năng</h3>
+        <p class="topic-desc">
+          Công cơ học, mặt phẳng nghiêng, ròng rọc, công suất &amp; lưu lượng nước, đồ thị F(s), bảo toàn cơ năng, định lý động năng, con lắc đơn, bài toán thực tế (thủy điện, xe điện) và trọn bộ 88 câu trắc nghiệm.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">6 Dạng bài</span>
+          <span class="t-tag">Định luật về công</span>
+          <span class="t-tag">Bảo toàn cơ năng</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/51 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Chủ đề 2 →</div>
+      </a>
+
+      <!-- Chủ đề 3 -->
+      <a class="topic-card c3" href="./Chu_De_3_Quang_Hoc.html" data-key="chude3_quanghoc" data-total="69">
+        <div class="topic-top">
+          <span class="topic-num">Chủ đề 3</span>
+          <span class="topic-meta">69 bài • 32 SVG</span>
+        </div>
+        <h3>Quang học: Khúc xạ, Phản xạ toàn phần, Lăng kính &amp; Thấu kính</h3>
+        <p class="topic-desc">
+          Định luật khúc xạ ánh sáng, góc giới hạn phản xạ toàn phần, đường đi tia sáng qua lăng kính, vẽ ảnh và giải toán thấu kính hội tụ – phân kỳ bằng cả tam giác đồng dạng lẫn công thức thấu kính, hệ 2 thấu kính &amp; dựng hình Chuyên.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">6 Dạng bài</span>
+          <span class="t-tag">Sơ đồ tia sáng SVG</span>
+          <span class="t-tag">Hệ quang học Chuyên</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/69 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Chủ đề 3 →</div>
+      </a>
+
+      <!-- Chủ đề 4 -->
+      <a class="topic-card c4" href="./Chu_De_4_Mach_Dien.html" data-key="chude4_machdien" data-total="56">
+        <div class="topic-top">
+          <span class="topic-num">Chủ đề 4 &amp; 5</span>
+          <span class="topic-meta">56 bài • 34 SVG</span>
+        </div>
+        <h3>Điện học: Mạch điện, Mạch cầu, Công suất cực đại &amp; Mạch đối xứng</h3>
+        <p class="topic-desc">
+          Định luật Ohm nối tiếp – song song, phương pháp chập nút vẽ lại mạch, biến trở &amp; chiết áp, mạch cầu cân bằng &amp; Kirchhoff, điện năng – Jun–Lenxơ, cực trị P<sub>max</sub> bằng Cauchy/Viète, mạch đối xứng &amp; thang vô hạn.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">7 Dạng bài</span>
+          <span class="t-tag">34 sơ đồ mạch SVG</span>
+          <span class="t-tag">PTNK • Phú Yên • Huế</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/56 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Chủ đề 4 →</div>
+      </a>
+
+      <!-- Chủ đề 6 -->
+      <a class="topic-card c6" href="./Chu_De_6_Ap_Suat_Binh_Thong_Nhau.html" data-key="chude6_apsuat" data-total="29">
+        <div class="topic-top">
+          <span class="topic-num">Chủ đề 6</span>
+          <span class="topic-meta">29 bài • 23 SVG</span>
+        </div>
+        <h3>Áp suất &amp; Bình thông nhau</h3>
+        <p class="topic-desc">
+          Áp suất chất rắn, áp suất chất lỏng, thí nghiệm Torricelli &amp; áp suất khí quyển, định luật Pascal – máy ép thủy lực, bình thông nhau nhiều chất lỏng, áp kế chữ U, cân đòn thủy tĩnh và bài chuyên mở rộng.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">3 Dạng bài</span>
+          <span class="t-tag">Mặt đẳng áp</span>
+          <span class="t-tag">HSG HCM • Vĩnh Phúc</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/29 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Chủ đề 6 →</div>
+      </a>
+
+      <!-- Chủ đề 7 -->
+      <a class="topic-card c7" href="./Chu_De_7_Archimedes_Khoi_Luong_Rieng.html" data-key="chude7_archimedes" data-total="30">
+        <div class="topic-top">
+          <span class="topic-num">Chủ đề 7</span>
+          <span class="topic-meta">30 bài • 23 SVG</span>
+        </div>
+        <h3>Lực đẩy Archimedes, Khối lượng riêng &amp; Hỗn hợp</h3>
+        <p class="topic-desc">
+          Khối lượng riêng, trọng lượng riêng, hợp kim – vật rỗng, cân bằng vật nổi/chìm có dây treo, vật nằm trong 2 lớp chất lỏng không hòa tan, hỗn hợp chất lỏng và bài toán thực nghiệm – đồ thị đo khối lượng riêng.
+        </p>
+        <div class="topic-tags">
+          <span class="t-tag">4 Dạng bài</span>
+          <span class="t-tag">Thực nghiệm &amp; Đồ thị</span>
+          <span class="t-tag">Đồng Nai • Đà Nẵng • Vĩnh Phúc</span>
+        </div>
+        <div class="topic-prog">
+          <div class="topic-prog-row"><span>Tiến độ</span><span class="tp-text">0/30 (0%)</span></div>
+          <div class="track"><div class="fill tp-fill"></div></div>
+        </div>
+        <div class="open-cta">Mở Chủ đề 7 →</div>
+      </a>
+    </div>
+
+    <section class="guide-box">
+      <h3 style="margin:0 0 6px;font-size:18px;font-weight:800;color:var(--primary-dark);">🎯 Hướng dẫn cách học hiệu quả cho học sinh lớp 9 ôn thi Chuyên Lý</h3>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <strong>Bước 1: Đọc Phần 0 &amp; Ghi nhớ công cụ</strong>
+          Đọc kỹ tóm tắt lý thuyết và mẹo toán học đầu mỗi chủ đề trước khi bắt tay làm bài tập.
+        </div>
+        <div class="guide-item">
+          <strong>Bước 2: Bấm "Ẩn tất cả bài giải" để tự làm</strong>
+          Lọc trước các bài <em>Cơ bản</em> và <em>✓ Đã sửa trên lớp</em>, tự vẽ sơ đồ ra giấy rồi mới mở xem lời giải đối chiếu.
+        </div>
+        <div class="guide-item">
+          <strong>Bước 3: Chinh phục bài Chuyên / HSG</strong>
+          Chuyển bộ lọc sang <em>Chuyên / HSG</em>, chú ý đọc kỹ khung <em>💡 Tư duy giải</em> và <em>⚡ Mẹo / Công thức nhanh</em>.
+        </div>
+        <div class="guide-item">
+          <strong>Bước 4: Đánh dấu tiến độ &amp; In PDF ôn tập</strong>
+          Tích chọn <em>Đã làm</em> sau mỗi bài để theo dõi tiến độ. Khi cần học trên giấy, bấm <em>In / Lưu thành PDF</em>.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Bộ tài liệu Luyện thi Chuyên Vật Lý 9 • Biên soạn hoàn chỉnh 6 Chủ đề (290 thẻ bài tập • 155 sơ đồ SVG)
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = Array.from(document.querySelectorAll('.topic-card[data-key]'));
+      let grandDone = 0;
+      let grandTotal = 0;
+
+      cards.forEach(card => {
+        const key = card.dataset.key;
+        const total = parseInt(card.dataset.total || '0', 10);
+        let done = 0;
+        try {
+          const map = JSON.parse(localStorage.getItem(`vatly9_done_${key}`) || '{}');
+          done = Object.keys(map).length;
+          if (done > total) done = total;
+        } catch (e) {}
+        grandDone += done;
+        grandTotal += total;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const txt = card.querySelector('.tp-text');
+        const fill = card.querySelector('.tp-fill');
+        if (txt) txt.textContent = `${done}/${total} (${pct}%)`;
+        if (fill) fill.style.width = `${pct}%`;
+      });
+
+      const gPct = grandTotal ? Math.round((grandDone / grandTotal) * 100) : 0;
+      const ot = document.getElementById('overall-text');
+      const ofill = document.getElementById('overall-fill');
+      if (ot) ot.textContent = `${grandDone} / ${grandTotal} bài (${gPct}%)`;
+      if (ofill) ofill.style.width = `${gPct}%`;
+    });
+  </script>
+</body>
+</html>

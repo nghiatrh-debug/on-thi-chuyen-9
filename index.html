@@ -1,0 +1,457 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ôn Thi Lý Toán 9" />
+  <title>Web App Ôn Thi Vào Lớp 10 &amp; Chuyên — Vật Lý &amp; Toán 9</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --teal: #0f766e;
+      --purple: #6d28d9;
+      --emerald: #047857;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 38px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+      margin-bottom: 26px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 820px;
+    }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .overall-box {
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+    }
+    .overall-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    .track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0f766e, #059669);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 20px;
+      padding: 11px 16px;
+      background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 70%, #f0fdfa 100%);
+      border-left: 6px solid var(--primary-dark);
+      border-radius: 8px;
+    }
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .subject-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-top: 7px solid var(--primary-dark);
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(30, 58, 138, 0.15);
+      border-color: var(--primary);
+    }
+    .subject-card.math-word { border-top-color: var(--teal); }
+    .subject-card.math-geo { border-top-color: var(--purple); }
+
+    .sub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sub-badge {
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .subject-card.math-word .sub-badge { background: var(--teal); }
+    .subject-card.math-geo .sub-badge { background: var(--purple); }
+
+    .sub-count {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .subject-card h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.3;
+    }
+    .sub-desc {
+      margin: 0 0 16px;
+      font-size: 14.8px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .sub-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .sub-list li { margin-bottom: 4px; }
+    .sub-prog { margin-bottom: 16px; }
+    .sub-prog-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .sub-prog .track { height: 8px; }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .subject-card:hover .cta-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tip-box {
+      background: var(--surface);
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .tip-box h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .tip-item {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+    .tip-item strong { display: block; color: #0f172a; margin-bottom: 3px; }
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 24px; }
+      .subject-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-tag">WEB APP ÔN THI VÀO LỚP 10 &amp; TRƯỜNG CHUYÊN</div>
+      <h1>Kho Bài Giải Chi Tiết Vật Lý 9 &amp; Toán 9</h1>
+      <p>
+        Hệ thống bài tập &amp; lời giải chi tiết từng bước (không làm tắt), có đầy đủ <strong>Đề bài in đậm → Sơ đồ minh họa SVG chính xác → Hướng tư duy → Lời giải từng bước → Đáp số</strong>. Hoạt động mượt mà trên máy tính, iPad và điện thoại; không lỗi font, in PDF (<code>Ctrl + P</code>) sắc nét.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">📚 3 Học phần lớn (16 chuyên đề/dạng)</div>
+        <div class="stat-pill">✏️ 442 thẻ bài tập (520+ bài/câu)</div>
+        <div class="stat-pill">📐 281 hình vẽ &amp; sơ đồ SVG</div>
+        <div class="stat-pill">📱 Cài được như App trên điện thoại</div>
+      </div>
+    </header>
+
+    <section class="overall-box">
+      <div class="overall-head">
+        <span>Tiến độ hoàn thành toàn bộ khóa ôn thi (tự lưu trên thiết bị)</span>
+        <span id="grand-text">0 / 442 bài (0%)</span>
+      </div>
+      <div class="track"><div id="grand-fill" class="fill"></div></div>
+    </section>
+
+    <h2 class="section-title">Chọn môn học &amp; chuyên đề cần ôn luyện</h2>
+
+    <div class="subject-grid">
+      <!-- 1. Vật Lý 9 -->
+      <a class="subject-card" href="./vat-ly-9/index.html" data-subject="ly">
+        <div class="sub-top">
+          <span class="sub-badge">Vật Lý 9 • Chuyên</span>
+          <span class="sub-count">6 Chủ đề • 290 thẻ</span>
+        </div>
+        <h2>Vật Lý 9 — Luyện Thi Trường Chuyên</h2>
+        <p class="sub-desc">
+          Trọn bộ 6 chủ đề trọng tâm kèm 155 sơ đồ SVG (chuyển động, quang học, mạch điện, áp suất, Archimedes) và đính chính lỗi đề gốc/bài viết tay.
+        </p>
+        <ul class="sub-list">
+          <li>Chủ đề 1: Chuyển động cơ học (55 bài)</li>
+          <li>Chủ đề 2: Công, Công suất &amp; Cơ năng (42 TL + 88 TN)</li>
+          <li>Chủ đề 3: Quang học — Khúc xạ, PXTP, Lăng kính, Thấu kính (69 bài)</li>
+          <li>Chủ đề 4 &amp; 5: Mạch điện, Mạch cầu, P<sub>max</sub>, Đối xứng (56 bài)</li>
+          <li>Chủ đề 6 &amp; 7: Áp suất, Bình thông nhau &amp; Archimedes (59 bài)</li>
+        </ul>
+        <div class="sub-prog">
+          <div class="sub-prog-row"><span>Tiến độ Vật Lý 9</span><span class="sp-text">0/290 (0%)</span></div>
+          <div class="track"><div class="fill sp-fill"></div></div>
+        </div>
+        <div class="cta-btn">Vào học Vật Lý 9 →</div>
+      </a>
+
+      <!-- 2. Toán 9 Thực tế -->
+      <a class="subject-card math-word" href="./toan-9-thuc-te/index.html" data-subject="toan_tt">
+        <div class="sub-top">
+          <span class="sub-badge">Toán 9 • Thực tế</span>
+          <span class="sub-count">6 Dạng • 116 bài</span>
+        </div>
+        <h2>Toán 9 — Lập Phương Trình &amp; Toán Thực Tế</h2>
+        <p class="sub-desc">
+          Giải chi tiết từng dòng không làm tắt cho trọn bộ Bài 2.45 → 2.160 (Trang 52–61), kèm bảng phân tích đại lượng và 88 sơ đồ SVG.
+        </p>
+        <ul class="sub-list">
+          <li>Dạng 1: Bài toán có yếu tố Hình học (18 bài)</li>
+          <li>Dạng 2: Dạng toán Chuyển động &amp; Canô (26 bài)</li>
+          <li>Dạng 3: Năng suất &amp; Làm chung – Làm riêng (20 bài)</li>
+          <li>Dạng 4: Phần trăm, Giảm giá, VAT, Tuyển sinh (20 bài)</li>
+          <li>Dạng 5 &amp; 6: Hóa học, Bóng đá, Toán cổ &amp; Logic (32 bài)</li>
+        </ul>
+        <div class="sub-prog">
+          <div class="sub-prog-row"><span>Tiến độ Toán Thực tế</span><span class="sp-text">0/116 (0%)</span></div>
+          <div class="track"><div class="fill sp-fill"></div></div>
+        </div>
+        <div class="cta-btn">Vào học Toán Thực tế 9 →</div>
+      </a>
+
+      <!-- 3. Hình học 9 -->
+      <a class="subject-card math-geo" href="./toan-9-hinh-hoc/index.html" data-subject="toan_hh">
+        <div class="sub-top">
+          <span class="sub-badge">Toán 9 • Hình học</span>
+          <span class="sub-count">4 Dạng • 36 bài</span>
+        </div>
+        <h2>Hình Học 9 — Đường Tròn Ôn Thi Vào 10 &amp; PTNK</h2>
+        <p class="sub-desc">
+          Trọn bộ 36 bài hình tổng hợp 5.107 → 5.142 (108 câu a–b–c) gồm đề PTNK 2024–2026, Sở TP.HCM 2024–2026 &amp; STAR, kèm 38 hình vẽ SVG tính tọa độ chính xác.
+        </p>
+        <ul class="sub-list">
+          <li>Dạng 1: Tam giác nội tiếp (O) &amp; Trực tâm H (11 bài)</li>
+          <li>Dạng 2: Điểm ngoài kẻ 2 Tiếp tuyến &amp; Cát tuyến (13 bài)</li>
+          <li>Dạng 3: Nửa đường tròn, Đường kính &amp; Dây cung (10 bài)</li>
+          <li>Dạng 4: Hình vuông &amp; Hình bình hành + Đường tròn (2 bài STAR)</li>
+        </ul>
+        <div class="sub-prog">
+          <div class="sub-prog-row"><span>Tiến độ Hình học 9</span><span class="sp-text">0/36 (0%)</span></div>
+          <div class="track"><div class="fill sp-fill"></div></div>
+        </div>
+        <div class="cta-btn">Vào học Hình học 9 →</div>
+      </a>
+    </div>
+
+    <section class="tip-box">
+      <h3>📱 Mẹo dùng như một App thật sự trên điện thoại / iPad</h3>
+      <div class="tip-grid">
+        <div class="tip-item">
+          <strong>Trên iPhone / iPad (Safari)</strong>
+          Mở link Web App → bấm nút <em>Chia sẻ (ô vuông mũi tên lên)</em> → chọn <em>Thêm vào MH chính (Add to Home Screen)</em>.
+        </div>
+        <div class="tip-item">
+          <strong>Trên điện thoại Android (Chrome)</strong>
+          Mở link Web App → bấm dấu <em>⋮</em> góc phải trên → chọn <em>Thêm vào màn hình chính / Cài đặt ứng dụng</em>.
+        </div>
+        <div class="tip-item">
+          <strong>Tự luyện &amp; In ra giấy A4</strong>
+          Bấm <em>Ẩn tất cả bài giải</em> để bé tự giải trước, tích <em>Đã làm</em> để lưu tiến độ, hoặc bấm <em>In / Lưu thành PDF</em> bất cứ lúc nào.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Web App Ôn Thi Vào Lớp 10 &amp; Chuyên Lý – Toán 9 • 442 thẻ bài tập • 281 sơ đồ SVG • Hoạt động độc lập không cần CDN
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const subjects = {
+        ly: {
+          total: 290,
+          keys: [
+            ['chude1_chuyendongco', 55],
+            ['chude2_congnang', 51],
+            ['chude3_quanghoc', 69],
+            ['chude4_machdien', 56],
+            ['chude6_apsuat', 29],
+            ['chude7_archimedes', 30]
+          ]
+        },
+        toan_tt: {
+          total: 116,
+          keys: [
+            ['toan9_dang1_hinhhoc', 18],
+            ['toan9_dang2_chuyendong', 26],
+            ['toan9_dang3_nangsuat', 20],
+            ['toan9_dang4_phantram', 20],
+            ['toan9_dang5_hoahoc', 13],
+            ['toan9_dang6_tonghop', 19]
+          ]
+        },
+        toan_hh: {
+          total: 36,
+          keys: [
+            ['hinh9_dang1_tructam', 11],
+            ['hinh9_dang2_tieptuyen', 13],
+            ['hinh9_dang3_duongkinh', 10],
+            ['hinh9_dang4_tugiac_duongtron', 2]
+          ]
+        }
+      };
+
+      let grandDone = 0;
+      let grandTotal = 0;
+
+      Object.entries(subjects).forEach(([id, cfg]) => {
+        let done = 0;
+        cfg.keys.forEach(([k, max]) => {
+          try {
+            const map = JSON.parse(localStorage.getItem(`vatly9_done_${k}`) || '{}');
+            done += Math.min(Object.keys(map).length, max);
+          } catch (e) {}
+        });
+        grandDone += done;
+        grandTotal += cfg.total;
+        const pct = cfg.total ? Math.round((done / cfg.total) * 100) : 0;
+        const card = document.querySelector(`.subject-card[data-subject="${id}"]`);
+        if (card) {
+          const t = card.querySelector('.sp-text');
+          const f = card.querySelector('.sp-fill');
+          if (t) t.textContent = `${done}/${cfg.total} (${pct}%)`;
+          if (f) f.style.width = `${pct}%`;
+        }
+      });
+
+      const gPct = grandTotal ? Math.round((grandDone / grandTotal) * 100) : 0;
+      const gt = document.getElementById('grand-text');
+      const gf = document.getElementById('grand-fill');
+      if (gt) gt.textContent = `${grandDone} / ${grandTotal} bài (${gPct}%)`;
+      if (gf) gf.style.width = `${gPct}%`;
+    });
+  </script>
+</body>
+</html>

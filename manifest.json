@@ -1,0 +1,17 @@
+{
+  "name": "Ôn Thi Vào Lớp 10 & Chuyên — Vật Lý & Toán 9",
+  "short_name": "Ôn Thi Lý Toán 9",
+  "description": "Bộ bài giải chi tiết tương tác Vật Lý 9 (6 Chủ đề), Toán 9 Thực tế (6 Dạng) và Hình học Đường tròn 9 (4 Dạng) kèm 281 sơ đồ SVG.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
